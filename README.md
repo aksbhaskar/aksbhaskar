@@ -14,7 +14,7 @@ I love building things and dragging good ideas out into the open where people ca
 
 ## Projects
 
-| | |
+| Repository | What it is |
 |:--|:--|
 | **[limit-order-book](https://github.com/aksbhaskar/limit-order-book)** | A C++20 limit order book and matching engine with price-time priority, deterministic event replay, a seeded synthetic market, two market-making strategies and a backtester. |
 | **[mc_pricing](https://github.com/aksbhaskar/mc_pricing)** | Monte Carlo pricing of European options under Black–Scholes–Merton, with variance reduction, confidence intervals, Greeks and an implied-volatility solver. |
