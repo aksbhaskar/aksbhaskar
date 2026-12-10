@@ -9,10 +9,5 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aksbhaskar/fomo-misinformation-study"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fomo-misinformation-study-dark.svg"><img src="assets/fomo-misinformation-study-light.svg" width="760" alt="fomo-misinformation-study: A survey study, in R, of whether fear of missing out and conscientiousness interact to predict who shares financial misinformation."></picture></a>
-  <br><br>
-</p>
-
-<p align="center">
   <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
 </p>
