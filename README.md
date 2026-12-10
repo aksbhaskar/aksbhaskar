@@ -9,8 +9,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aksbhaskar/mc_pricing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mc-pricing-dark.svg"><img src="assets/mc-pricing-light.svg" width="760" alt="mc_pricing: Monte Carlo pricing of European options under Black–Scholes–Merton, with variance reduction, confidence intervals, Greeks and an implied-volatility solver."></picture></a>
-  <br><br>
   <a href="https://github.com/aksbhaskar/fomo-misinformation-study"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fomo-misinformation-study-dark.svg"><img src="assets/fomo-misinformation-study-light.svg" width="760" alt="fomo-misinformation-study: A survey study, in R, of whether fear of missing out and conscientiousness interact to predict who shares financial misinformation."></picture></a>
   <br><br>
 </p>
