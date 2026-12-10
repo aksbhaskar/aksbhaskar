@@ -9,10 +9,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aksbhaskar/mc_pricing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paths-dark.svg"><img src="assets/paths-light.svg" width="760" alt="Simulated geometric Brownian motion paths fanning out from a common start, with the distribution of their terminal values on the right."></picture></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/aksbhaskar/limit-order-book"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/limit-order-book-dark.svg"><img src="assets/limit-order-book-light.svg" width="760" alt="limit-order-book: A C++20 limit order book and matching engine with price-time priority, deterministic event replay, a seeded synthetic market, two market-making strategies and a backtester."></picture></a>
   <br><br>
   <a href="https://github.com/aksbhaskar/mc_pricing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mc-pricing-dark.svg"><img src="assets/mc-pricing-light.svg" width="760" alt="mc_pricing: Monte Carlo pricing of European options under Black–Scholes–Merton, with variance reduction, confidence intervals, Greeks and an implied-volatility solver."></picture></a>
