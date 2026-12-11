@@ -22,6 +22,8 @@
   <br><br>
   <a href="https://github.com/ttbc-dev/taisan/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/taisan-dark.svg"><img src="assets/taisan-light.svg" width="760" alt="ttbc-dev/taisan: Paused executions now settle past their runtime deadline, spawn sites share one ETXTBSY retry, the CLI has --version, and the teardown tests follow the observed teardown."></picture></a>
   <br><br>
+  <a href="https://github.com/gdt050579/AppCUI-rs/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/appcui-rs-dark.svg"><img src="assets/appcui-rs-light.svg" width="760" alt="gdt050579/AppCUI-rs: Examples for the Rust terminal UI framework: a to-do list, a toggle button and a vertical bar chart, plus a README for every game example."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
