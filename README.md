@@ -32,6 +32,8 @@
   <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=author%3Aaksbhaskar+is%3Apr+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-merged-dark.svg"><img src="assets/also-merged-light.svg" width="760" alt="Also merged into: en-croissant · MoviePilot · static-php-cli · copper-rs · vscode-R · multi-scrobbler · deja-vu · featrs · ailoy · quorum · ccf-deadlines · sofie-mos-connection · audiobookshelf-hardcover-sync · academic-commercialization-agent · leanvidhan · cleanyourtv"></picture></a>
   <br><br>
+  <a href="https://github.com/search?type=pullrequests&amp;q=author%3Aaksbhaskar+is%3Apr+is%3Aopen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/under-review-dark.svg"><img src="assets/under-review-light.svg" width="760" alt="Under review: jupyter/notebook · jupyter_server · jupyterlab_server · jupyter_core · dotnet/aspnetcore · dotnet/wpf · Catch2 · wezterm · wails · fdb-kubernetes-operator · KDAB/hotspot · gcovr · lldap · shadcn-vue · jodit · mago · obsidian-outliner · py7zr · niworkflows, and more."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
