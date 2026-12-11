@@ -16,6 +16,8 @@
   <br><br>
   <a href="https://github.com/jupyterlab/jupyter-renderers/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/jupyter-renderers-dark.svg"><img src="assets/jupyter-renderers-light.svg" width="760" alt="jupyterlab/jupyter-renderers: Brought CI back to green: v4 of the artifact actions, Galata 5 for JupyterLab 4, and regenerated visual-test screenshots."></picture></a>
   <br><br>
+  <a href="https://github.com/custom-components/pyscript/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pyscript-dark.svg"><img src="assets/pyscript-light.svg" width="760" alt="custom-components/pyscript: A jupyter_bind_address setting for the Jupyter kernel servers, and explicit descriptions in the @service decorator."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
