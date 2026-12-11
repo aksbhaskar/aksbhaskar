@@ -20,6 +20,8 @@
   <br><br>
   <a href="https://github.com/iamahsanmehmood/openskp/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/openskp-dark.svg"><img src="assets/openskp-light.svg" width="760" alt="iamahsanmehmood/openskp: Fixes to the Python API and GLB export: holes wound against the outer boundary, RGBA alpha written as opacity, linear base colours, checks for bad radii and non-finite coordinates, and a parametric staircase example."></picture></a>
   <br><br>
+  <a href="https://github.com/ttbc-dev/taisan/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/taisan-dark.svg"><img src="assets/taisan-light.svg" width="760" alt="ttbc-dev/taisan: Paused executions now settle past their runtime deadline, spawn sites share one ETXTBSY retry, the CLI has --version, and the teardown tests follow the observed teardown."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
