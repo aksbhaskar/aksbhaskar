@@ -14,6 +14,8 @@
   <br><br>
   <a href="https://github.com/dotnet/msbuild/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/msbuild-dark.svg"><img src="assets/msbuild-light.svg" width="760" alt="dotnet/msbuild: An error for command-line properties given without a value, and a neutral property in the example in MSBuild’s help text."></picture></a>
   <br><br>
+  <a href="https://github.com/jupyterlab/jupyter-renderers/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/jupyter-renderers-dark.svg"><img src="assets/jupyter-renderers-light.svg" width="760" alt="jupyterlab/jupyter-renderers: Brought CI back to green: v4 of the artifact actions, Galata 5 for JupyterLab 4, and regenerated visual-test screenshots."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
