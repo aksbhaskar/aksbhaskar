@@ -12,7 +12,7 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/periodic-title-dark.svg"><img src="assets/periodic-title-light.svg" width="760" alt="The periodic table of my pull requests. 43 merged into 25 projects, numbered in the order they first took my work. Each dot is one pull request. Click an element to read what I changed."></picture>
   <br><br>
-  <a href="https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Apr+author%3Aaksbhaskar+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/el-01-cleanyourtv-dark.svg"><img src="assets/el-01-cleanyourtv-light.svg" width="152" alt="1. Tv, Gathin23/cleanyourtv: 2 merged pull requests (media and home)"></picture></a><br>
+  <a href="https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Apr+author%3Aaksbhaskar+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/el-01-cleanyourtv-dark.svg"><img src="assets/el-01-cleanyourtv-light.svg" width="152" alt="1. Tv, Gathin23/cleanyourtv: 2 merged pull requests (media and home)"></picture></a><a href="https://github.com/ttbc-dev/taisan/pulls?q=is%3Apr+author%3Aaksbhaskar+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/el-02-taisan-dark.svg"><img src="assets/el-02-taisan-light.svg" width="152" alt="2. Ta, ttbc-dev/taisan: 4 merged pull requests (developer tools)"></picture></a><br>
 </p>
 
 <p align="center">
