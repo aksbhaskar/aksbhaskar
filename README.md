@@ -28,6 +28,8 @@
   <br><br>
   <a href="https://github.com/repowise-dev/repowise/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repowise-dark.svg"><img src="assets/repowise-light.svg" width="760" alt="repowise-dev/repowise: Kotlin ingestion fixes: extension functions keep their receiver in the signature, and lambdas whose first parameter looks like a modifier are parsed again."></picture></a>
   <br><br>
+  <a href="https://github.com/EschatiaLabs/reevesagents/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reevesagents-dark.svg"><img src="assets/reevesagents-light.svg" width="760" alt="EschatiaLabs/reevesagents: Kept task text and inbox contents out of start_preset results in the MCP server, and kept colons in the model part of agent specs."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
