@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source: 43 merged pull requests across 25 projects, from .NET’s MSBuild to JupyterLab, with more under review."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source: 43 merged pull requests across 25 projects, from .NET’s MSBuild to JupyterLab."></picture>
 </p>
 
 <!-- open source -->
@@ -31,8 +31,6 @@
   <a href="https://github.com/EschatiaLabs/reevesagents/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reevesagents-dark.svg"><img src="assets/reevesagents-light.svg" width="760" alt="EschatiaLabs/reevesagents: Kept task text and inbox contents out of start_preset results in the MCP server, and kept colons in the model part of agent specs."></picture></a>
   <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=author%3Aaksbhaskar+is%3Apr+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-merged-dark.svg"><img src="assets/also-merged-light.svg" width="760" alt="Also merged into: en-croissant · MoviePilot · static-php-cli · copper-rs · vscode-R · multi-scrobbler · deja-vu · featrs · ailoy · quorum · ccf-deadlines · sofie-mos-connection · audiobookshelf-hardcover-sync · academic-commercialization-agent · leanvidhan · cleanyourtv"></picture></a>
-  <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=author%3Aaksbhaskar+is%3Apr+is%3Aopen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/under-review-dark.svg"><img src="assets/under-review-light.svg" width="760" alt="Under review: jupyter/notebook · jupyter_server · jupyterlab_server · jupyter_core · dotnet/aspnetcore · dotnet/wpf · Catch2 · wezterm · wails · fdb-kubernetes-operator · KDAB/hotspot · gcovr · lldap · shadcn-vue · jodit · mago · obsidian-outliner · py7zr · niworkflows, and more."></picture></a>
   <br><br>
 </p>
 
