@@ -26,6 +26,8 @@
   <br><br>
   <a href="https://github.com/anthonyamaro15/nevi/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nevi-dark.svg"><img src="assets/nevi-light.svg" width="760" alt="anthonyamaro15/nevi: :set bufferline and :set nobufferline, [D, ]D and Ctrl+w d for diagnostics, and a row of its own for the horizontal split separator."></picture></a>
   <br><br>
+  <a href="https://github.com/repowise-dev/repowise/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repowise-dark.svg"><img src="assets/repowise-light.svg" width="760" alt="repowise-dev/repowise: Kotlin ingestion fixes: extension functions keep their receiver in the signature, and lambdas whose first parameter looks like a modifier are parsed again."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
