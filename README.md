@@ -12,6 +12,8 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/open-source-dark.svg"><img src="assets/open-source-light.svg" width="760" alt="Open source"></picture>
   <br><br>
+  <a href="https://github.com/dotnet/msbuild/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/msbuild-dark.svg"><img src="assets/msbuild-light.svg" width="760" alt="dotnet/msbuild: An error for command-line properties given without a value, and a neutral property in the example in MSBuild’s help text."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
