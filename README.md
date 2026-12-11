@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. I would love to talk about economics, mathematics, public policy, anthropology and philosophy."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source: 43 merged pull requests across 25 projects, from .NET’s MSBuild to JupyterLab, with more under review."></picture>
 </p>
 
 <p align="center">
