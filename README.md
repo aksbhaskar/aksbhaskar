@@ -8,6 +8,12 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source."></picture>
 </p>
 
+<!-- open source -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/periodic-title-dark.svg"><img src="assets/periodic-title-light.svg" width="760" alt="The periodic table of my pull requests. 43 merged into 25 projects, numbered in the order they first took my work. Each dot is one pull request. Click an element to read what I changed."></picture>
+  <br><br>
+</p>
+
 <p align="center">
   <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
 </p>
