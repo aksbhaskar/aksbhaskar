@@ -18,6 +18,8 @@
   <br><br>
   <a href="https://github.com/custom-components/pyscript/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pyscript-dark.svg"><img src="assets/pyscript-light.svg" width="760" alt="custom-components/pyscript: A jupyter_bind_address setting for the Jupyter kernel servers, and explicit descriptions in the @service decorator."></picture></a>
   <br><br>
+  <a href="https://github.com/iamahsanmehmood/openskp/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/openskp-dark.svg"><img src="assets/openskp-light.svg" width="760" alt="iamahsanmehmood/openskp: Fixes to the Python API and GLB export: holes wound against the outer boundary, RGBA alpha written as opacity, linear base colours, checks for bad radii and non-finite coordinates, and a parametric staircase example."></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
