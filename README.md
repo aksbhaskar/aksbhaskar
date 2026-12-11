@@ -30,6 +30,8 @@
   <br><br>
   <a href="https://github.com/EschatiaLabs/reevesagents/pulls?q=is%3Apr+author%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reevesagents-dark.svg"><img src="assets/reevesagents-light.svg" width="760" alt="EschatiaLabs/reevesagents: Kept task text and inbox contents out of start_preset results in the MCP server, and kept colons in the model part of agent specs."></picture></a>
   <br><br>
+  <a href="https://github.com/search?type=pullrequests&amp;q=author%3Aaksbhaskar+is%3Apr+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-merged-dark.svg"><img src="assets/also-merged-light.svg" width="760" alt="Also merged into: en-croissant · MoviePilot · static-php-cli · copper-rs · vscode-R · multi-scrobbler · deja-vu · featrs · ailoy · quorum · ccf-deadlines · sofie-mos-connection · audiobookshelf-hardcover-sync · academic-commercialization-agent · leanvidhan · cleanyourtv"></picture></a>
+  <br><br>
 </p>
 
 <p align="center">
