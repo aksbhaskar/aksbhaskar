@@ -8,6 +8,12 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source: 43 merged pull requests across 25 projects, from .NET’s MSBuild to JupyterLab, with more under review."></picture>
 </p>
 
+<!-- open source -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/open-source-dark.svg"><img src="assets/open-source-light.svg" width="760" alt="Open source"></picture>
+  <br><br>
+</p>
+
 <p align="center">
   <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
 </p>
