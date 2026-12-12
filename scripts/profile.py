@@ -63,21 +63,25 @@ def projects():
     return sorted(repos.items(), key=lambda kv: min(p["pull_request"]["merged_at"] for p in kv[1]))
 
 
-def is_org(owner):
+def org_id(owner):
+    """The owner's account id if it is an organisation, else None. projects.json caches the answer
+    ("logos": {owner: id or false}) so known owners need no API call."""
     if owner in CONF["logos"]:
-        return CONF["logos"][owner]
+        return CONF["logos"][owner] or None
     try:
-        return get(f"/users/{owner}")["type"] == "Organization"
+        u = get(f"/users/{owner}")
+        return u["id"] if u["type"] == "Organization" else None
     except urllib.error.HTTPError:
         items = get(f"/search/users?q={owner}+in:login+type:org")["items"]
-        return any(i["login"].lower() == owner.lower() for i in items)
+        return next((i["id"] for i in items if i["login"].lower() == owner.lower()), None)
 
 
 def logo(owner):
-    """The owner's avatar as a small PNG data URI (organisations only: a person's photo is not a logo)."""
-    if not is_org(owner):
+    """The organisation's avatar as a small PNG data URI. People's photos are left out: not a logo."""
+    oid = org_id(owner)
+    if not oid:
         return None
-    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/{owner}?s=48", timeout=30) as r:
+    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/u/{oid}?s=48&v=4", timeout=30) as r:
         return "data:image/png;base64," + base64.b64encode(r.read()).decode()
 
 
