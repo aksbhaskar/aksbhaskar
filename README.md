@@ -24,5 +24,19 @@
 </p>
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/reactions-title-dark.svg"><img src="assets/reactions-title-light.svg" width="760" alt="What maintainers said"></picture>
+  <br>
+  <a href="https://github.com/anthonyamaro15/nevi/pull/530#issuecomment-7537826854"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-1-dark.svg"><img src="assets/reaction-1-light.svg" width="760" alt="“The three keys work and the tests are good: I broke the code five ways and they caught each one.” (@anthonyamaro15, nevi)"></picture></a>
+  <br>
+  <a href="https://github.com/brekkylab/ailoy/pull/705#issuecomment-7507269192"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-2-dark.svg"><img src="assets/reaction-2-light.svg" width="760" alt="“The six tests cover each case the issue lists, and the setter-order test catches the builder slips the first five let through.” (@nuriyoo, ailoy)"></picture></a>
+  <br>
+  <a href="https://github.com/iamahsanmehmood/openskp/pull/857#pullrequestreview-6234219951"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-3-dark.svg"><img src="assets/reaction-3-light.svg" width="760" alt="“Code looks good: every create() entry point from #844’s table is checked before anything is written, and the same-bytes test after rejected calls is a nice touch.” (@iamahsanmehmood, openskp)"></picture></a>
+  <br>
+  <a href="https://github.com/custom-components/pyscript/pull/957#pullrequestreview-6228875167"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-4-dark.svg"><img src="assets/reaction-4-light.svg" width="760" alt="“Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.” (@craigbarratt, pyscript)"></picture></a>
+  <br>
+  <a href="https://github.com/vshulcz/deja-vu/pull/6548#issuecomment-7601236346"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-5-dark.svg"><img src="assets/reaction-5-light.svg" width="760" alt="“Thanks for the clean fix and fuzz targets.” (@vshulcz, deja-vu)"></picture></a>
+</p>
+
+<p align="center">
   <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
 </p>

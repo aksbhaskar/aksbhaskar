@@ -79,5 +79,12 @@
       "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
       "+   defined on the command line."
     ]
-  }
+  },
+  "reactions": [
+    {"text": "The three keys work and the tests are good: I broke the code five ways and they caught each one.", "who": "@anthonyamaro15", "repo": "nevi", "url": "https://github.com/anthonyamaro15/nevi/pull/530#issuecomment-7537826854"},
+    {"text": "The six tests cover each case the issue lists, and the setter-order test catches the builder slips the first five let through.", "who": "@nuriyoo", "repo": "ailoy", "url": "https://github.com/brekkylab/ailoy/pull/705#issuecomment-7507269192"},
+    {"text": "Code looks good: every create() entry point from #844’s table is checked before anything is written, and the same-bytes test after rejected calls is a nice touch.", "who": "@iamahsanmehmood", "repo": "openskp", "url": "https://github.com/iamahsanmehmood/openskp/pull/857#pullrequestreview-6234219951"},
+    {"text": "Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.", "who": "@craigbarratt", "repo": "pyscript", "url": "https://github.com/custom-components/pyscript/pull/957#pullrequestreview-6228875167"},
+    {"text": "Thanks for the clean fix and fuzz targets.", "who": "@vshulcz", "repo": "deja-vu", "url": "https://github.com/vshulcz/deja-vu/pull/6548#issuecomment-7601236346"}
+  ]
 }
