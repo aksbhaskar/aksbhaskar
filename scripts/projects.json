@@ -67,5 +67,17 @@
     "Sofie-Automation": 212365032,
     "ttbc-dev": 360892684,
     "vshulcz": false
+  },
+  "featured": {
+    "repo": "dotnet/msbuild",
+    "number": 15771,
+    "title": "Report missing values for command-line properties",
+    "note": "MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp.",
+    "diff": [
+      "$ msbuild -p:Configuration",
+      "- MSBUILD : error MSB1006: Property is not valid.",
+      "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
+      "+   defined on the command line."
+    ]
   }
 }

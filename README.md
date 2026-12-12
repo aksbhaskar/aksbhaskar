@@ -20,5 +20,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/dotnet/msbuild/pull/15771"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/featured-dark.svg"><img src="assets/featured-light.svg" width="760" alt="Featured pull request: dotnet/msbuild #15771, Report missing values for command-line properties. MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp."></picture></a>
+</p>
+
+<p align="center">
   <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
 </p>
