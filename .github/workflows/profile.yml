@@ -1,0 +1,57 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: "Print maintainers' comments instead of refreshing (any value; repo#number values also print those diffs)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.event.inputs.inspect == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.55.3 brotli==1.1.0
+      - run: python3 scripts/profile.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit each change on its own
+        run: |
+          git config user.name "Akshat Bhaskar"
+          git config user.email "153924313+aksbhaskar@users.noreply.github.com"
+          git add -A README.md assets
+          # one commit per project tile that changed, then one for everything else
+          for f in $(git diff --cached --name-only -- 'assets/el-*-light.svg'); do
+            name=$(basename "$f" -light.svg); name=${name#el-}
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then msg="Update the $name tile"
+            elif [ -e "$f" ]; then msg="Add $name to the open-source table"
+            else msg="Remove $name from the open-source table"; fi
+            git commit -q -m "$msg" -- "assets/el-$name-light.svg" "assets/el-$name-dark.svg"
+          done
+          if ! git diff --cached --quiet; then git commit -q -m "Refresh open-source counts"; fi
+          git push
+
+  inspect:
+    if: github.event.inputs.inspect != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.55.3 brotli==1.1.0
+      - run: python3 scripts/profile.py --inspect $(echo "$INSPECT" | grep -o '[^ ]*#[0-9]*' || true)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INSPECT: ${{ github.event.inputs.inspect }}
