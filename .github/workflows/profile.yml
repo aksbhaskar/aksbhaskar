@@ -26,21 +26,15 @@ jobs:
       - run: python3 scripts/profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit each change on its own
+      - name: Commit if the numbers changed
         run: |
           git config user.name "Akshat Bhaskar"
           git config user.email "153924313+aksbhaskar@users.noreply.github.com"
           git add -A README.md assets
-          # one commit per project tile that changed, then one for everything else
-          for f in $(git diff --cached --name-only -- 'assets/el-*-light.svg'); do
-            name=$(basename "$f" -light.svg); name=${name#el-}
-            if git cat-file -e "HEAD:$f" 2>/dev/null; then msg="Update the $name tile"
-            elif [ -e "$f" ]; then msg="Add $name to the open-source table"
-            else msg="Remove $name from the open-source table"; fi
-            git commit -q -m "$msg" -- "assets/el-$name-light.svg" "assets/el-$name-dark.svg"
-          done
-          if ! git diff --cached --quiet; then git commit -q -m "Refresh open-source counts"; fi
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Refresh open-source numbers"
+            git push
+          fi
 
   inspect:
     if: github.event.inputs.inspect != ''
