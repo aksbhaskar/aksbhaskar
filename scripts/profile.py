@@ -24,7 +24,7 @@ FAMILY = {"serif": '"Newsreader",Georgia,serif', "italic": '"Newsreader",Georgia
           "mono": '"JetBrains Mono",ui-monospace,monospace'}
 INK = {"light": "#1f2328", "dark": "#f0f6fc"}
 MUTED = {"light": "#59636e", "dark": "#9198a1"}
-W, TILE, PAD = 760, 152, 4
+W = 760
 ME = CONF["author"]
 API = "https://api.github.com"
 
@@ -171,25 +171,13 @@ def pic(name, alt, width, href=None):
     return f'<a href="{esc(href)}">{p}</a>' if href else p
 
 
-def slug(repo):
-    return re.sub(r"[^a-z0-9]+", "-", repo.split("/")[1].lower()).strip("-")
-
-
-def symbol_for(repo, taken):
-    if repo in CONF["projects"]:
-        return CONF["projects"][repo][0]
-    name = re.sub(r"[^A-Za-z]", "", repo.split("/")[1]) or "X"
-    for c in name[1:].lower() + "xyz":
-        s = name[0].upper() + c
-        if s not in taken:
-            return s
-    return name[0].upper() + "x"
-
-
-# ---------------------------------------------------------------- pieces
-
 INTRO = ("I love building things and dragging good ideas out into the open where people can use them. "
          "These days that mostly means open source.")
+CARD = {"light": ("#f6f8fa", "#d1d9e0", "#ffffff"), "dark": ("#151b23", "#3d444d", "#0d1117")}
+GREEN = {"light": ("#dafbe1", "#116329"), "dark": ("#12261e", "#3fb950")}
+RED = {"light": ("#ffebe9", "#82071e"), "dark": ("#25171c", "#f85149")}
+ACCENT = {"light": "#0969da", "dark": "#4493f8"}
+SEARCH = f"https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3A{ME}+-user%3A{ME}"
 
 
 def intro():
@@ -199,116 +187,91 @@ def intro():
                              for i, l in enumerate(lines)))
 
 
-def title(merged, count):
-    head = "Open Source"
-    sub = (f"{merged} PRs merged into {count} projects, numbered in the order they first took my work. "
-           "Each dot is one PR. Click around and find out.")
-    lines = wrap(sub, ("serif", 400), 18, W - 40)
-    svg("periodic-title", W, 40 + 28 * len(lines) + 6, f"{head}. {sub}",
-        lambda c, t: c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
-        + "".join(c.text(W / 2, 66 + 28 * i, l, 18, ("serif", 400), MUTED[t], "middle")
-                  for i, l in enumerate(lines)))
-    return f"{head}. {sub}"
-
-
-def tile(n, sym, repo, merged, cat, mark):
-    name = repo.split("/")[1]
-    size = 12
-    lines = wrap(name, ("serif", 400), size, TILE - 2 * PAD - 16, "-")
-    if len(lines) > 2:
-        size = 10.5
-        lines = wrap(name, ("serif", 400), size, TILE - 2 * PAD - 8, "-")
-    label, lf, le, df, de = CONF["categories"][cat]
-    s = TILE - 2 * PAD
-    sy, ny = (86, 116) if len(lines) == 1 else (78, 110)
-    per, step, r = (12, 9, 3) if merged <= 12 else (13, 6, 2)   # many PRs: smaller dots in rows
+def stats(merged, count, orgs, since):
+    """The heading and the running totals, in one card."""
+    head, sub = "Open Source", "Pull requests I’ve had merged into other people’s projects."
+    cols = [(str(merged), "pull requests merged"), (str(count), "projects"),
+            (str(orgs), "organisations"), (since, "first merged")]
+    top, h = 96, 96 + 118
+    cw = W / len(cols)
 
     def draw(c, t):
-        fill, edge = (lf, le) if t == "light" else (df, de)
-        out = f'<rect x="{PAD + .5}" y="{PAD + .5}" width="{s - 1}" height="{s - 1}" rx="7" fill="{fill}" stroke="{edge}"/>'
-        nx = PAD + 10
-        if mark:
-            out += (f'<clipPath id="m"><rect x="{PAD + 9}" y="{PAD + 8}" width="16" height="16" rx="4"/></clipPath>'
-                    f'<image href="{mark}" x="{PAD + 9}" y="{PAD + 8}" width="16" height="16" clip-path="url(#m)"/>')
-            nx += 21
-        out += c.text(nx, PAD + 20, str(n), 14, ("serif", 400), MUTED[t])
-        out += "".join(f'<circle cx="{TILE - PAD - 14 - step * (k % per):.1f}" cy="{PAD + 15 + step * (k // per)}" '
-                       f'r="{r}" fill="{INK[t]}"/>' for k in range(merged))
-        out += c.text(TILE / 2, sy, sym, 54, ("serif", 600), INK[t], "middle")
-        out += "".join(c.text(TILE / 2, ny + 14 * i, l, size, ("serif", 400), MUTED[t], "middle")
-                       for i, l in enumerate(lines))
-        return f'<g class="t">{out}</g>'
+        bg, edge, _ = CARD[t]
+        out = c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
+        out += c.text(W / 2, 64, sub, 18, ("serif", 400), MUTED[t], "middle")
+        out += f'<rect x=".5" y="{top + .5}" width="{W - 1}" height="{h - top - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+        for i, (num, lab) in enumerate(cols):
+            x = cw * i + cw / 2
+            if i:
+                out += f'<line x1="{cw * i:.1f}" y1="{top + 24}" x2="{cw * i:.1f}" y2="{h - 24}" stroke="{edge}"/>'
+            size = min(40, 40 * (cw - 56) / width(num, ("serif", 600), 40))
+            out += c.text(x, top + 62, num, round(size, 1), ("serif", 600), INK[t], "middle")
+            out += c.text(x, top + 90, lab, 15, ("serif", 400), MUTED[t], "middle")
+        return out
 
-    css = (f".t{{animation:in .5s ease-out {0.05 * n:.2f}s both}}"
-           "@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
-           "@media (prefers-reduced-motion:reduce){.t{animation:none}}")
-    alt = f"{n}. {sym}, {repo}: {merged} merged pull request{'s' if merged > 1 else ''} ({label.lower()})"
-    svg(f"el-{slug(repo)}", TILE, TILE, alt, draw, css)
+    alt = f"{head}. {sub} " + ", ".join(f"{n} {l}" for n, l in cols) + "."
+    svg("stats", W, h, alt, draw)
     return alt
 
 
-def featured(f):
-    """A larger card for one pull request: what it is, a few lines of the change, and the review."""
-    pad, mono = 22, ("mono", 400)
+def card(i, f):
+    """One pull request: what changed, a few lines of it, and what the maintainer said."""
+    name, pad, mono = f"pr-{i}", 24, ("mono", 400)
+    mark = logo(f["repo"].split("/")[0])
     title_lines = wrap(f["title"], ("serif", 600), 23, W - 2 * pad)
     note_lines = wrap(f["note"], ("serif", 400), 17, W - 2 * pad)
-    quote_lines = wrap(f"“{f['quote']}”", ("italic", 400), 18, W - 2 * pad - 16) if f.get("quote") else []
-    y_title = 66
-    y_note = y_title + 30 * (len(title_lines) - 1) + 32
+    quote_lines = wrap(f"“{f['quote']}”", ("italic", 400), 17, W - 2 * pad - 40) if f.get("quote") else []
+    y_title = 70
+    y_note = y_title + 30 * (len(title_lines) - 1) + 31
     y_code = y_note + 25 * (len(note_lines) - 1) + 22
     code_h = 22 * len(f["diff"]) + 20
-    y_quote = y_code + code_h + 34
-    h = (y_quote + 27 * (len(quote_lines) - 1) + 34 + 14) if quote_lines else y_code + code_h + pad
-    GREEN = {"light": ("#dafbe1", "#116329"), "dark": ("#12261e", "#3fb950")}
-    RED = {"light": ("#ffebe9", "#82071e"), "dark": ("#25171c", "#f85149")}
-    CARD = {"light": ("#f6f8fa", "#d1d9e0", "#ffffff"), "dark": ("#151b23", "#3d444d", "#0d1117")}
+    y_q = y_code + code_h + 20                       # top of the review box
+    q_h = 26 * len(quote_lines) + 58 if quote_lines else 0
+    h = (y_q + q_h if quote_lines else y_code + code_h) + pad
 
     def draw(c, t):
         bg, edge, code_bg = CARD[t]
         out = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
-        out += c.text(pad, 36, f"Featured pull request · {f['repo']} #{f['number']}", 15, ("serif", 400), MUTED[t])
-        out += "".join(c.text(pad, y_title + 30 * i, l, 23, ("serif", 600), INK[t]) for i, l in enumerate(title_lines))
-        out += "".join(c.text(pad, y_note + 25 * i, l, 17, ("serif", 400), MUTED[t]) for i, l in enumerate(note_lines))
+        x = pad
+        if mark:
+            out += (f'<clipPath id="m"><rect x="{pad}" y="25" width="18" height="18" rx="4"/></clipPath>'
+                    f'<image href="{mark}" x="{pad}" y="25" width="18" height="18" clip-path="url(#m)"/>')
+            x += 26
+        out += c.text(x, 39, f"{f['repo']}  ·  #{f['number']}", 15, ("serif", 400), MUTED[t])
+        out += c.text(W - pad, 39, "Merged", 15, ("serif", 400), GREEN[t][1], "end")
+        out += "".join(c.text(pad, y_title + 30 * k, l, 23, ("serif", 600), INK[t]) for k, l in enumerate(title_lines))
+        out += "".join(c.text(pad, y_note + 25 * k, l, 17, ("serif", 400), MUTED[t]) for k, l in enumerate(note_lines))
         out += f'<rect x="{pad}" y="{y_code}" width="{W - 2 * pad}" height="{code_h}" rx="6" fill="{code_bg}" stroke="{edge}"/>'
-        for i, line in enumerate(f["diff"]):
-            y = y_code + 10 + 22 * i
+        for k, line in enumerate(f["diff"]):
+            y = y_code + 10 + 22 * k
             kind = line[:1]
-            col = INK[t]
+            col = MUTED[t]
             if kind in "+-":
                 row, col = (GREEN if kind == "+" else RED)[t]
                 out += f'<rect x="{pad + 1}" y="{y}" width="{W - 2 * pad - 2}" height="22" fill="{row}"/>'
-            out += c.text(pad + 12, y + 16, line, 12.5, mono, col if kind in "+-" else MUTED[t])
+            out += c.text(pad + 12, y + 16, line, 12.5, mono, col)
         if quote_lines:
-            out += f'<rect x="{pad}" y="{y_quote - 20}" width="3" height="{27 * len(quote_lines) + 30}" rx="1.5" fill="{edge}"/>'
-            out += "".join(c.text(pad + 16, y_quote + 27 * i, l, 18, ("italic", 400), INK[t])
-                           for i, l in enumerate(quote_lines))
-            out += c.text(pad + 16, y_quote + 27 * (len(quote_lines) - 1) + 30, f"— {f['quote_by']}, on review",
-                          15, ("serif", 400), MUTED[t])
+            out += f'<rect x="{pad}" y="{y_q}" width="{W - 2 * pad}" height="{q_h}" rx="6" fill="{code_bg}" stroke="{edge}"/>'
+            out += f'<rect x="{pad}" y="{y_q}" width="4" height="{q_h}" rx="2" fill="{ACCENT[t]}"/>'
+            out += c.text(pad + 20, y_q + 26, "From the review", 13, ("serif", 600), ACCENT[t])
+            out += "".join(c.text(pad + 20, y_q + 52 + 26 * k, l, 17, ("italic", 400), INK[t])
+                           for k, l in enumerate(quote_lines))
+            out += c.text(W - pad - 18, y_q + 26, f"@{f['quote_by']}, {f['role']}", 13, ("serif", 400),
+                          MUTED[t], "end")
         return out
 
-    alt = f"Featured pull request: {f['repo']} #{f['number']}, {f['title']}. {f['note']}"
+    alt = f"{f['repo']} #{f['number']}, merged: {f['title']}. {f['note']}"
     if quote_lines:
-        alt += f" Review: “{f['quote']}” ({f['quote_by']})"
-    svg("featured", W, h, alt, draw)
-    return alt
+        alt += f" From the review, @{f['quote_by']}: “{f['quote']}”"
+    svg(name, W, h, alt, draw)
+    return pic(name, alt, W, f"https://github.com/{f['repo']}/pull/{f['number']}")
 
 
-def reactions(items):
-    """Short things maintainers said when merging, one image each so each links to its comment."""
-    head = "What maintainers said"
-    svg("reactions-title", W, 44, head,
-        lambda c, t: c.text(W / 2, 32, head, 24, ("serif", 600), INK[t], "middle"))
-    out = []
-    for i, r in enumerate(items, 1):
-        lines = wrap(f"“{r['text']}”", ("italic", 400), 19, W - 80)
-        h = 26 + 28 * (len(lines) - 1) + 30 + 10
-        by = f"{r['who']}, {r['repo']}"
-        svg(f"reaction-{i}", W, h, f"“{r['text']}” ({by})",
-            lambda c, t, lines=lines, by=by: "".join(
-                c.text(W / 2, 24 + 28 * k, l, 19, ("italic", 400), INK[t], "middle") for k, l in enumerate(lines))
-            + c.text(W / 2, 24 + 28 * (len(lines) - 1) + 28, f"— {by}", 15, ("serif", 400), MUTED[t], "middle"))
-        out.append(pic(f"reaction-{i}", f"“{r['text']}” ({by})", W, r["url"]))
-    return pic("reactions-title", head, W), out
+def more(merged):
+    label = f"See all {merged} merged pull requests →"
+    svg("all-prs", W, 40, label,
+        lambda c, t: c.text(W / 2, 26, label, 18, ("serif", 400), ACCENT[t], "middle"))
+    return pic("all-prs", label, W, SEARCH)
 
 
 # ---------------------------------------------------------------- README
@@ -319,43 +282,26 @@ HEADER = """<p align="center">
   <a href="https://akshatb.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/site-dark.svg"><img src="assets/site-light.svg" alt="akshatb.com"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:bhaskarakshat22@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.svg"><img src="assets/email-light.svg" alt="bhaskarakshat22@gmail.com"></picture></a>
 </p>
 """
-POND = """<p align="center">
-  <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
-</p>
-"""
+
+
+def block(*items):
+    return '<p align="center">\n  ' + "\n  <br><br>\n  ".join(items) + "\n</p>\n"
 
 
 def build():
     intro()
     groups = projects()
-    taken, cells = set(), []
-    for n, (repo, prs) in enumerate(groups, 1):
-        sym = symbol_for(repo, taken)
-        taken.add(sym)
-        cat = CONF["projects"].get(repo, [None, CONF["default_category"]])[1]
-        alt = tile(n, sym, repo, len(prs), cat, logo(repo.split("/")[0]))
-        cells.append(pic(f"el-{slug(repo)}", alt, TILE,
-                         f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{ME}+is%3Amerged"))
-    keep = {f"el-{slug(r)}-{t}.svg" for r, _ in groups for t in ("light", "dark")}
-    for old in os.listdir(ASSETS):
-        if old.startswith("el-") and old not in keep:
-            os.remove(os.path.join(ASSETS, old))
-
     merged = sum(len(p) for _, p in groups)
-    block = [pic("periodic-title", title(merged, len(groups)), W) + "\n  <br><br>"]
-    block += ["".join(cells[i:i + 5]) + "<br>" for i in range(0, len(cells), 5)]
-    readme = [HEADER, '<p align="center">\n  ' + pic("intro", INTRO, W) + "\n</p>\n",
-              '<p align="center">\n  ' + "\n  ".join(block) + "\n</p>\n"]
-    if CONF.get("featured"):
-        f = CONF["featured"]
-        readme.append('<p align="center">\n  ' + pic("featured", featured(f), W,
-                      f"https://github.com/{f['repo']}/pull/{f['number']}") + "\n</p>\n")
-    if CONF.get("reactions"):
-        head, items = reactions(CONF["reactions"])
-        readme.append('<p align="center">\n  ' + head + "\n  <br>\n  " + "\n  <br>\n  ".join(items) + "\n</p>\n")
-    readme.append(POND)
+    orgs = len({r.split("/")[0] for r, _ in groups if org_id(r.split("/")[0])})
+    first = min(p["pull_request"]["merged_at"] for _, prs in groups for p in prs)
+    since = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(first[5:7]) - 1] + " " + first[:4]
+    stats_alt = stats(merged, len(groups), orgs, since)
+    cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
+    readme = [HEADER, block(pic("intro", INTRO, W)),
+              block(pic("stats", stats_alt, W, SEARCH)),
+              block(*cards, more(merged))]
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
-    print(f"{merged} merged PRs across {len(groups)} projects")
+    print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations) since {since}")
 
 
 def inspect(targets):

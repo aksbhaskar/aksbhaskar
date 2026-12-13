@@ -1,45 +1,13 @@
 {
   "author": "aksbhaskar",
-  "exclude_owners": ["aksbhaskar", "Ishaan3H"],
-  "exclude_repos": ["nothariharan/sheldon", "nothariharan/forge"],
-  "categories": {
-    "dev":   ["Developer tools",       "#dbeafe", "#93c5fd", "#0f2a45", "#1f4b78"],
-    "term":  ["Terminals and editors", "#dcfce7", "#86efac", "#0f3320", "#1c5a37"],
-    "data":  ["Data and notebooks",    "#fef3c7", "#fcd34d", "#3a2b07", "#6b4f0f"],
-    "agent": ["AI agents",             "#ffe4e6", "#fda4af", "#3f1219", "#6e2230"],
-    "home":  ["Media and home",        "#ccfbf1", "#5eead4", "#0b302d", "#165750"],
-    "gfx":   ["3D, chess and robots",  "#ffedd5", "#fdba74", "#3b1f08", "#6a3a12"],
-    "math":  ["Maths and academia",    "#e5e7eb", "#9ca3af", "#22272e", "#444c56"]
-  },
-  "default_category": "math",
-  "projects": {
-    "Gathin23/cleanyourtv":                        ["Tv", "home"],
-    "ttbc-dev/taisan":                             ["Ta", "dev"],
-    "gdt050579/AppCUI-rs":                         ["Ac", "term"],
-    "iamahsanmehmood/openskp":                     ["Os", "gfx"],
-    "crazywhalecc/static-php-cli":                 ["Sp", "dev"],
-    "copper-project/copper-rs":                    ["Cu", "gfx"],
-    "FoxxMD/multi-scrobbler":                      ["Mu", "home"],
-    "REditorSupport/vscode-R":                     ["Vr", "term"],
-    "brekkylab/ailoy":                             ["Ai", "agent"],
-    "featrs/featrs":                               ["Fe", "data"],
-    "ccfddl/ccf-deadlines":                        ["Cc", "math"],
-    "anthonyamaro15/nevi":                         ["Nv", "term"],
-    "saksham10arora-dotcom/everything-claude-codex": ["Ex", "agent"],
-    "dotnet/msbuild":                              ["Ms", "dev"],
-    "EschatiaLabs/reevesagents":                   ["Re", "agent"],
-    "drallgood/audiobookshelf-hardcover-sync":     ["Ab", "home"],
-    "shuxiachai/academic-commercialization-agent": ["Ag", "agent"],
-    "jsnyder/quorum":                              ["Qu", "dev"],
-    "Sofie-Automation/sofie-mos-connection":       ["So", "home"],
-    "franciscoBSalgueiro/en-croissant":            ["Ec", "gfx"],
-    "custom-components/pyscript":                  ["Py", "home"],
-    "jxxghp/MoviePilot":                           ["Mp", "home"],
-    "repowise-dev/repowise":                       ["Rw", "dev"],
-    "Kuberwastaken/leanvidhan":                    ["Lv", "math"],
-    "vshulcz/deja-vu":                             ["Dv", "term"],
-    "jupyterlab/jupyter-renderers":                ["Jr", "data"]
-  },
+  "exclude_owners": [
+    "aksbhaskar",
+    "Ishaan3H"
+  ],
+  "exclude_repos": [
+    "nothariharan/sheldon",
+    "nothariharan/forge"
+  ],
   "logos": {
     "anthonyamaro15": false,
     "brekkylab": 130592615,
@@ -68,23 +36,18 @@
     "ttbc-dev": 360892684,
     "vshulcz": false
   },
-  "featured": {
-    "repo": "dotnet/msbuild",
-    "number": 15771,
-    "title": "Report missing values for command-line properties",
-    "note": "MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp.",
-    "diff": [
-      "$ msbuild -p:Configuration",
-      "- MSBUILD : error MSB1006: Property is not valid.",
-      "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
-      "+   defined on the command line."
-    ]
-  },
-  "reactions": [
-    {"text": "The three keys work and the tests are good: I broke the code five ways and they caught each one.", "who": "@anthonyamaro15", "repo": "nevi", "url": "https://github.com/anthonyamaro15/nevi/pull/530#issuecomment-7537826854"},
-    {"text": "The six tests cover each case the issue lists, and the setter-order test catches the builder slips the first five let through.", "who": "@nuriyoo", "repo": "ailoy", "url": "https://github.com/brekkylab/ailoy/pull/705#issuecomment-7507269192"},
-    {"text": "Code looks good: every create() entry point from #844’s table is checked before anything is written, and the same-bytes test after rejected calls is a nice touch.", "who": "@iamahsanmehmood", "repo": "openskp", "url": "https://github.com/iamahsanmehmood/openskp/pull/857#pullrequestreview-6234219951"},
-    {"text": "Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.", "who": "@craigbarratt", "repo": "pyscript", "url": "https://github.com/custom-components/pyscript/pull/957#pullrequestreview-6228875167"},
-    {"text": "Thanks for the clean fix and fuzz targets.", "who": "@vshulcz", "repo": "deja-vu", "url": "https://github.com/vshulcz/deja-vu/pull/6548#issuecomment-7601236346"}
+  "cards": [
+    {
+      "repo": "dotnet/msbuild",
+      "number": 15771,
+      "title": "Report missing values for command-line properties",
+      "note": "MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp.",
+      "diff": [
+        "$ msbuild -p:Configuration",
+        "- MSBUILD : error MSB1006: Property is not valid.",
+        "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
+        "+   defined on the command line."
+      ]
+    }
   ]
 }
