@@ -93,6 +93,21 @@
       "quote": "The three keys work and the tests are good: I broke the code five ways and they caught each one.",
       "quote_by": "anthonyamaro15",
       "role": "nevi’s maintainer"
+    },
+    {
+      "repo": "vshulcz/deja-vu",
+      "number": 6548,
+      "title": "Strip DCS, SOS, PM and APC strings and C1 string bodies",
+      "note": "deja-vu’s redactor removed OSC escape sequences but let the other terminal string sequences through. This strips all of them, in 7-bit and 8-bit form, keeps the words around an unterminated one, and adds fuzz tests.",
+      "diff": [
+        "- case ']': // OSC: runs to a BEL or to ST (ESC \\)",
+        "+ case ']', 'P', 'X', '^', '_': // OSC, DCS, SOS, PM, APC: strings",
+        "+     end, _ := skipString(runes, i+2)",
+        "+     return end"
+      ],
+      "quote": "Catching both 7-bit ESC introducers and 8-bit C1 string introducers while preserving surrounding words on unterminated inputs closes an annoying terminal escape gap. Thanks for the clean fix and fuzz targets.",
+      "quote_by": "vshulcz",
+      "role": "deja-vu’s maintainer"
     }
   ]
 }
