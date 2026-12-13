@@ -64,6 +64,20 @@
       "quote": "Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.",
       "quote_by": "craigbarratt",
       "role": "pyscript’s author"
+    },
+    {
+      "repo": "franciscoBSalgueiro/en-croissant",
+      "number": 1165,
+      "title": "Node count in the analysis panel wraps after 2^32 nodes",
+      "note": "En Croissant stored the chess engine’s node count in 32 bits, so a long search wrapped back to zero after about 4.3 billion nodes. Now it’s 64 bits, with a test that parses a count of 10.4 billion.",
+      "diff": [
+        "  pub struct BestMoves {",
+        "-     nodes: u32,",
+        "+     #[specta(type = f64)]",
+        "+     nodes: u64,",
+        "-     best_moves.nodes = nodes as u32;",
+        "+     best_moves.nodes = nodes;"
+      ]
     }
   ]
 }

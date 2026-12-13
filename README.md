@@ -17,5 +17,7 @@
   <br><br>
   <a href="https://github.com/custom-components/pyscript/pull/957"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-2-dark.svg"><img src="assets/pr-2-light.svg" width="760" alt="custom-components/pyscript #957, merged: Add jupyter_bind_address setting for the Jupyter kernel TCP servers. pyscript’s Jupyter kernel always listened on every network interface. The new setting lets you keep it local, and an address that isn’t an IP is caught when the config loads instead of surfacing as a vague port error. From the review, @craigbarratt: “Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.”"></picture></a>
   <br><br>
+  <a href="https://github.com/franciscoBSalgueiro/en-croissant/pull/1165"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-3-dark.svg"><img src="assets/pr-3-light.svg" width="760" alt="franciscoBSalgueiro/en-croissant #1165, merged: Node count in the analysis panel wraps after 2^32 nodes. En Croissant stored the chess engine’s node count in 32 bits, so a long search wrapped back to zero after about 4.3 billion nodes. Now it’s 64 bits, with a test that parses a count of 10.4 billion."></picture></a>
+  <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 76 merged pull requests →"></picture></a>
 </p>
