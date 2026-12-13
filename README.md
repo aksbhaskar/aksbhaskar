@@ -15,5 +15,7 @@
 <p align="center">
   <a href="https://github.com/dotnet/msbuild/pull/15771"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-1-dark.svg"><img src="assets/pr-1-light.svg" width="760" alt="dotnet/msbuild #15771, merged: Report missing values for command-line properties. MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp."></picture></a>
   <br><br>
+  <a href="https://github.com/custom-components/pyscript/pull/957"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-2-dark.svg"><img src="assets/pr-2-light.svg" width="760" alt="custom-components/pyscript #957, merged: Add jupyter_bind_address setting for the Jupyter kernel TCP servers. pyscript’s Jupyter kernel always listened on every network interface. The new setting lets you keep it local, and an address that isn’t an IP is caught when the config loads instead of surfacing as a vague port error. From the review, @craigbarratt: “Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.”"></picture></a>
+  <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 76 merged pull requests →"></picture></a>
 </p>

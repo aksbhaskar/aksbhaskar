@@ -48,6 +48,22 @@
         "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
         "+   defined on the command line."
       ]
+    },
+    {
+      "repo": "custom-components/pyscript",
+      "number": 957,
+      "title": "Add jupyter_bind_address setting for the Jupyter kernel TCP servers",
+      "note": "pyscript’s Jupyter kernel always listened on every network interface. The new setting lets you keep it local, and an address that isn’t an IP is caught when the config loads instead of surfacing as a vague port error.",
+      "diff": [
+        "  pyscript:",
+        "+   jupyter_bind_address: 127.0.0.1",
+        "",
+        "- server = await asyncio.start_server(callback, \"0.0.0.0\", self.avail_port)",
+        "+ server = await asyncio.start_server(callback, self.bind_address, self.avail_port)"
+      ],
+      "quote": "Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.",
+      "quote_by": "craigbarratt",
+      "role": "pyscript’s author"
     }
   ]
 }
