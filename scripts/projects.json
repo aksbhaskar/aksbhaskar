@@ -78,6 +78,21 @@
         "-     best_moves.nodes = nodes as u32;",
         "+     best_moves.nodes = nodes;"
       ]
+    },
+    {
+      "repo": "anthonyamaro15/nevi",
+      "number": 530,
+      "title": "Add [D, ]D and Ctrl+w d for diagnostics",
+      "note": "nevi is a Vim-style editor written in Rust. These three Neovim keys jump to the first and last diagnostic and open the ones on the cursor line in a float, and they land where Neovim does at all 19 cursor positions the maintainer tested.",
+      "diff": [
+        "- Status: 408 keybinds implemented, 119 planned Vim/Neovim parity defaults.",
+        "+ Status: 411 keybinds implemented, 116 planned Vim/Neovim parity defaults.",
+        "+ | [D / ]D   | Go to the first / last diagnostic in the buffer      |",
+        "+ | Ctrl+w d  | Show the diagnostics for the cursor line in a float  |"
+      ],
+      "quote": "The three keys work and the tests are good: I broke the code five ways and they caught each one.",
+      "quote_by": "anthonyamaro15",
+      "role": "nevi’s maintainer"
     }
   ]
 }

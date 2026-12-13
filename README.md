@@ -19,5 +19,7 @@
   <br><br>
   <a href="https://github.com/franciscoBSalgueiro/en-croissant/pull/1165"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-3-dark.svg"><img src="assets/pr-3-light.svg" width="760" alt="franciscoBSalgueiro/en-croissant #1165, merged: Node count in the analysis panel wraps after 2^32 nodes. En Croissant stored the chess engine’s node count in 32 bits, so a long search wrapped back to zero after about 4.3 billion nodes. Now it’s 64 bits, with a test that parses a count of 10.4 billion."></picture></a>
   <br><br>
+  <a href="https://github.com/anthonyamaro15/nevi/pull/530"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-4-dark.svg"><img src="assets/pr-4-light.svg" width="760" alt="anthonyamaro15/nevi #530, merged: Add [D, ]D and Ctrl+w d for diagnostics. nevi is a Vim-style editor written in Rust. These three Neovim keys jump to the first and last diagnostic and open the ones on the cursor line in a float, and they land where Neovim does at all 19 cursor positions the maintainer tested. From the review, @anthonyamaro15: “The three keys work and the tests are good: I broke the code five ways and they caught each one.”"></picture></a>
+  <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 76 merged pull requests →"></picture></a>
 </p>
