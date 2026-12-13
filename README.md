@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source. Pull requests I’ve had merged into other people’s projects. 76 pull requests merged, 28 projects, 13 organisations, Oct 2026 first merged."></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source. Pull requests I’ve had merged into other people’s projects. 76 pull requests merged, 28 projects, 13 organisations."></picture></a>
 </p>
 
 <p align="center">

@@ -187,11 +187,11 @@ def intro():
                              for i, l in enumerate(lines)))
 
 
-def stats(merged, count, orgs, since):
+def stats(merged, count, orgs):
     """The heading and the running totals, in one card."""
     head, sub = "Open Source", "Pull requests I’ve had merged into other people’s projects."
     cols = [(str(merged), "pull requests merged"), (str(count), "projects"),
-            (str(orgs), "organisations"), (since, "first merged")]
+            (str(orgs), "organisations")]
     top, h = 96, 96 + 118
     cw = W / len(cols)
 
@@ -293,15 +293,13 @@ def build():
     groups = projects()
     merged = sum(len(p) for _, p in groups)
     orgs = len({r.split("/")[0] for r, _ in groups if org_id(r.split("/")[0])})
-    first = min(p["pull_request"]["merged_at"] for _, prs in groups for p in prs)
-    since = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(first[5:7]) - 1] + " " + first[:4]
-    stats_alt = stats(merged, len(groups), orgs, since)
+    stats_alt = stats(merged, len(groups), orgs)
     cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
     readme = [HEADER, block(pic("intro", INTRO, W)),
               block(pic("stats", stats_alt, W, SEARCH)),
               block(*cards, more(merged))]
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
-    print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations) since {since}")
+    print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
 
 
 def inspect(targets):
