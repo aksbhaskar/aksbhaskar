@@ -189,16 +189,15 @@ def intro():
 
 def stats(merged, count, orgs):
     """The heading and the running totals, in one card."""
-    head, sub = "Open Source", "Pull requests I’ve had merged into other people’s projects."
+    head = "Open Source"
     cols = [(str(merged), "pull requests merged"), (str(count), "projects"),
             (str(orgs), "organisations")]
-    top, h = 96, 96 + 118
+    top, h = 60, 60 + 118
     cw = W / len(cols)
 
     def draw(c, t):
         bg, edge, _ = CARD[t]
         out = c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
-        out += c.text(W / 2, 64, sub, 18, ("serif", 400), MUTED[t], "middle")
         out += f'<rect x=".5" y="{top + .5}" width="{W - 1}" height="{h - top - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
         for i, (num, lab) in enumerate(cols):
             x = cw * i + cw / 2
@@ -209,7 +208,7 @@ def stats(merged, count, orgs):
             out += c.text(x, top + 90, lab, 15, ("serif", 400), MUTED[t], "middle")
         return out
 
-    alt = f"{head}. {sub} " + ", ".join(f"{n} {l}" for n, l in cols) + "."
+    alt = f"{head}: " + ", ".join(f"{n} {l}" for n, l in cols) + "."
     svg("stats", W, h, alt, draw)
     return alt
 
