@@ -36,7 +36,3 @@
   <br>
   <a href="https://github.com/vshulcz/deja-vu/pull/6548#issuecomment-7601236346"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/reaction-5-dark.svg"><img src="assets/reaction-5-light.svg" width="760" alt="“Thanks for the clean fix and fuzz targets.” (@vshulcz, deja-vu)"></picture></a>
 </p>
-
-<p align="center">
-  <a href="https://akshatb.com/alternate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.gif"><img src="assets/pond-light.gif" width="448" alt="An ASCII koi pond. Click to visit it and feed the koi."></picture></a>
-</p>
