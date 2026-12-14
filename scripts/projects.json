@@ -9,14 +9,17 @@
     "nothariharan/forge"
   ],
   "logos": {
+    "Aaqibhafeezkhan": false,
     "anthonyamaro15": false,
     "brekkylab": 130592615,
     "ccfddl": 78136054,
+    "CodeWithCJ": false,
     "copper-project": 175140605,
     "crazywhalecc": false,
     "custom-components": 40870121,
     "dotnet": 9141961,
     "drallgood": false,
+    "erkamyaman": false,
     "EschatiaLabs": 343545633,
     "featrs": 318883575,
     "FoxxMD": false,
@@ -28,13 +31,16 @@
     "jupyterlab": 22800682,
     "jxxghp": false,
     "Kuberwastaken": false,
+    "Quinyte": 287434627,
     "REditorSupport": 31873058,
     "repowise-dev": 271941743,
     "saksham10arora-dotcom": false,
     "shuxiachai": false,
     "Sofie-Automation": 212365032,
     "ttbc-dev": 360892684,
-    "vshulcz": false
+    "vshulcz": false,
+    "vslinko": false,
+    "xdslproject": 87819669
   },
   "cards": [
     {
@@ -51,33 +57,51 @@
     },
     {
       "repo": "custom-components/pyscript",
-      "number": 957,
-      "title": "Add jupyter_bind_address setting for the Jupyter kernel TCP servers",
-      "note": "pyscript’s Jupyter kernel always listened on every network interface. The new setting lets you keep it local, and an address that isn’t an IP is caught when the config loads instead of surfacing as a vague port error.",
+      "number": 976,
+      "title": "Return the operator’s result from comparisons and skip truth-testing the last operand of and/or",
+      "note": "pyscript’s AST evaluator coerced every comparison to a bool and truth-tested the final operand of and/or. Now custom __eq__ objects and short-circuit expressions match CPython 3.14.",
       "diff": [
-        "  pyscript:",
-        "+   jupyter_bind_address: 127.0.0.1",
-        "",
-        "- server = await asyncio.start_server(callback, \"0.0.0.0\", self.avail_port)",
-        "+ server = await asyncio.start_server(callback, self.bind_address, self.avail_port)"
+        "- if not COMPARE_OPS[type(cmp_op)](left, right):",
+        "-     return False",
+        "+ val = COMPARE_OPS[type(cmp_op)](left, right)",
+        "+ if idx == last or not val:",
+        "+     return val"
       ],
-      "quote": "Thanks @aksbhaskar, both look great, and the schema test covers the edge cases nicely.",
+      "quote": "Thanks, this looks good. Every new test expression gives the same result in CPython 3.14, the new tests fail on master, and with current master merged in, mypy, ruff, pylint and the full suite are clean.",
       "quote_by": "craigbarratt",
       "role": "pyscript’s author"
     },
     {
-      "repo": "franciscoBSalgueiro/en-croissant",
-      "number": 1165,
-      "title": "Node count in the analysis panel wraps after 2^32 nodes",
-      "note": "En Croissant stored the chess engine’s node count in 32 bits, so a long search wrapped back to zero after about 4.3 billion nodes. Now it’s 64 bits, with a test that parses a count of 10.4 billion.",
+      "repo": "xdslproject/xdsl",
+      "number": 6946,
+      "title": "Insert index operations as they are built in convert-stencil-to-ll-mlir",
+      "note": "xDSL is a Python compiler toolkit built around MLIR. This refactor replaces accumulated op lists with a shared _insert_index helper that streams stencil index operations through PatternRewriter.",
       "diff": [
-        "  pub struct BestMoves {",
-        "-     nodes: u32,",
-        "+     #[specta(type = f64)]",
-        "+     nodes: u64,",
-        "-     best_moves.nodes = nodes as u32;",
-        "+     best_moves.nodes = nodes;"
+        "+ def _insert_index(rewriter: PatternRewriter, dim: int, rank: int, offset: int = 0):",
+        "+     index = rewriter.insert(IndexOp(...)).idx",
+        "+     if offset == 0:",
+        "+         return index",
+        "+     constant = rewriter.insert(arith.ConstantOp.from_int_and_width(offset, IndexType()))",
+        "+     return rewriter.insert(arith.AddiOp(index, constant)).result"
       ]
+    },
+    {
+      "repo": "REditorSupport/vscode-R",
+      "number": 2035,
+      "title": "Add the package’s own inst/include to the generated C/C++ configuration",
+      "note": "VS Code’s R extension now appends a package’s inst/include directory after compiler and LinkingTo paths so exported headers resolve without shadowing vendor headers, guarded by isDirSafe.",
+      "diff": [
+        "+ const instInclude = path.join(workspaceFolder, 'inst', 'include');",
+        "+ const compilerReportsInstInclude = compileInfo.compIncludes.some(",
+        "+     (v) => path.resolve(workspaceFolder, 'src', v) === instInclude,",
+        "+ );",
+        "+ if (!compilerReportsInstInclude && isDirSafe(instInclude)) {",
+        "+     envIncludes.push('${workspaceFolder}/inst/include');",
+        "+ }"
+      ],
+      "quote": "The include precedence issue is fixed. I reran the header collision fixture with the generated configuration, and Go to Definition in Microsoft C/C++ now selects the same header as R CMD SHLIB.",
+      "quote_by": "renkun-ken",
+      "role": "vscode-R’s maintainer"
     },
     {
       "repo": "anthonyamaro15/nevi",
