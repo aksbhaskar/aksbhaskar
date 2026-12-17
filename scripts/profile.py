@@ -277,6 +277,70 @@ def card(i, f):
     return pic(name, alt, W, f"https://github.com/{f['repo']}/pull/{f['number']}")
 
 
+def short(n):
+    return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
+
+
+def heading(name, text):
+    svg(name, W, 44, text, lambda c, t: c.text(W / 2, 32, text, 30, ("serif", 600), INK[t], "middle"))
+    return pic(name, text, W)
+
+
+TILE_W, TILE_H, PER_ROW = 240, 76, 3
+
+
+def tiles(groups):
+    """The organisations' repos I've had PRs merged into, most-starred first, as logo tiles."""
+    ranked = []
+    for repo, prs in groups:
+        owner = repo.split("/")[0]
+        if org_id(owner) and repo not in CONF.get("hide_tiles", []):
+            ranked.append((get(f"/repos/{repo}")["stargazers_count"], repo, len(prs)))
+    ranked.sort(reverse=True)
+    out = []
+    for i, (stars, repo, n) in enumerate(ranked[:CONF.get("tiles", 12)], 1):
+        mark = logo(repo.split("/")[0])
+        sub = f"{short(stars)} stars  ·  {n} PR{'s' if n > 1 else ''} merged"
+
+        def draw(c, t, repo=repo, mark=mark, sub=sub):
+            bg, edge, _ = CARD[t]
+            o = f'<rect x=".5" y=".5" width="{TILE_W - 1}" height="{TILE_H - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+            o += (f'<clipPath id="t"><rect x="16" y="20" width="36" height="36" rx="7"/></clipPath>'
+                  f'<image href="{mark}" x="16" y="20" width="36" height="36" clip-path="url(#t)"/>')
+            name = repo.split("/")[1]
+            size = min(17, 17 * (TILE_W - 80) / width(name, ("serif", 600), 17))
+            o += c.text(64, 35, name, round(size, 1), ("serif", 600), INK[t])
+            o += c.text(64, 56, sub, 13, ("serif", 400), MUTED[t])
+            return o
+
+        alt = f"{repo}: {sub.replace('  ·  ', ', ')}"
+        svg(f"org-{i}", TILE_W, TILE_H, alt, draw)
+        url = f"https://github.com/{repo}/pulls?q=" + urllib.parse.quote(f"is:pr author:{ME} is:closed")
+        out.append(pic(f"org-{i}", alt, TILE_W, url))
+    return [" ".join(out[k:k + PER_ROW]) for k in range(0, len(out), PER_ROW)]
+
+
+def role(i, r, groups):
+    """A project where I have more than contributor access."""
+    n = len(dict(groups).get(r["repo"], []))
+    title = f"{r['role']}  ·  {r['repo']}"
+    note = f"{r['note']} {n} pull requests merged."
+    lines = wrap(note, ("serif", 400), 17, W - 48)
+    h = 70 + 25 * len(lines)
+
+    def draw(c, t):
+        bg, edge, _ = CARD[t]
+        o = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+        o += f'<rect x=".5" y=".5" width="4" height="{h - 1}" rx="2" fill="{ACCENT[t]}"/>'
+        o += c.text(24, 40, title, 21, ("serif", 600), INK[t])
+        o += "".join(c.text(24, 68 + 25 * k, l, 17, ("serif", 400), MUTED[t]) for k, l in enumerate(lines))
+        return o
+
+    svg(f"role-{i}", W, h, f"{title}. {note}", draw)
+    url = f"https://github.com/{r['repo']}/pulls?q=" + urllib.parse.quote(f"is:pr author:{ME} is:merged")
+    return pic(f"role-{i}", f"{title}. {note}", W, url)
+
+
 def more(merged):
     label = f"See all {merged} merged pull requests →"
     svg("all-prs", W, 40, label,
@@ -305,9 +369,13 @@ def build():
     orgs = len({r.split("/")[0] for r, _ in groups if org_id(r.split("/")[0])})
     stats_alt = stats(merged, len(groups), orgs)
     cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
+    roles = [role(i, r, groups) for i, r in enumerate(CONF.get("roles", []), 1)]
     readme = [HEADER, block(pic("intro", INTRO, W)),
               block(pic("stats", stats_alt, W, SEARCH)),
-              block(*cards, more(merged))]
+              block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
+    if roles:
+        readme.append(block(heading("heading-roles", "Collaborator"), *roles))
+    readme.append(block(heading("heading-prs", "Selected pull requests"), *cards, more(merged)))
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
     print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
 

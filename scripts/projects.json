@@ -31,6 +31,7 @@
     "jupyterlab": 22800682,
     "jxxghp": false,
     "Kuberwastaken": false,
+    "libuv": 4030929,
     "pytorch": 21003710,
     "Quinyte": 287434627,
     "REditorSupport": 31873058,
@@ -38,6 +39,7 @@
     "saksham10arora-dotcom": false,
     "shuxiachai": false,
     "Sofie-Automation": 212365032,
+    "sveltejs": 23617963,
     "ttbc-dev": 360892684,
     "vshulcz": false,
     "vslinko": false,
@@ -58,6 +60,34 @@
       "quote": "lgtm, thank you",
       "quote_by": "atalman",
       "role": "PyTorch maintainer"
+    },
+    {
+      "repo": "sveltejs/svelte",
+      "number": 19674,
+      "title": "Restore component context after awaits in instance script expressions",
+      "note": "In Svelte 5’s async mode, code that ran after an await inside a component’s script, like setup(await load()) where setup calls onMount or getContext, lost the component context and threw lifecycle_outside_component. The compiler now restores it after each await, including in loops, on the client and in SSR.",
+      "diff": [
+        "- if (has_pickled) {",
+        "+ if (has_pickled || in_loop) {",
+        "      pickled.add(node);",
+        "+     has_pickled = true;"
+      ],
+      "quote": "thank you!",
+      "quote_by": "Rich-Harris",
+      "role": "Svelte’s creator"
+    },
+    {
+      "repo": "libuv/libuv",
+      "number": 5530,
+      "title": "Allow polling FreeBSD kqueue descriptors",
+      "note": "libuv is the event loop under Node.js. On FreeBSD 15.1, uv_poll_init() failed with ENOTTY on a kqueue descriptor, because neither way of making it non-blocking applies. It now accepts the descriptor once F_KINFO confirms it is a kqueue, tested on FreeBSD 15.1 and Linux. Merged by @bnoordhuis of Node.js core.",
+      "diff": [
+        "  if (err == UV_ENOTTY) {",
+        "+   struct kinfo_file kf;",
+        "+   kf.kf_structsize = sizeof(kf);",
+        "+   if (fcntl(fd, F_KINFO, &kf) == 0 && kf.kf_type == KF_TYPE_KQUEUE)",
+        "+     err = 0;"
+      ]
     },
     {
       "repo": "dotnet/msbuild",
@@ -101,69 +131,14 @@
       "quote": "We actually have a way to preserve the name hint also, it can be set on the rewriter directly, so individually inserted ops can also have the same hint. I think the way it's done in this PR was great though.",
       "quote_by": "superlopuh",
       "role": "xDSL’s maintainer"
-    },
+    }
+  ],
+  "tiles": 12,
+  "roles": [
     {
-      "repo": "REditorSupport/vscode-R",
-      "number": 2035,
-      "title": "Add the package’s own inst/include to the generated C/C++ configuration",
-      "note": "VS Code’s R extension now appends a package’s inst/include directory after compiler and LinkingTo paths so exported headers resolve without shadowing vendor headers, guarded by isDirSafe.",
-      "diff": [
-        "+ const instInclude = path.join(workspaceFolder, 'inst', 'include');",
-        "+ const compilerReportsInstInclude = compileInfo.compIncludes.some(",
-        "+     (v) => path.resolve(workspaceFolder, 'src', v) === instInclude,",
-        "+ );",
-        "+ if (!compilerReportsInstInclude && isDirSafe(instInclude)) {",
-        "+     envIncludes.push('${workspaceFolder}/inst/include');",
-        "+ }"
-      ],
-      "quote": "The include precedence issue is fixed. I reran the header collision fixture with the generated configuration, and Go to Definition in Microsoft C/C++ now selects the same header as R CMD SHLIB.",
-      "quote_by": "renkun-ken",
-      "role": "vscode-R’s maintainer"
-    },
-    {
-      "repo": "anthonyamaro15/nevi",
-      "number": 530,
-      "title": "Add [D, ]D and Ctrl+w d for diagnostics",
-      "note": "nevi is a Vim-style editor written in Rust. These three Neovim keys jump to the first and last diagnostic and open the ones on the cursor line in a float, and they land where Neovim does at all 19 cursor positions the maintainer tested.",
-      "diff": [
-        "- Status: 408 keybinds implemented, 119 planned Vim/Neovim parity defaults.",
-        "+ Status: 411 keybinds implemented, 116 planned Vim/Neovim parity defaults.",
-        "+ | [D / ]D   | Go to the first / last diagnostic in the buffer      |",
-        "+ | Ctrl+w d  | Show the diagnostics for the cursor line in a float  |"
-      ],
-      "quote": "The three keys work and the tests are good: I broke the code five ways and they caught each one.",
-      "quote_by": "anthonyamaro15",
-      "role": "nevi’s maintainer"
-    },
-    {
-      "repo": "vshulcz/deja-vu",
-      "number": 6548,
-      "title": "Strip DCS, SOS, PM and APC strings and C1 string bodies",
-      "note": "deja-vu’s redactor removed OSC escape sequences but let the other terminal string sequences through. This strips all of them, in 7-bit and 8-bit form, keeps the words around an unterminated one, and adds fuzz tests.",
-      "diff": [
-        "- case ']': // OSC: runs to a BEL or to ST (ESC \\)",
-        "+ case ']', 'P', 'X', '^', '_': // OSC, DCS, SOS, PM, APC: strings",
-        "+     end, _ := skipString(runes, i+2)",
-        "+     return end"
-      ],
-      "quote": "Catching both 7-bit ESC introducers and 8-bit C1 string introducers while preserving surrounding words on unterminated inputs closes an annoying terminal escape gap. Thanks for the clean fix and fuzz targets.",
-      "quote_by": "vshulcz",
-      "role": "deja-vu’s maintainer"
-    },
-    {
-      "repo": "iamahsanmehmood/openskp",
-      "number": 857,
-      "title": "Reject non-finite coordinates in create() and non-finite material opacity",
-      "note": "openskp writes SketchUp files. A NaN or infinite number used to go straight into the file; now every create() entry point rejects it before anything is written, and a rejected call leaves the output byte-for-byte the same.",
-      "diff": [
-        "+ if not math.isfinite(radius):",
-        "+     raise SkpWriteError(\"a curve radius must be finite\")",
-        "+ if not all(math.isfinite(float(v)) for v in translation):",
-        "+     raise SkpWriteError(\"translation must contain only finite numbers\")"
-      ],
-      "quote": "Code looks good: every create() entry point from #844’s table is checked before anything is written, and the same-bytes test after rejected calls is a nice touch.",
-      "quote_by": "iamahsanmehmood",
-      "role": "openskp’s maintainer"
+      "repo": "saksham10arora-dotcom/everything-claude-codex",
+      "role": "Collaborator",
+      "note": "Write and triage access on a shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server."
     }
   ]
 }
