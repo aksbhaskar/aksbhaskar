@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 143 pull requests merged, 44 projects, 22 organisations."></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 140+ pull requests merged, 44 projects, 22 organisations."></picture></a>
 </p>
 
 <p align="center">
@@ -25,9 +25,9 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-roles-dark.svg"><img src="assets/heading-roles-light.svg" width="760" alt="Collaborator"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-roles-dark.svg"><img src="assets/heading-roles-light.svg" width="760" alt="Core Maintainer"></picture>
   <br><br>
-  <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Collaborator  ·  saksham10arora-dotcom/everything-claude-codex. Write and triage access on a shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 47 pull requests merged."></picture></a>
+  <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/everything-claude-codex. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 47 pull requests merged."></picture></a>
 </p>
 
 <p align="center">
@@ -45,5 +45,5 @@
   <br><br>
   <a href="https://github.com/xdslproject/xdsl/pull/6954"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-6-dark.svg"><img src="assets/pr-6-light.svg" width="760" alt="xdslproject/xdsl #6954, merged: Insert ops directly instead of building lists in convert-stencil-to-ll-mlir. xDSL is a Python compiler toolkit built around MLIR. ApplyOpFieldSubviews, ApplyOpToParallel, StencilStoreToSubview and ReturnOpToMemRef now stream ops through rewriter.insert as they are built instead of collecting op lists. From the review, @superlopuh: “We actually have a way to preserve the name hint also, it can be set on the rewriter directly, so individually inserted ops can also have the same hint. I think the way it's done in this PR was great though.”"></picture></a>
   <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 143 merged pull requests →"></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 140+ merged pull requests →"></picture></a>
 </p>

@@ -137,8 +137,8 @@
   "roles": [
     {
       "repo": "saksham10arora-dotcom/everything-claude-codex",
-      "role": "Collaborator",
-      "note": "Write and triage access on a shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server."
+      "role": "Core Maintainer",
+      "note": "A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server."
     }
   ]
 }

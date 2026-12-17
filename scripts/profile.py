@@ -201,7 +201,7 @@ def intro():
 def stats(merged, count, orgs):
     """The heading and the running totals, in one card."""
     head = "Open Source"
-    cols = [(str(merged), "pull requests merged"), (str(count), "projects"),
+    cols = [(rounded(merged), "pull requests merged"), (str(count), "projects"),
             (str(orgs), "organisations")]
     top, h = 60, 60 + 118
     cw = W / len(cols)
@@ -277,6 +277,11 @@ def card(i, f):
     return pic(name, alt, W, f"https://github.com/{f['repo']}/pull/{f['number']}")
 
 
+def rounded(n):
+    """140+ rather than an exact count that changes every day."""
+    return f"{n // 10 * 10}+" if n >= 20 else str(n)
+
+
 def short(n):
     return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
 
@@ -342,7 +347,7 @@ def role(i, r, groups):
 
 
 def more(merged):
-    label = f"See all {merged} merged pull requests →"
+    label = f"See all {rounded(merged)} merged pull requests →"
     svg("all-prs", W, 40, label,
         lambda c, t: c.text(W / 2, 26, label, 18, ("serif", 400), ACCENT[t], "middle"))
     return pic("all-prs", label, W, SEARCH)
@@ -374,7 +379,7 @@ def build():
               block(pic("stats", stats_alt, W, SEARCH)),
               block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
     if roles:
-        readme.append(block(heading("heading-roles", "Collaborator"), *roles))
+        readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
     readme.append(block(heading("heading-prs", "Selected pull requests"), *cards, more(merged)))
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
     print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
