@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 112 pull requests merged, 40 projects, 20 organisations."></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 142 pull requests merged, 43 projects, 21 organisations."></picture></a>
 </p>
 
 <p align="center">
@@ -27,5 +27,5 @@
   <br><br>
   <a href="https://github.com/iamahsanmehmood/openskp/pull/857"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-7-dark.svg"><img src="assets/pr-7-light.svg" width="760" alt="iamahsanmehmood/openskp #857, merged: Reject non-finite coordinates in create() and non-finite material opacity. openskp writes SketchUp files. A NaN or infinite number used to go straight into the file; now every create() entry point rejects it before anything is written, and a rejected call leaves the output byte-for-byte the same. From the review, @iamahsanmehmood: “Code looks good: every create() entry point from #844’s table is checked before anything is written, and the same-bytes test after rejected calls is a nice touch.”"></picture></a>
   <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 112 merged pull requests →"></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 142 merged pull requests →"></picture></a>
 </p>
