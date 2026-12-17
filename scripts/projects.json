@@ -31,6 +31,7 @@
     "jupyterlab": 22800682,
     "jxxghp": false,
     "Kuberwastaken": false,
+    "pytorch": 21003710,
     "Quinyte": 287434627,
     "REditorSupport": 31873058,
     "repowise-dev": 271941743,
@@ -43,6 +44,21 @@
     "xdslproject": 87819669
   },
   "cards": [
+    {
+      "repo": "pytorch/pytorch",
+      "number": 209695,
+      "title": "Handle failed PowerShell OS queries on Windows in collect_env",
+      "note": "collect_env is the script PyTorch asks for in every bug report. On Windows it crashed with a TypeError when a PowerShell query for the OS or the Intel GPU driver failed, so the report couldn’t be made at all. It now handles empty output, with tests. Landed on main as 7403683.",
+      "diff": [
+        "  ret = run_and_read_all(run_lambda, 'powershell.exe \"gwmi …\"')",
+        "+ if not ret:",
+        "+     return None",
+        "  obj = json.loads(ret)"
+      ],
+      "quote": "lgtm, thank you",
+      "quote_by": "atalman",
+      "role": "PyTorch maintainer"
+    },
     {
       "repo": "dotnet/msbuild",
       "number": 15771,

@@ -41,15 +41,26 @@ def get(url, raw=False):
     return data if raw else json.loads(data)
 
 
-def merged_prs():
+def search_prs(query):
     prs, page = [], 1
-    q = urllib.parse.quote(f"is:pr is:merged author:{ME} -user:{ME}")
+    q = urllib.parse.quote(query)
     while True:
         d = get(f"/search/issues?q={q}&per_page=100&page={page}")
         prs += d["items"]
         if len(prs) >= d["total_count"] or not d["items"] or page == 10:
             return prs
         page += 1
+
+
+def merged_prs():
+    """Also PRs that a merge bot landed as a new commit, then closed with a "Merged" label, as
+    PyTorch's does: GitHub counts them as closed, not merged."""
+    return (search_prs(f"is:pr is:merged author:{ME} -user:{ME}")
+            + search_prs(f"is:pr is:unmerged label:Merged author:{ME} -user:{ME}"))
+
+
+def merged_at(pr):
+    return pr["pull_request"]["merged_at"] or pr["closed_at"]
 
 
 def projects():
@@ -60,7 +71,7 @@ def projects():
         if repo.split("/")[0] in CONF["exclude_owners"] or repo in CONF["exclude_repos"]:
             continue
         repos.setdefault(repo, []).append(pr)
-    return sorted(repos.items(), key=lambda kv: min(p["pull_request"]["merged_at"] for p in kv[1]))
+    return sorted(repos.items(), key=lambda kv: min(merged_at(p) for p in kv[1]))
 
 
 def org_id(owner):
