@@ -278,38 +278,30 @@ def card(i, f):
 
 
 def spotlight():
-    """The biggest projects I've had merged into, side by side under the intro, with large logos."""
+    """The biggest projects I've had merged into: a compact strip under the totals."""
     items = CONF.get("spotlight", [])
     if not items:
         return None
-    gap, top, pad, m = 16, 60, 20, 44
+    gap, h, m = 16, 76, 36
     pw = (W - gap * (len(items) - 1)) / len(items)
-    title_font, title_size = ("serif", 400), 15
-    titles = [wrap(f["title"], title_font, title_size, pw - 2 * pad) for f in items]
-    h = top + 150 + 21 * (max(len(t) for t in titles) - 1)
-    head = "Merged into " + " and ".join(f["name"] for f in items)
-    marks = [logo(f["repo"].split("/")[0], 160) for f in items]
+    marks = [logo(f["repo"].split("/")[0], 96) for f in items]
 
     def draw(c, t):
         bg, edge, _ = CARD[t]
-        out = c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
-        for i, (f, mark, lines) in enumerate(zip(items, marks, titles)):
+        out = ""
+        for i, (f, mark) in enumerate(zip(items, marks)):
             x0 = i * (pw + gap)
-            cx = x0 + pw / 2
-            out += (f'<rect x="{x0 + .5:.1f}" y="{top + .5}" width="{pw - 1:.1f}" height="{h - top - 1}" '
-                    f'rx="10" fill="{bg}" stroke="{edge}"/>')
-            out += (f'<clipPath id="s{i}"><rect x="{cx - m / 2:.1f}" y="{top + 20}" width="{m}" height="{m}" rx="9"/>'
-                    f'</clipPath><image href="{mark}" x="{cx - m / 2:.1f}" y="{top + 20}" width="{m}" height="{m}" '
+            out += (f'<rect x="{x0 + .5:.1f}" y=".5" width="{pw - 1:.1f}" height="{h - 1}" rx="10" '
+                    f'fill="{bg}" stroke="{edge}"/>')
+            out += (f'<clipPath id="s{i}"><rect x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" rx="8"/>'
+                    f'</clipPath><image href="{mark}" x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" '
                     f'clip-path="url(#s{i})"/>')
-            out += c.text(cx, top + 94, f["name"], 24, ("serif", 600), INK[t], "middle")
-            out += c.text(cx, top + 117, f"{f['repo']}  ·  #{f['number']}  ·  Merged", 14, ("serif", 400),
-                          GREEN[t][1], "middle")
-            out += "".join(c.text(cx, top + 140 + 21 * k, l, title_size, title_font, MUTED[t], "middle")
-                           for k, l in enumerate(lines))
+            out += c.text(x0 + 68, 34, f"Merged into {f['name']}", 18, ("serif", 600), INK[t])
+            out += c.text(x0 + 68, 56, f"{f['repo']}  ·  #{f['number']}", 13, ("serif", 400), GREEN[t][1])
         return out
 
-    alt = head + ": " + "; ".join(f"{f['repo']} #{f['number']}, {f['title']}" for f in items) + "."
-    svg("spotlight", W, h + 1, alt, draw)
+    alt = "; ".join(f"Merged into {f['name']}: {f['repo']} #{f['number']}, {f['title']}" for f in items) + "."
+    svg("spotlight", W, h, alt, draw)
     return pic("spotlight", alt, W, SEARCH)
 
 
@@ -335,7 +327,8 @@ def tiles(groups):
     ranked = []
     for repo, prs in groups:
         owner = repo.split("/")[0]
-        if org_id(owner) and repo not in CONF.get("hide_tiles", []):
+        spot = {f["repo"] for f in CONF.get("spotlight", [])}
+        if org_id(owner) and repo not in CONF.get("hide_tiles", []) and repo not in spot:
             ranked.append((get(f"/repos/{repo}")["stargazers_count"], repo, len(prs)))
     ranked.sort(reverse=True)
     out = []
@@ -412,10 +405,8 @@ def build():
     cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
     roles = [role(i, r, groups) for i, r in enumerate(CONF.get("roles", []), 1)]
     spot = spotlight()
-    readme = [HEADER, block(pic("intro", INTRO, W))]
-    if spot:
-        readme.append(block(spot))
-    readme += [block(pic("stats", stats_alt, W, SEARCH)),
+    readme = [HEADER, block(pic("intro", INTRO, W)),
+              block(*[pic("stats", stats_alt, W, SEARCH)] + ([spot] if spot else [])),
               block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
     if roles:
         readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
