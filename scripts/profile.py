@@ -87,12 +87,12 @@ def org_id(owner):
         return next((i["id"] for i in items if i["login"].lower() == owner.lower()), None)
 
 
-def logo(owner):
+def logo(owner, size=48):
     """The organisation's avatar as a small PNG data URI. People's photos are left out: not a logo."""
     oid = org_id(owner)
     if not oid:
         return None
-    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/u/{oid}?s=48&v=4", timeout=30) as r:
+    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/u/{oid}?s={size}&v=4", timeout=30) as r:
         return "data:image/png;base64," + base64.b64encode(r.read()).decode()
 
 
@@ -277,6 +277,42 @@ def card(i, f):
     return pic(name, alt, W, f"https://github.com/{f['repo']}/pull/{f['number']}")
 
 
+def spotlight():
+    """The biggest projects I've had merged into, side by side under the intro, with large logos."""
+    items = CONF.get("spotlight", [])
+    if not items:
+        return None
+    gap, top, pad, m = 16, 68, 24, 104
+    pw = (W - gap * (len(items) - 1)) / len(items)
+    title_font, title_size = ("serif", 400), 17
+    titles = [wrap(f["title"], title_font, title_size, pw - 2 * pad) for f in items]
+    h = top + 280 + 24 * (max(len(t) for t in titles) - 1)
+    head = "Merged into " + " and ".join(f["name"] for f in items)
+    marks = [logo(f["repo"].split("/")[0], 160) for f in items]
+
+    def draw(c, t):
+        bg, edge, _ = CARD[t]
+        out = c.text(W / 2, 38, head, 36, ("serif", 600), INK[t], "middle")
+        for i, (f, mark, lines) in enumerate(zip(items, marks, titles)):
+            x0 = i * (pw + gap)
+            cx = x0 + pw / 2
+            out += (f'<rect x="{x0 + .5:.1f}" y="{top + .5}" width="{pw - 1:.1f}" height="{h - top - 1}" '
+                    f'rx="14" fill="{bg}" stroke="{ACCENT[t]}" stroke-width="2"/>')
+            out += (f'<clipPath id="s{i}"><rect x="{cx - m / 2:.1f}" y="{top + 28}" width="{m}" height="{m}" rx="20"/>'
+                    f'</clipPath><image href="{mark}" x="{cx - m / 2:.1f}" y="{top + 28}" width="{m}" height="{m}" '
+                    f'clip-path="url(#s{i})"/>')
+            out += c.text(cx, top + 186, f["name"], 46, ("serif", 600), INK[t], "middle")
+            out += c.text(cx, top + 218, f"{f['repo']}  ·  #{f['number']}  ·  Merged", 16, ("serif", 400),
+                          GREEN[t][1], "middle")
+            out += "".join(c.text(cx, top + 250 + 24 * k, l, title_size, title_font, MUTED[t], "middle")
+                           for k, l in enumerate(lines))
+        return out
+
+    alt = head + ": " + "; ".join(f"{f['repo']} #{f['number']}, {f['title']}" for f in items) + "."
+    svg("spotlight", W, h + 1, alt, draw)
+    return pic("spotlight", alt, W, SEARCH)
+
+
 def rounded(n):
     """140+ rather than an exact count that changes every day."""
     return f"{n // 10 * 10}+" if n >= 20 else str(n)
@@ -375,8 +411,11 @@ def build():
     stats_alt = stats(merged, len(groups), orgs)
     cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
     roles = [role(i, r, groups) for i, r in enumerate(CONF.get("roles", []), 1)]
-    readme = [HEADER, block(pic("intro", INTRO, W)),
-              block(pic("stats", stats_alt, W, SEARCH)),
+    spot = spotlight()
+    readme = [HEADER, block(pic("intro", INTRO, W))]
+    if spot:
+        readme.append(block(spot))
+    readme += [block(pic("stats", stats_alt, W, SEARCH)),
               block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
     if roles:
         readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))

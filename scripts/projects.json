@@ -26,6 +26,7 @@
     "franciscoBSalgueiro": false,
     "Gathin23": false,
     "gdt050579": false,
+    "google": 1342004,
     "iamahsanmehmood": false,
     "jsnyder": false,
     "jupyterlab": 22800682,
@@ -45,6 +46,20 @@
     "vslinko": false,
     "xdslproject": 87819669
   },
+  "spotlight": [
+    {
+      "name": "PyTorch",
+      "repo": "pytorch/pytorch",
+      "number": 209695,
+      "title": "Handle failed PowerShell OS queries on Windows in collect_env"
+    },
+    {
+      "name": "Google",
+      "repo": "google/highway",
+      "number": 3625,
+      "title": "Fix topology detection on Windows with multiple processor groups"
+    }
+  ],
   "cards": [
     {
       "repo": "pytorch/pytorch",
@@ -60,6 +75,18 @@
       "quote": "lgtm, thank you",
       "quote_by": "atalman",
       "role": "PyTorch maintainer"
+    },
+    {
+      "repo": "google/highway",
+      "number": 3625,
+      "title": "Fix topology detection on Windows with multiple processor groups",
+      "note": "Highway is Google’s portable SIMD library. On Windows machines with more than 64 logical processors, Topology mapped every core and package to the first processor group, so two-package machines aborted at startup and larger single-package ones lost half their cores. It now uses each entry’s group number and the real group sizes, with a test that catches the old case.",
+      "diff": [
+        "  for (size_t i = 0; i < num_groups; ++i) {",
+        "+   const size_t first_lp = FirstLpInGroup(affinity[i].Group);",
+        "-     size_t lp = group * 64 + Num0BitsBelowLS1Bit_Nonzero64(bits);",
+        "+     size_t lp = first_lp + Num0BitsBelowLS1Bit_Nonzero64(bits);"
+      ]
     },
     {
       "repo": "sveltejs/svelte",
