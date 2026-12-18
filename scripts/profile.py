@@ -282,29 +282,29 @@ def spotlight():
     items = CONF.get("spotlight", [])
     if not items:
         return None
-    gap, top, pad, m = 16, 68, 24, 104
+    gap, top, pad, m = 16, 60, 20, 44
     pw = (W - gap * (len(items) - 1)) / len(items)
-    title_font, title_size = ("serif", 400), 17
+    title_font, title_size = ("serif", 400), 15
     titles = [wrap(f["title"], title_font, title_size, pw - 2 * pad) for f in items]
-    h = top + 280 + 24 * (max(len(t) for t in titles) - 1)
+    h = top + 150 + 21 * (max(len(t) for t in titles) - 1)
     head = "Merged into " + " and ".join(f["name"] for f in items)
     marks = [logo(f["repo"].split("/")[0], 160) for f in items]
 
     def draw(c, t):
         bg, edge, _ = CARD[t]
-        out = c.text(W / 2, 38, head, 36, ("serif", 600), INK[t], "middle")
+        out = c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
         for i, (f, mark, lines) in enumerate(zip(items, marks, titles)):
             x0 = i * (pw + gap)
             cx = x0 + pw / 2
             out += (f'<rect x="{x0 + .5:.1f}" y="{top + .5}" width="{pw - 1:.1f}" height="{h - top - 1}" '
-                    f'rx="14" fill="{bg}" stroke="{ACCENT[t]}" stroke-width="2"/>')
-            out += (f'<clipPath id="s{i}"><rect x="{cx - m / 2:.1f}" y="{top + 28}" width="{m}" height="{m}" rx="20"/>'
-                    f'</clipPath><image href="{mark}" x="{cx - m / 2:.1f}" y="{top + 28}" width="{m}" height="{m}" '
+                    f'rx="10" fill="{bg}" stroke="{edge}"/>')
+            out += (f'<clipPath id="s{i}"><rect x="{cx - m / 2:.1f}" y="{top + 20}" width="{m}" height="{m}" rx="9"/>'
+                    f'</clipPath><image href="{mark}" x="{cx - m / 2:.1f}" y="{top + 20}" width="{m}" height="{m}" '
                     f'clip-path="url(#s{i})"/>')
-            out += c.text(cx, top + 186, f["name"], 46, ("serif", 600), INK[t], "middle")
-            out += c.text(cx, top + 218, f"{f['repo']}  ·  #{f['number']}  ·  Merged", 16, ("serif", 400),
+            out += c.text(cx, top + 94, f["name"], 24, ("serif", 600), INK[t], "middle")
+            out += c.text(cx, top + 117, f"{f['repo']}  ·  #{f['number']}  ·  Merged", 14, ("serif", 400),
                           GREEN[t][1], "middle")
-            out += "".join(c.text(cx, top + 250 + 24 * k, l, title_size, title_font, MUTED[t], "middle")
+            out += "".join(c.text(cx, top + 140 + 21 * k, l, title_size, title_font, MUTED[t], "middle")
                            for k, l in enumerate(lines))
         return out
 
