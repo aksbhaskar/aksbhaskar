@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 150+ pull requests merged, 46 projects, 23 organisations."></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 150+ pull requests merged, 47 projects, 24 organisations."></picture></a>
   <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spotlight-dark.svg"><img src="assets/spotlight-light.svg" width="760" alt="Merged into PyTorch: pytorch/pytorch #209695, Handle failed PowerShell OS queries on Windows in collect_env; Merged into Google: google/highway #3625, Fix topology detection on Windows with multiple processor groups."></picture></a>
 </p>
