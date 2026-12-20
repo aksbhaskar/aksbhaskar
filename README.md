@@ -4,50 +4,29 @@
   <a href="https://akshatb.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/site-dark.svg"><img src="assets/site-light.svg" alt="akshatb.com"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:bhaskarakshat22@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.svg"><img src="assets/email-light.svg" alt="bhaskarakshat22@gmail.com"></picture></a>
 </p>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I love building things and dragging good ideas out into the open where people can use them. These days that mostly means open source."></picture>
-</p>
+I work on compilers, systems software and scientific computing. I’m especially interested in bugs that only show up when a familiar assumption breaks, like a machine with more than one processor group or an array whose first index is negative.
 
-<p align="center">
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="760" alt="Open Source: 160+ pull requests merged, 49 projects, 25 organisations."></picture></a>
-  <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spotlight-dark.svg"><img src="assets/spotlight-light.svg" width="760" alt="Merged into PyTorch: pytorch/pytorch #209695, Handle failed PowerShell OS queries on Windows in collect_env; Merged into Google: google/highway #3625, Fix topology detection on Windows with multiple processor groups."></picture></a>
-</p>
+## Selected contributions
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-orgs-dark.svg"><img src="assets/heading-orgs-light.svg" width="760" alt="Merged into"></picture>
-  <br><br>
-  <a href="https://github.com/sveltejs/svelte/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-1-dark.svg"><img src="assets/org-1-light.svg" width="240" alt="sveltejs/svelte: 90.3k stars, 1 PR merged"></picture></a> <a href="https://github.com/libuv/libuv/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-2-dark.svg"><img src="assets/org-2-light.svg" width="240" alt="libuv/libuv: 27.4k stars, 1 PR merged"></picture></a> <a href="https://github.com/ccfddl/ccf-deadlines/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-3-dark.svg"><img src="assets/org-3-light.svg" width="240" alt="ccfddl/ccf-deadlines: 9.7k stars, 1 PR merged"></picture></a>
-  <br>
-  <a href="https://github.com/repowise-dev/repowise/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-4-dark.svg"><img src="assets/org-4-light.svg" width="240" alt="repowise-dev/repowise: 8.7k stars, 2 PRs merged"></picture></a> <a href="https://github.com/LibrePhotos/librephotos/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-5-dark.svg"><img src="assets/org-5-light.svg" width="240" alt="LibrePhotos/librephotos: 8.2k stars, 1 PR merged"></picture></a> <a href="https://github.com/dotnet/msbuild/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-6-dark.svg"><img src="assets/org-6-light.svg" width="240" alt="dotnet/msbuild: 5.6k stars, 2 PRs merged"></picture></a>
-  <br>
-  <a href="https://github.com/EvoScientist/EvoScientist/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-7-dark.svg"><img src="assets/org-7-light.svg" width="240" alt="EvoScientist/EvoScientist: 5.1k stars, 1 PR merged"></picture></a> <a href="https://github.com/autobrr/autobrr/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-8-dark.svg"><img src="assets/org-8-light.svg" width="240" alt="autobrr/autobrr: 3.3k stars, 1 PR merged"></picture></a> <a href="https://github.com/graphistry/pygraphistry/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-9-dark.svg"><img src="assets/org-9-light.svg" width="240" alt="graphistry/pygraphistry: 2.6k stars, 1 PR merged"></picture></a>
-  <br>
-  <a href="https://github.com/dolthub/doltgresql/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-10-dark.svg"><img src="assets/org-10-light.svg" width="240" alt="dolthub/doltgresql: 2.2k stars, 1 PR merged"></picture></a> <a href="https://github.com/copper-project/copper-rs/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-11-dark.svg"><img src="assets/org-11-light.svg" width="240" alt="copper-project/copper-rs: 1.6k stars, 2 PRs merged"></picture></a> <a href="https://github.com/custom-components/pyscript/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Aclosed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/org-12-dark.svg"><img src="assets/org-12-light.svg" width="240" alt="custom-components/pyscript: 1.2k stars, 3 PRs merged"></picture></a>
-</p>
+| Project | What changed |
+| --- | --- |
+| **[PyTorch](https://github.com/pytorch/pytorch/commit/7403683a34db30c6f8770dbf75ea83cdec137b39)** | Kept `collect_env` running when a Windows PowerShell query fails, so a missing OS version no longer costs the entire diagnostic report. |
+| **[Google Highway](https://github.com/google/highway/pull/3625)** | Fixed CPU topology detection across Windows processor groups. The code now uses each group’s identifier instead of its position in an array. |
+| **[libuv](https://github.com/libuv/libuv/pull/5530)** | Enabled polling of FreeBSD `kqueue` descriptors while preserving error handling for other descriptor types. |
+| **[Svelte](https://github.com/sveltejs/svelte/pull/19674)** | Restored component context after `await` in instance scripts so calls such as `getContext()` work when execution resumes. |
+| **[.NET MSBuild](https://github.com/dotnet/msbuild/pull/15771)** | Made command-line diagnostics identify the property that’s missing a value. |
+| **[xDSL](https://github.com/xdslproject/xdsl/pull/6943)** | Fixed out-of-bounds memory views when lowering stencils with negative lower bounds to MLIR. Also corrected [index generation for unrolled stores](https://github.com/xdslproject/xdsl/pull/6952). |
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-roles-dark.svg"><img src="assets/heading-roles-light.svg" width="760" alt="Core Maintainer"></picture>
-  <br><br>
-  <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/everything-claude-codex. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 53 pull requests merged."></picture></a>
-</p>
+## Maintenance
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-prs-dark.svg"><img src="assets/heading-prs-light.svg" width="760" alt="Selected pull requests"></picture>
-  <br><br>
-  <a href="https://github.com/pytorch/pytorch/pull/209695"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-1-dark.svg"><img src="assets/pr-1-light.svg" width="760" alt="pytorch/pytorch #209695, merged: Handle failed PowerShell OS queries on Windows in collect_env. collect_env is the script PyTorch asks for in every bug report. On Windows it crashed with a TypeError when a PowerShell query for the OS or the Intel GPU driver failed, so the report couldn’t be made at all. It now handles empty output, with tests. Landed on main as 7403683. From the review, @atalman: “lgtm, thank you”"></picture></a>
-  <br><br>
-  <a href="https://github.com/google/highway/pull/3625"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-2-dark.svg"><img src="assets/pr-2-light.svg" width="760" alt="google/highway #3625, merged: Fix topology detection on Windows with multiple processor groups. Highway is Google’s portable SIMD library. On Windows machines with more than 64 logical processors, Topology mapped every core and package to the first processor group, so two-package machines aborted at startup and larger single-package ones lost half their cores. It now uses each entry’s group number and the real group sizes, with a test that catches the old case."></picture></a>
-  <br><br>
-  <a href="https://github.com/sveltejs/svelte/pull/19674"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-3-dark.svg"><img src="assets/pr-3-light.svg" width="760" alt="sveltejs/svelte #19674, merged: Restore component context after awaits in instance script expressions. In Svelte 5’s async mode, code that ran after an await inside a component’s script, like setup(await load()) where setup calls onMount or getContext, lost the component context and threw lifecycle_outside_component. The compiler now restores it after each await, including in loops, on the client and in SSR. From the review, @Rich-Harris: “thank you!”"></picture></a>
-  <br><br>
-  <a href="https://github.com/libuv/libuv/pull/5530"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-4-dark.svg"><img src="assets/pr-4-light.svg" width="760" alt="libuv/libuv #5530, merged: Allow polling FreeBSD kqueue descriptors. libuv is the event loop under Node.js. On FreeBSD 15.1, uv_poll_init() failed with ENOTTY on a kqueue descriptor, because neither way of making it non-blocking applies. It now accepts the descriptor once F_KINFO confirms it is a kqueue, tested on FreeBSD 15.1 and Linux. Merged by @bnoordhuis of Node.js core."></picture></a>
-  <br><br>
-  <a href="https://github.com/dotnet/msbuild/pull/15771"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-5-dark.svg"><img src="assets/pr-5-light.svg" width="760" alt="dotnet/msbuild #15771, merged: Report missing values for command-line properties. MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp."></picture></a>
-  <br><br>
-  <a href="https://github.com/custom-components/pyscript/pull/976"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-6-dark.svg"><img src="assets/pr-6-light.svg" width="760" alt="custom-components/pyscript #976, merged: Return the operator’s result from comparisons and skip truth-testing the last operand of and/or. pyscript’s AST evaluator coerced every comparison to a bool and truth-tested the final operand of and/or. Now custom __eq__ objects and short-circuit expressions match CPython 3.14. From the review, @craigbarratt: “Thanks, this looks good. Every new test expression gives the same result in CPython 3.14, the new tests fail on master, and with current master merged in, mypy, ruff, pylint and the full suite are clean.”"></picture></a>
-  <br><br>
-  <a href="https://github.com/xdslproject/xdsl/pull/6954"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-7-dark.svg"><img src="assets/pr-7-light.svg" width="760" alt="xdslproject/xdsl #6954, merged: Insert ops directly instead of building lists in convert-stencil-to-ll-mlir. xDSL is a Python compiler toolkit built around MLIR. ApplyOpFieldSubviews, ApplyOpToParallel, StencilStoreToSubview and ReturnOpToMemRef now stream ops through rewriter.insert as they are built instead of collecting op lists. From the review, @superlopuh: “We actually have a way to preserve the name hint also, it can be set on the rewriter directly, so individually inserted ops can also have the same hint. I think the way it's done in this PR was great though.”"></picture></a>
-  <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-prs-dark.svg"><img src="assets/all-prs-light.svg" width="760" alt="See all 160+ merged pull requests →"></picture></a>
-</p>
+I co-maintain [Everything Claude Codex](https://github.com/saksham10arora-dotcom/everything-claude-codex), a shared memory layer for coding tools. My work includes [keeping integrations working after Python upgrades](https://github.com/saksham10arora-dotcom/everything-claude-codex/pull/207) and preparing the [2.0 release](https://github.com/saksham10arora-dotcom/everything-claude-codex/pull/166).
+
+## Mathematics
+
+**[Sharp bounds for the degree–eccentricity index of trees](https://github.com/aksbhaskar/tree-extrema)**
+
+Among trees with a fixed number of vertices and a prescribed maximum degree, which shapes minimize or maximize a weighted sum of vertex degrees and eccentricities? I study this question for negative powers of degree and positive powers of eccentricity.
+
+[Read the manuscript](https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf) · [Finite bounds](https://github.com/aksbhaskar/tree-extrema/blob/main/paper/finite-bounds.pdf) · [LaTeX sources](https://github.com/aksbhaskar/tree-extrema/tree/main/paper)
+
+<!-- curated-profile -->

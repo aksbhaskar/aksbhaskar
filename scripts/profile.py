@@ -12,7 +12,8 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-CONF = json.load(open(os.path.join(ROOT, "scripts", "projects.json")))
+with open(os.path.join(ROOT, "scripts", "projects.json"), encoding="utf-8") as projects_file:
+    CONF = json.load(projects_file)
 FONT_DIR = os.path.join(ROOT, "scripts", "fonts")
 FONTS = {
     ("serif", 400): "newsreader-latin-400-normal.woff2",
@@ -397,6 +398,11 @@ def block(*items):
 
 
 def build():
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as current:
+        if "<!-- curated-profile -->" in current.read():
+            print("Keeping the curated profile.")
+            return
+
     intro()
     groups = projects()
     merged = sum(len(p) for _, p in groups)
@@ -411,7 +417,8 @@ def build():
     if roles:
         readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
     readme.append(block(heading("heading-prs", "Selected pull requests"), *cards, more(merged)))
-    open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
+    with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as output:
+        output.write("\n".join(readme))
     print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
 
 
