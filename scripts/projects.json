@@ -145,6 +145,21 @@
       "role": "JAX core developer"
     },
     {
+      "repo": "golang/geo",
+      "number": 339,
+      "title": "Fix Rect.IntersectsCell for edges that run east to west",
+      "note": "golang/geo is the Go port of S2, Google’s spherical geometry library. IntersectsCell built each cell edge’s longitude interval from its endpoints in order, so an edge running east to west got the opposite interval and real intersections were missed. It now treats the endpoints as a pair, with tests for both edges of a face cell.",
+      "diff": [
+        "- edgeLng := s1.IntervalFromEndpoints(latlngs[i].Lng.Radians(), …)",
+        "+ // An edge can go from east to west, so the order of its endpoints can't",
+        "+ // be used to construct the interval.",
+        "+ edgeLng := s1.IntervalFromPointPair(latlngs[i].Lng.Radians(), …)"
+      ],
+      "quote": "Good catch. Thanks!",
+      "quote_by": "jmr",
+      "role": "golang/geo maintainer"
+    },
+    {
       "repo": "sveltejs/svelte",
       "number": 19674,
       "title": "Restore component context after awaits in instance script expressions",
