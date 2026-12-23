@@ -46,201 +46,79 @@
     "vslinko": false,
     "xdslproject": 87819669
   },
+  "research": [
+    {
+      "area": "Number theory",
+      "status": "Proved  ·  verified in Lean 4",
+      "title": "Iannucci’s conjecture on the excess of weird numbers",
+      "href": "https://github.com/aksbhaskar/iannucci-weird-numbers",
+      "note": [
+        "A weird number’s proper divisors add up to more than the number itself, yet no subset adds up to it exactly. How large can that excess be?",
+        "For weird numbers of the form 2^{k}pq, where k is a positive integer and p < q are odd primes, I proved Iannucci’s 2015 conjecture. I also proved a sharper bound when the excess is at least q."
+      ],
+      "links": [
+        [
+          "Preprint on Zenodo",
+          "https://doi.org/10.5281/zenodo.25501048"
+        ],
+        [
+          "Lean proof",
+          "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/lean/ReadBack.lean#L11"
+        ],
+        [
+          "118-digit example",
+          "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/checks/example.txt"
+        ]
+      ]
+    },
+    {
+      "area": "Graph theory",
+      "status": "Solved  ·  verified in Lean 4",
+      "title": "Sharp bounds for the degree–eccentricity index of trees",
+      "href": "https://github.com/aksbhaskar/tree-extrema",
+      "note": [
+        "For trees with a fixed number of vertices and prescribed maximum degree, I proved the sharp minimum and maximum asked for in Casselgren and Masre’s Problem 3.1, along with the constructions that attain them."
+      ],
+      "links": [
+        [
+          "Full paper",
+          "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"
+        ],
+        [
+          "Three-page proof",
+          "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/finite-bounds.pdf"
+        ],
+        [
+          "Lean proof",
+          "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"
+        ]
+      ]
+    }
+  ],
   "spotlight": [
     {
       "name": "PyTorch",
-      "repo": "pytorch/pytorch",
-      "number": 209695,
-      "title": "Handle failed PowerShell OS queries on Windows in collect_env"
+      "repo": "pytorch/pytorch"
     },
     {
       "name": "Google",
-      "repo": "google/highway",
-      "number": 3625,
-      "title": "Fix topology detection on Windows with multiple processor groups"
+      "repo": "google/highway"
     },
     {
       "name": "Google DeepMind",
-      "repo": "google-deepmind/formal-conjectures",
-      "number": 10913,
-      "title": "Preserve Unicode names when generating subsets"
+      "repo": "google-deepmind/formal-conjectures"
     },
     {
       "name": "JAX",
-      "repo": "jax-ml/ml_dtypes",
-      "number": 469,
-      "title": "Accept all numeric scalars and bytes in the intN constructors"
+      "repo": "jax-ml/ml_dtypes"
     },
     {
       "name": "Go",
-      "repo": "golang/geo",
-      "number": 339,
-      "title": "Fix Rect.IntersectsCell for edges that run east to west"
+      "repo": "golang/geo"
     },
     {
       "name": "FoundationDB",
-      "repo": "FoundationDB/fdb-kubernetes-operator",
-      "number": 2591,
-      "title": "Keep processes balanced across data halls during shrink"
-    }
-  ],
-  "cards": [
-    {
-      "repo": "pytorch/pytorch",
-      "number": 209695,
-      "title": "Handle failed PowerShell OS queries on Windows in collect_env",
-      "note": "collect_env is the script PyTorch asks for in every bug report. On Windows it crashed with a TypeError when a PowerShell query for the OS or the Intel GPU driver failed, so the report couldn’t be made at all. It now handles empty output, with tests. Landed on main as 7403683.",
-      "diff": [
-        "  ret = run_and_read_all(run_lambda, 'powershell.exe \"gwmi …\"')",
-        "+ if not ret:",
-        "+     return None",
-        "  obj = json.loads(ret)"
-      ],
-      "quote": "lgtm, thank you",
-      "quote_by": "atalman",
-      "role": "PyTorch maintainer"
-    },
-    {
-      "repo": "google-deepmind/formal-conjectures",
-      "number": 10913,
-      "title": "Preserve Unicode theorem names when generating benchmark subsets",
-      "note": "Formal Conjectures is Google DeepMind’s Lean 4 library of open problems in mathematics. Its subset generator read and wrote files in the machine’s locale encoding, so names like «36» and α could break wherever that isn’t UTF-8. Every file it opens now uses UTF-8, with a test that fails on any implicit encoding. A follow-up turns invalid UTF-8 into a clear CI error.",
-      "diff": [
-        "- with open(json_path) as f:",
-        "+ with open(json_path, encoding=\"utf-8\") as f:",
-        "- with open(open_path, \"w\") as f:",
-        "+ with open(open_path, \"w\", encoding=\"utf-8\") as f:"
-      ],
-      "quote": "LGTM, thanks. Explicit UTF-8 covers the JSON input and both generated Lean files. I ran the new regression test with Python 3.14 and confirmed that it fails with an EncodingWarning when any one of the three encoding arguments is removed.",
-      "quote_by": "bocowgill",
-      "role": "Formal Conjectures reviewer"
-    },
-    {
-      "repo": "google/highway",
-      "number": 3625,
-      "title": "Fix topology detection on Windows with multiple processor groups",
-      "note": "Highway is Google’s portable SIMD library. On Windows machines with more than 64 logical processors, Topology mapped every core and package to the first processor group, so two-package machines aborted at startup and larger single-package ones lost half their cores. It now uses each entry’s group number and the real group sizes, with a test that catches the old case.",
-      "diff": [
-        "  for (size_t i = 0; i < num_groups; ++i) {",
-        "+   const size_t first_lp = FirstLpInGroup(affinity[i].Group);",
-        "-     size_t lp = group * 64 + Num0BitsBelowLS1Bit_Nonzero64(bits);",
-        "+     size_t lp = first_lp + Num0BitsBelowLS1Bit_Nonzero64(bits);"
-      ]
-    },
-    {
-      "repo": "jax-ml/ml_dtypes",
-      "number": 469,
-      "title": "Accept all numeric scalars and bytes in the intN constructors",
-      "note": "ml_dtypes holds the low-precision number types JAX uses, like int4 and bfloat16. Its intN constructors rejected bytes, np.bool_ and complex scalars, and one error path raised a SystemError and leaked a reference. They now take every numeric scalar, read long double values at full width and report errors properly.",
-      "diff": [
-        "+ if (PyArray_IsScalar(arg, Generic) && !PyArray_IsScalar(arg, Flexible)) {",
-        "+   double d;",
-        "+   if (!ReadNumpyScalar(arg, NPY_DOUBLE, &d)) {",
-        "+     return false;",
-        "+   }",
-        "+   return real_conversion(d);"
-      ],
-      "quote": "Thanks for the PR! This is very clean—nice catch on the SystemError and refcount leak in PyIntN_tp_new …",
-      "quote_by": "jakevdp",
-      "role": "JAX core developer"
-    },
-    {
-      "repo": "golang/geo",
-      "number": 339,
-      "title": "Fix Rect.IntersectsCell for edges that run east to west",
-      "note": "golang/geo is the Go port of S2, Google’s spherical geometry library. IntersectsCell built each cell edge’s longitude interval from its endpoints in order, so an edge running east to west got the opposite interval and real intersections were missed. It now treats the endpoints as a pair, with tests for both edges of a face cell.",
-      "diff": [
-        "- edgeLng := s1.IntervalFromEndpoints(latlngs[i].Lng.Radians(), …)",
-        "+ // An edge can go from east to west, so the order of its endpoints can't",
-        "+ // be used to construct the interval.",
-        "+ edgeLng := s1.IntervalFromPointPair(latlngs[i].Lng.Radians(), …)"
-      ],
-      "quote": "Good catch. Thanks!",
-      "quote_by": "jmr",
-      "role": "golang/geo maintainer"
-    },
-    {
-      "repo": "sveltejs/svelte",
-      "number": 19674,
-      "title": "Restore component context after awaits in instance script expressions",
-      "note": "In Svelte 5’s async mode, code that ran after an await inside a component’s script, like setup(await load()) where setup calls onMount or getContext, lost the component context and threw lifecycle_outside_component. The compiler now restores it after each await, including in loops, on the client and in SSR.",
-      "diff": [
-        "- if (has_pickled) {",
-        "+ if (has_pickled || in_loop) {",
-        "      pickled.add(node);",
-        "+     has_pickled = true;"
-      ],
-      "quote": "thank you!",
-      "quote_by": "Rich-Harris",
-      "role": "Svelte’s creator"
-    },
-    {
-      "repo": "libuv/libuv",
-      "number": 5530,
-      "title": "Allow polling FreeBSD kqueue descriptors",
-      "note": "libuv is the event loop under Node.js. On FreeBSD 15.1, uv_poll_init() failed with ENOTTY on a kqueue descriptor, because neither way of making it non-blocking applies. It now accepts the descriptor once F_KINFO confirms it is a kqueue, tested on FreeBSD 15.1 and Linux. Merged by @bnoordhuis of Node.js core.",
-      "diff": [
-        "  if (err == UV_ENOTTY) {",
-        "+   struct kinfo_file kf;",
-        "+   kf.kf_structsize = sizeof(kf);",
-        "+   if (fcntl(fd, F_KINFO, &kf) == 0 && kf.kf_type == KF_TYPE_KQUEUE)",
-        "+     err = 0;"
-      ]
-    },
-    {
-      "repo": "FoundationDB/fdb-kubernetes-operator",
-      "number": 2591,
-      "title": "Keep processes balanced across data halls when shrinking a cluster",
-      "note": "FoundationDB is Apple’s distributed database, and this operator runs it on Kubernetes. When a three_data_hall cluster shrank, the operator chose which processes to remove without looking at data halls, so one hall could be left with far fewer storage processes than the others. Removals now keep the halls even, with a test that shrinks 36 storage processes to 24 and expects 8 in each hall.",
-      "diff": [
-        "- locality.ProcessSelectionConstraint{},",
-        "+ locality.ShrinkSelectionConstraint(cluster),",
-        "+ func usesDataHalls(cluster *fdbv1beta2.FoundationDBCluster) bool {",
-        "+   mode := cluster.Spec.DatabaseConfiguration.RedundancyMode"
-      ]
-    },
-    {
-      "repo": "dotnet/msbuild",
-      "number": 15771,
-      "title": "Report missing values for command-line properties",
-      "note": "MSBuild used to answer a property with no value, like -p:Configuration, with a generic “Property is not valid.” This gives it its own error, MSB1086, which names the property, with tests for -p and -rp.",
-      "diff": [
-        "$ msbuild -p:Configuration",
-        "- MSBUILD : error MSB1006: Property is not valid.",
-        "+ MSBUILD : error MSB1086: No value was given for property \"Configuration\"",
-        "+   defined on the command line."
-      ]
-    },
-    {
-      "repo": "custom-components/pyscript",
-      "number": 976,
-      "title": "Return the operator’s result from comparisons and skip truth-testing the last operand of and/or",
-      "note": "pyscript’s AST evaluator coerced every comparison to a bool and truth-tested the final operand of and/or. Now custom __eq__ objects and short-circuit expressions match CPython 3.14.",
-      "diff": [
-        "- if not COMPARE_OPS[type(cmp_op)](left, right):",
-        "-     return False",
-        "+ val = COMPARE_OPS[type(cmp_op)](left, right)",
-        "+ if idx == last or not val:",
-        "+     return val"
-      ],
-      "quote": "Thanks, this looks good. Every new test expression gives the same result in CPython 3.14, the new tests fail on master, and with current master merged in, mypy, ruff, pylint and the full suite are clean.",
-      "quote_by": "craigbarratt",
-      "role": "pyscript’s author"
-    },
-    {
-      "repo": "xdslproject/xdsl",
-      "number": 6954,
-      "title": "Insert ops directly instead of building lists in convert-stencil-to-ll-mlir",
-      "note": "xDSL is a Python compiler toolkit built around MLIR. ApplyOpFieldSubviews, ApplyOpToParallel, StencilStoreToSubview and ReturnOpToMemRef now stream ops through rewriter.insert as they are built instead of collecting op lists.",
-      "diff": [
-        "- store = memref.StoreOp.get(owner.arg, target, indices)",
-        "- rewriter.replace(owner, store, new_results=[owner.arg])",
-        "+ rewriter.insert(memref.StoreOp.get(owner.arg, target, indices), at_owner)",
-        "+ rewriter.replace(owner, [], [owner.arg])"
-      ],
-      "quote": "We actually have a way to preserve the name hint also, it can be set on the rewriter directly, so individually inserted ops can also have the same hint. I think the way it's done in this PR was great though.",
-      "quote_by": "superlopuh",
-      "role": "xDSL’s maintainer"
+      "repo": "FoundationDB/fdb-kubernetes-operator"
     }
   ],
   "tiles": 12,
