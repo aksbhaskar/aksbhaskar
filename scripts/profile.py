@@ -404,7 +404,7 @@ def build():
     if papers:
         readme.append(block(heading("heading-research", "Research"), *papers))
     readme += [block(*[heading("heading-oss", "Open Source"), tally(merged, len(groups), orgs)] + ([spot] if spot else [])),
-               block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
+               block(heading("heading-orgs", "Merged"), "\n  <br>\n  ".join(tiles(groups)))]
     if roles:
         readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
