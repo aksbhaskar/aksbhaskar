@@ -74,7 +74,7 @@
     {
       "area": "Graph Theory",
       "status": "Solved  ·  verified in Lean 4",
-      "title": "Sharp bounds for the degree–eccentricity index of trees",
+      "title": "sharp bounds for the degree–eccentricity index of trees",
       "href": "https://github.com/aksbhaskar/tree-extrema",
       "note": [
         "For trees with a fixed number of vertices and prescribed maximum degree, I proved the sharp minimum and maximum asked for in Casselgren and Masre’s Problem 3.1, along with the constructions that attain them."
