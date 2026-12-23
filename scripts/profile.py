@@ -12,8 +12,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-with open(os.path.join(ROOT, "scripts", "projects.json"), encoding="utf-8") as projects_file:
-    CONF = json.load(projects_file)
+CONF = json.load(open(os.path.join(ROOT, "scripts", "projects.json")))
 FONT_DIR = os.path.join(ROOT, "scripts", "fonts")
 FONTS = {
     ("serif", 400): "newsreader-latin-400-normal.woff2",
@@ -397,27 +396,7 @@ def block(*items):
     return '<p align="center">\n  ' + "\n  <br><br>\n  ".join(items) + "\n</p>\n"
 
 
-def refresh_count(path, text):
-    """The curated README is written by hand: only the count between the merged-count markers changes."""
-    groups = projects()
-    merged = sum(len(p) for _, p in groups)
-    line = f"{rounded(merged)} pull requests merged into {len(groups)} projects"
-    new = re.sub(r"(<!-- merged-count -->).*?(<!-- /merged-count -->)",
-                 lambda m: m.group(1) + line + m.group(2), text)
-    if new != text:
-        with open(path, "w", encoding="utf-8") as output:
-            output.write(new)
-    print(f"Kept the curated profile: {merged} merged PRs across {len(groups)} projects")
-
-
 def build():
-    path = os.path.join(ROOT, "README.md")
-    with open(path, encoding="utf-8") as current:
-        text = current.read()
-    if "<!-- curated-profile -->" in text:
-        refresh_count(path, text)
-        return
-
     intro()
     groups = projects()
     merged = sum(len(p) for _, p in groups)
@@ -432,8 +411,7 @@ def build():
     if roles:
         readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
     readme.append(block(heading("heading-prs", "Selected pull requests"), *cards, more(merged)))
-    with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as output:
-        output.write("\n".join(readme))
+    open(os.path.join(ROOT, "README.md"), "w").write("\n".join(readme))
     print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
 
 
