@@ -29,7 +29,7 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-roles-dark.svg"><img src="assets/heading-roles-light.svg" width="760" alt="Core Maintainer"></picture>
   <br><br>
-  <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/everything-claude-codex. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 0 pull requests merged."></picture></a>
+  <a href="https://github.com/saksham10arora-dotcom/ecx/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/ecx. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 59 pull requests merged."></picture></a>
 </p>
 
 <p align="center">
