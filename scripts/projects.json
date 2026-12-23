@@ -48,7 +48,7 @@
   },
   "research": [
     {
-      "area": "Number theory",
+      "area": "Number Theory",
       "status": "Proved  ·  verified in Lean 4",
       "title": "Iannucci’s conjecture on the excess of weird numbers",
       "href": "https://github.com/aksbhaskar/iannucci-weird-numbers",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "area": "Graph theory",
+      "area": "Graph Theory",
       "status": "Solved  ·  verified in Lean 4",
       "title": "Sharp bounds for the degree–eccentricity index of trees",
       "href": "https://github.com/aksbhaskar/tree-extrema",
