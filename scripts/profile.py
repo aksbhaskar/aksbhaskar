@@ -182,8 +182,8 @@ def pic(name, alt, width, href=None):
     return f'<a href="{esc(href)}">{p}</a>' if href else p
 
 
-INTRO = ("I love building things and dragging good ideas out into the open where people can use them. "
-         "These days that mostly means open source.")
+INTRO = ("I work on compilers, systems software and scientific computing. I also study problems in "
+         "number theory and graph theory and formalize proofs in Lean 4.")
 CARD = {"light": ("#f6f8fa", "#d1d9e0", "#ffffff"), "dark": ("#151b23", "#3d444d", "#0d1117")}
 GREEN = {"light": ("#dafbe1", "#116329"), "dark": ("#12261e", "#3fb950")}
 RED = {"light": ("#ffebe9", "#82071e"), "dark": ("#25171c", "#f85149")}
