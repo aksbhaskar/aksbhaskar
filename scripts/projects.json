@@ -101,6 +101,21 @@
       "role": "PyTorch maintainer"
     },
     {
+      "repo": "google-deepmind/formal-conjectures",
+      "number": 10913,
+      "title": "Preserve Unicode theorem names when generating benchmark subsets",
+      "note": "Formal Conjectures is Google DeepMind’s Lean 4 library of open problems in mathematics. Its subset generator read and wrote files in the machine’s locale encoding, so names like «36» and α could break wherever that isn’t UTF-8. Every file it opens now uses UTF-8, with a test that fails on any implicit encoding. A follow-up turns invalid UTF-8 into a clear CI error.",
+      "diff": [
+        "- with open(json_path) as f:",
+        "+ with open(json_path, encoding=\"utf-8\") as f:",
+        "- with open(open_path, \"w\") as f:",
+        "+ with open(open_path, \"w\", encoding=\"utf-8\") as f:"
+      ],
+      "quote": "LGTM, thanks. Explicit UTF-8 covers the JSON input and both generated Lean files. I ran the new regression test with Python 3.14 and confirmed that it fails with an EncodingWarning when any one of the three encoding arguments is removed.",
+      "quote_by": "bocowgill",
+      "role": "Formal Conjectures reviewer"
+    },
+    {
       "repo": "google/highway",
       "number": 3625,
       "title": "Fix topology detection on Windows with multiple processor groups",
