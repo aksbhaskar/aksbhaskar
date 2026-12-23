@@ -128,6 +128,23 @@
       ]
     },
     {
+      "repo": "jax-ml/ml_dtypes",
+      "number": 469,
+      "title": "Accept all numeric scalars and bytes in the intN constructors",
+      "note": "ml_dtypes holds the low-precision number types JAX uses, like int4 and bfloat16. Its intN constructors rejected bytes, np.bool_ and complex scalars, and one error path raised a SystemError and leaked a reference. They now take every numeric scalar, read long double values at full width and report errors properly.",
+      "diff": [
+        "+ if (PyArray_IsScalar(arg, Generic) && !PyArray_IsScalar(arg, Flexible)) {",
+        "+   double d;",
+        "+   if (!ReadNumpyScalar(arg, NPY_DOUBLE, &d)) {",
+        "+     return false;",
+        "+   }",
+        "+   return real_conversion(d);"
+      ],
+      "quote": "Thanks for the PR! This is very clean—nice catch on the SystemError and refcount leak in PyIntN_tp_new …",
+      "quote_by": "jakevdp",
+      "role": "JAX core developer"
+    },
+    {
       "repo": "sveltejs/svelte",
       "number": 19674,
       "title": "Restore component context after awaits in instance script expressions",
