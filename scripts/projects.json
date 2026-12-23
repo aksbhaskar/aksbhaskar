@@ -188,6 +188,18 @@
       ]
     },
     {
+      "repo": "FoundationDB/fdb-kubernetes-operator",
+      "number": 2591,
+      "title": "Keep processes balanced across data halls when shrinking a cluster",
+      "note": "FoundationDB is Apple’s distributed database, and this operator runs it on Kubernetes. When a three_data_hall cluster shrank, the operator chose which processes to remove without looking at data halls, so one hall could be left with far fewer storage processes than the others. Removals now keep the halls even, with a test that shrinks 36 storage processes to 24 and expects 8 in each hall.",
+      "diff": [
+        "- locality.ProcessSelectionConstraint{},",
+        "+ locality.ShrinkSelectionConstraint(cluster),",
+        "+ func usesDataHalls(cluster *fdbv1beta2.FoundationDBCluster) bool {",
+        "+   mode := cluster.Spec.DatabaseConfiguration.RedundancyMode"
+      ]
+    },
+    {
       "repo": "dotnet/msbuild",
       "number": 15771,
       "title": "Report missing values for command-line properties",
