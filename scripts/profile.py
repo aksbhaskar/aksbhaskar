@@ -1,4 +1,4 @@
-"""Builds the profile README and its images from scripts/projects.json and my merged pull requests.
+"""Builds the profile README and its images from my merged pull requests.
 
     python3 scripts/profile.py            # fetch PRs, redraw assets/, rewrite README.md
     python3 scripts/profile.py --inspect  # print maintainers' comments on every merged PR
@@ -19,8 +19,10 @@ FONTS = {
     ("serif", 400): "newsreader-latin-400-normal.woff2",
     ("serif", 600): "newsreader-latin-600-normal.woff2",
     ("italic", 400): "newsreader-latin-400-italic.woff2",
+    ("mono", 400): "jetbrains-mono-latin-400-normal.woff2",
 }
-FAMILY = {"serif": '"Newsreader",Georgia,serif', "italic": '"Newsreader",Georgia,serif'}
+FAMILY = {"serif": '"Newsreader",Georgia,serif', "italic": '"Newsreader",Georgia,serif',
+          "mono": '"JetBrains Mono",ui-monospace,monospace'}
 INK = {"light": "#1f2328", "dark": "#f0f6fc"}
 MUTED = {"light": "#59636e", "dark": "#9198a1"}
 W = 760
@@ -73,6 +75,28 @@ def projects():
     return sorted(repos.items(), key=lambda kv: min(merged_at(p) for p in kv[1]))
 
 
+def org_id(owner):
+    """The owner's account id if it is an organisation, else None. projects.json caches the answer
+    ("logos": {owner: id or false}) so known owners need no API call."""
+    if owner in CONF["logos"]:
+        return CONF["logos"][owner] or None
+    try:
+        u = get(f"/users/{owner}")
+        return u["id"] if u["type"] == "Organization" else None
+    except urllib.error.HTTPError:
+        items = get(f"/search/users?q={owner}+in:login+type:org")["items"]
+        return next((i["id"] for i in items if i["login"].lower() == owner.lower()), None)
+
+
+def logo(owner, size=48):
+    """The organisation's avatar as a small PNG data URI. People's photos are left out: not a logo."""
+    oid = org_id(owner)
+    if not oid:
+        return None
+    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/u/{oid}?s={size}&v=4", timeout=30) as r:
+        return "data:image/png;base64," + base64.b64encode(r.read()).decode()
+
+
 # ---------------------------------------------------------------- drawing
 
 _metrics = {}
@@ -97,7 +121,7 @@ def face(font, text):
     buf = io.BytesIO()
     f.save(buf)
     fam, w = font
-    name = "Newsreader"
+    name = {"serif": "Newsreader", "italic": "Newsreader", "mono": "JetBrains Mono"}[fam]
     style = "italic" if fam == "italic" else "normal"
     return (f'@font-face{{font-family:"{name}";font-weight:{w};font-style:{style};'
             f'src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()}) format("woff2")}}')
@@ -159,12 +183,204 @@ def pic(name, alt, width, href=None):
     return f'<a href="{esc(href)}">{p}</a>' if href else p
 
 
+INTRO = ("I love building things and dragging good ideas out into the open where people can use them. "
+         "These days that mostly means open source.")
+CARD = {"light": ("#f6f8fa", "#d1d9e0", "#ffffff"), "dark": ("#151b23", "#3d444d", "#0d1117")}
+GREEN = {"light": ("#dafbe1", "#116329"), "dark": ("#12261e", "#3fb950")}
+RED = {"light": ("#ffebe9", "#82071e"), "dark": ("#25171c", "#f85149")}
+ACCENT = {"light": "#0969da", "dark": "#4493f8"}
 SEARCH = f"https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3A{ME}+-user%3A{ME}"
+
+
+def intro():
+    lines = wrap(INTRO, ("serif", 400), 21, W - 10)
+    svg("intro", W, 24 + 32 * (len(lines) - 1) + 14, INTRO,
+        lambda c, t: "".join(c.text(W / 2, 24 + 32 * i, l, 21, ("serif", 400), INK[t], "middle")
+                             for i, l in enumerate(lines)))
+
+
+def stats(merged, count, orgs):
+    """The heading and the running totals, in one card."""
+    head = "Open Source"
+    cols = [(rounded(merged), "pull requests merged"), (str(count), "projects"),
+            (str(orgs), "organisations")]
+    top, h = 60, 60 + 118
+    cw = W / len(cols)
+
+    def draw(c, t):
+        bg, edge, _ = CARD[t]
+        out = c.text(W / 2, 32, head, 30, ("serif", 600), INK[t], "middle")
+        out += f'<rect x=".5" y="{top + .5}" width="{W - 1}" height="{h - top - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+        for i, (num, lab) in enumerate(cols):
+            x = cw * i + cw / 2
+            if i:
+                out += f'<line x1="{cw * i:.1f}" y1="{top + 24}" x2="{cw * i:.1f}" y2="{h - 24}" stroke="{edge}"/>'
+            size = min(40, 40 * (cw - 56) / width(num, ("serif", 600), 40))
+            out += c.text(x, top + 62, num, round(size, 1), ("serif", 600), INK[t], "middle")
+            out += c.text(x, top + 90, lab, 15, ("serif", 400), MUTED[t], "middle")
+        return out
+
+    alt = f"{head}: " + ", ".join(f"{n} {l}" for n, l in cols) + "."
+    svg("stats", W, h, alt, draw)
+    return alt
+
+
+def card(i, f):
+    """One pull request: what changed, a few lines of it, and what the maintainer said."""
+    name, pad, mono = f"pr-{i}", 24, ("mono", 400)
+    mark = logo(f["repo"].split("/")[0])
+    title_lines = wrap(f["title"], ("serif", 600), 23, W - 2 * pad)
+    note_lines = wrap(f["note"], ("serif", 400), 17, W - 2 * pad)
+    quote_lines = wrap(f"“{f['quote']}”", ("italic", 400), 17, W - 2 * pad - 40) if f.get("quote") else []
+    y_title = 70
+    y_note = y_title + 30 * (len(title_lines) - 1) + 31
+    y_code = y_note + 25 * (len(note_lines) - 1) + 22
+    code_h = 22 * len(f["diff"]) + 20
+    y_q = y_code + code_h + 20                       # top of the review box
+    q_h = 26 * len(quote_lines) + 58 if quote_lines else 0
+    h = (y_q + q_h if quote_lines else y_code + code_h) + pad
+
+    def draw(c, t):
+        bg, edge, code_bg = CARD[t]
+        out = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+        x = pad
+        if mark:
+            out += (f'<clipPath id="m"><rect x="{pad}" y="25" width="18" height="18" rx="4"/></clipPath>'
+                    f'<image href="{mark}" x="{pad}" y="25" width="18" height="18" clip-path="url(#m)"/>')
+            x += 26
+        out += c.text(x, 39, f"{f['repo']}  ·  #{f['number']}", 15, ("serif", 400), MUTED[t])
+        out += c.text(W - pad, 39, "Merged", 15, ("serif", 400), GREEN[t][1], "end")
+        out += "".join(c.text(pad, y_title + 30 * k, l, 23, ("serif", 600), INK[t]) for k, l in enumerate(title_lines))
+        out += "".join(c.text(pad, y_note + 25 * k, l, 17, ("serif", 400), MUTED[t]) for k, l in enumerate(note_lines))
+        out += f'<rect x="{pad}" y="{y_code}" width="{W - 2 * pad}" height="{code_h}" rx="6" fill="{code_bg}" stroke="{edge}"/>'
+        for k, line in enumerate(f["diff"]):
+            y = y_code + 10 + 22 * k
+            kind = line[:1]
+            col = MUTED[t]
+            if kind in "+-":
+                row, col = (GREEN if kind == "+" else RED)[t]
+                out += f'<rect x="{pad + 1}" y="{y}" width="{W - 2 * pad - 2}" height="22" fill="{row}"/>'
+            out += c.text(pad + 12, y + 16, line, 12.5, mono, col)
+        if quote_lines:
+            out += f'<rect x="{pad}" y="{y_q}" width="{W - 2 * pad}" height="{q_h}" rx="6" fill="{code_bg}" stroke="{edge}"/>'
+            out += f'<rect x="{pad}" y="{y_q}" width="4" height="{q_h}" rx="2" fill="{ACCENT[t]}"/>'
+            out += c.text(pad + 20, y_q + 26, "From the review", 13, ("serif", 600), ACCENT[t])
+            out += "".join(c.text(pad + 20, y_q + 52 + 26 * k, l, 17, ("italic", 400), INK[t])
+                           for k, l in enumerate(quote_lines))
+            out += c.text(W - pad - 18, y_q + 26, f"@{f['quote_by']}, {f['role']}", 13, ("serif", 400),
+                          MUTED[t], "end")
+        return out
+
+    alt = f"{f['repo']} #{f['number']}, merged: {f['title']}. {f['note']}"
+    if quote_lines:
+        alt += f" From the review, @{f['quote_by']}: “{f['quote']}”"
+    svg(name, W, h, alt, draw)
+    return pic(name, alt, W, f"https://github.com/{f['repo']}/pull/{f['number']}")
+
+
+def spotlight():
+    """The biggest projects I've had merged into: a compact strip under the totals."""
+    items = CONF.get("spotlight", [])
+    if not items:
+        return None
+    gap, h, m = 16, 76, 36
+    pw = (W - gap * (len(items) - 1)) / len(items)
+    marks = [logo(f["repo"].split("/")[0], 96) for f in items]
+
+    def draw(c, t):
+        bg, edge, _ = CARD[t]
+        out = ""
+        for i, (f, mark) in enumerate(zip(items, marks)):
+            x0 = i * (pw + gap)
+            out += (f'<rect x="{x0 + .5:.1f}" y=".5" width="{pw - 1:.1f}" height="{h - 1}" rx="10" '
+                    f'fill="{bg}" stroke="{edge}"/>')
+            out += (f'<clipPath id="s{i}"><rect x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" rx="8"/>'
+                    f'</clipPath><image href="{mark}" x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" '
+                    f'clip-path="url(#s{i})"/>')
+            out += c.text(x0 + 68, 34, f"Merged into {f['name']}", 18, ("serif", 600), INK[t])
+            out += c.text(x0 + 68, 56, f"{f['repo']}  ·  #{f['number']}", 13, ("serif", 400), GREEN[t][1])
+        return out
+
+    alt = "; ".join(f"Merged into {f['name']}: {f['repo']} #{f['number']}, {f['title']}" for f in items) + "."
+    svg("spotlight", W, h, alt, draw)
+    return pic("spotlight", alt, W, SEARCH)
 
 
 def rounded(n):
     """140+ rather than an exact count that changes every day."""
     return f"{n // 10 * 10}+" if n >= 20 else str(n)
+
+
+def short(n):
+    return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
+
+
+def heading(name, text):
+    svg(name, W, 44, text, lambda c, t: c.text(W / 2, 32, text, 30, ("serif", 600), INK[t], "middle"))
+    return pic(name, text, W)
+
+
+TILE_W, TILE_H, PER_ROW = 240, 76, 3
+
+
+def tiles(groups):
+    """The organisations' repos I've had PRs merged into, most-starred first, as logo tiles."""
+    ranked = []
+    for repo, prs in groups:
+        owner = repo.split("/")[0]
+        spot = {f["repo"] for f in CONF.get("spotlight", [])}
+        if org_id(owner) and repo not in CONF.get("hide_tiles", []) and repo not in spot:
+            ranked.append((get(f"/repos/{repo}")["stargazers_count"], repo, len(prs)))
+    ranked.sort(reverse=True)
+    out = []
+    for i, (stars, repo, n) in enumerate(ranked[:CONF.get("tiles", 12)], 1):
+        mark = logo(repo.split("/")[0])
+        sub = f"{short(stars)} stars  ·  {n} PR{'s' if n > 1 else ''} merged"
+
+        def draw(c, t, repo=repo, mark=mark, sub=sub):
+            bg, edge, _ = CARD[t]
+            o = f'<rect x=".5" y=".5" width="{TILE_W - 1}" height="{TILE_H - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+            o += (f'<clipPath id="t"><rect x="16" y="20" width="36" height="36" rx="7"/></clipPath>'
+                  f'<image href="{mark}" x="16" y="20" width="36" height="36" clip-path="url(#t)"/>')
+            name = repo.split("/")[1]
+            size = min(17, 17 * (TILE_W - 80) / width(name, ("serif", 600), 17))
+            o += c.text(64, 35, name, round(size, 1), ("serif", 600), INK[t])
+            o += c.text(64, 56, sub, 13, ("serif", 400), MUTED[t])
+            return o
+
+        alt = f"{repo}: {sub.replace('  ·  ', ', ')}"
+        svg(f"org-{i}", TILE_W, TILE_H, alt, draw)
+        url = f"https://github.com/{repo}/pulls?q=" + urllib.parse.quote(f"is:pr author:{ME} is:closed")
+        out.append(pic(f"org-{i}", alt, TILE_W, url))
+    return [" ".join(out[k:k + PER_ROW]) for k in range(0, len(out), PER_ROW)]
+
+
+def role(i, r, groups):
+    """A project where I have more than contributor access."""
+    n = len(dict(groups).get(r["repo"], []))
+    title = f"{r['role']}  ·  {r['repo']}"
+    note = f"{r['note']} {n} pull requests merged."
+    lines = wrap(note, ("serif", 400), 17, W - 48)
+    h = 70 + 25 * len(lines)
+
+    def draw(c, t):
+        bg, edge, _ = CARD[t]
+        o = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
+        o += f'<rect x=".5" y=".5" width="4" height="{h - 1}" rx="2" fill="{ACCENT[t]}"/>'
+        o += c.text(24, 40, title, 21, ("serif", 600), INK[t])
+        o += "".join(c.text(24, 68 + 25 * k, l, 17, ("serif", 400), MUTED[t]) for k, l in enumerate(lines))
+        return o
+
+    svg(f"role-{i}", W, h, f"{title}. {note}", draw)
+    url = f"https://github.com/{r['repo']}/pulls?q=" + urllib.parse.quote(f"is:pr author:{ME} is:merged")
+    return pic(f"role-{i}", f"{title}. {note}", W, url)
+
+
+def more(merged):
+    label = f"See all {rounded(merged)} merged pull requests →"
+    svg("all-prs", W, 40, label,
+        lambda c, t: c.text(W / 2, 26, label, 18, ("serif", 400), ACCENT[t], "middle"))
+    return pic("all-prs", label, W, SEARCH)
 
 
 # ---------------------------------------------------------------- README
