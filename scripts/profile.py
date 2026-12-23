@@ -385,56 +385,202 @@ def more(merged):
 
 # ---------------------------------------------------------------- README
 
-HEADER = """<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg"><img src="assets/name-light.svg" alt="Akshat Bhaskar"></picture>
-  <br>
-  <a href="https://akshatb.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/site-dark.svg"><img src="assets/site-light.svg" alt="akshatb.com"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:bhaskarakshat22@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.svg"><img src="assets/email-light.svg" alt="bhaskarakshat22@gmail.com"></picture></a>
-</p>
-"""
+PROFILE = CONF.get("profile", {})
+RULE = {"light": "#d1d9e0", "dark": "#3d444d"}
+WINE = {"light": "#7d2a2a", "dark": "#e3a59b"}       # the one accent: labels and links
+SUP = re.compile(r"\^\{(.*?)\}")                    # 2^{k}pq -> 2 with a superscript k
 
 
-def block(*items):
-    return '<p align="center">\n  ' + "\n  <br><br>\n  ".join(items) + "\n</p>\n"
+def rich_width(s, font, size):
+    """Width of a line that may hold ^{superscripts}, set at 70% size."""
+    return (width(SUP.sub("", s), font, size)
+            + sum(width(m, font, size * .7) for m in SUP.findall(s)))
 
 
-def refresh_count(path, text):
-    """The curated README is written by hand: only the count between the merged-count markers changes."""
-    groups = projects()
-    merged = sum(len(p) for _, p in groups)
-    line = f"{rounded(merged)} pull requests merged into {len(groups)} projects"
-    new = re.sub(r"(<!-- merged-count -->).*?(<!-- /merged-count -->)",
-                 lambda m: m.group(1) + line + m.group(2), text)
-    if new != text:
-        with open(path, "w", encoding="utf-8") as output:
-            output.write(new)
-    print(f"Kept the curated profile: {merged} merged PRs across {len(groups)} projects")
+def rich(c, x, y, s, size, font, fill):
+    """A line of text with ^{superscripts} as raised tspans."""
+    if "^{" not in s:
+        return c.text(x, y, s, size, font, fill)
+    c.used[font] = c.used.get(font, "") + SUP.sub(r"\1", s)
+    rise, segs = f"{size * .38:.1f}", SUP.split(s)          # text, sup, text, sup, ... text
+    parts = [esc(segs[0])]
+    for k in range(1, len(segs), 2):
+        parts.append(f'<tspan font-size="{size * .7:.1f}" dy="-{rise}">{esc(segs[k])}</tspan>'
+                     f'<tspan dy="{rise}">{esc(segs[k + 1])}</tspan>')
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{font[1]}" '
+            f'font-family="{esc(FAMILY[font[0]])}" fill="{fill}" xml:space="preserve">{"".join(parts)}</text>')
+
+
+def rich_wrap(text, font, size, maxw):
+    lines, cur = [], ""
+    for word in text.split(" "):
+        t = f"{cur} {word}" if cur else word
+        if cur and rich_width(t, font, size) > maxw:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = t
+    return lines + [cur]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def masthead():
+    """Name, a hairline, and the one-paragraph introduction, centred like a title page."""
+    lines = wrap(PROFILE["intro"], ("serif", 400), 19, 600)
+    h = 150 + 30 * (len(lines) - 1) + 14
+
+    def draw(c, t):
+        out = c.text(W / 2, 58, "Akshat Bhaskar", 50, ("serif", 400), INK[t], "middle")
+        out += f'<line x1="{W / 2 - 28}" y1="92.5" x2="{W / 2 + 28}" y2="92.5" stroke="{WINE[t]}"/>'
+        for i, l in enumerate(lines):
+            out += c.text(W / 2, 140 + 30 * i, l, 19, ("serif", 400), MUTED[t], "middle")
+        return out
+
+    svg("name", W, h, "Akshat Bhaskar. " + PROFILE["intro"], draw)
+    return pic("name", "Akshat Bhaskar. " + PROFILE["intro"], W)
+
+
+def chip(name, text, href, size=16, color=None):
+    """A small italic link set in the serif, with a hairline under it."""
+    color = color or WINE
+    w = width(text, ("italic", 400), size) + 2
+    h = size + 12
+
+    def draw(c, t):
+        return (c.text(1, size + 2, text, size, ("italic", 400), color[t])
+                + f'<line x1="1" y1="{size + 6.5}" x2="{w - 1:.1f}" y2="{size + 6.5}" '
+                  f'stroke="{color[t]}" stroke-opacity=".35"/>')
+
+    svg(name, round(w), h, text, draw)
+    return (f'<a href="{esc(href)}"><picture><source media="(prefers-color-scheme: dark)" '
+            f'srcset="assets/{name}-dark.svg"><img src="assets/{name}-light.svg" alt="{esc(text)}"></picture></a>')
+
+
+def label(name, text):
+    """A section label: spaced small capitals between two hairlines."""
+    track, size = 3.2, 13
+    tw = width(text.upper(), ("serif", 600), size) + track * (len(text) - 1)
+
+    def draw(c, t):
+        out = c.text(W / 2 + track / 2, 26, text.upper(), size, ("serif", 600), WINE[t], "middle")
+        out = out.replace("<text ", f'<text letter-spacing="{track}" ', 1)
+        gap = tw / 2 + 18
+        out += f'<line x1="0" y1="21.5" x2="{W / 2 - gap:.1f}" y2="21.5" stroke="{RULE[t]}"/>'
+        out += f'<line x1="{W / 2 + gap:.1f}" y1="21.5" x2="{W}" y2="21.5" stroke="{RULE[t]}"/>'
+        return out
+
+    svg(name, W, 40, text, draw)
+    return pic(name, text, W)
+
+
+def paper(i, r):
+    """One piece of research: its title and a short account of the result."""
+    name = f"research-{i}"
+    title = wrap(r["title"], ("serif", 600), 23, W)
+    paras = [rich_wrap(b, ("serif", 400), 17, W) for b in r["body"]]
+    y, ops = 28, []
+    for l in title:
+        ops.append((y, l, 23, ("serif", 600), INK))
+        y += 31
+    y += 2
+    for para in paras:
+        for l in para:
+            ops.append((y, l, 17, ("serif", 400), MUTED))
+            y += 27
+        y += 9
+    h = y - 9 - 27 + 12
+
+    def draw(c, t):
+        return "".join(rich(c, 0, yy, l, size, font, col[t]) for yy, l, size, font, col in ops)
+
+    alt = r["title"] + ". " + " ".join(SUP.sub(r"\1", b) for b in r["body"])
+    svg(name, W, h, alt, draw)
+    return pic(name, alt, W, r["href"])
+
+
+def avatar(oid, size=64):
+    with urllib.request.urlopen(f"https://avatars.githubusercontent.com/u/{oid}?s={size}&v=4", timeout=30) as r:
+        return "data:image/png;base64," + base64.b64encode(r.read()).decode()
+
+
+COL = 214           # where the description starts in a contribution row
+
+
+def contribution(i, f, last):
+    """One row of the open-source ledger: logo, project, what changed."""
+    name = f"oss-{i}"
+    lines = wrap(f["text"], ("serif", 400), 17, W - COL)
+    h = 18 + 27 * len(lines) + 10
+    mark = avatar(f["logo"])
+
+    def draw(c, t):
+        out = (f'<clipPath id="c"><rect x="0" y="12" width="22" height="22" rx="5"/></clipPath>'
+               f'<image href="{mark}" x="0" y="12" width="22" height="22" clip-path="url(#c)"/>'
+               f'<rect x=".5" y="12.5" width="21" height="21" rx="5" fill="none" stroke="{RULE[t]}"/>')
+        out += c.text(36, 29, f["name"], 17, ("serif", 600), INK[t])
+        for k, l in enumerate(lines):
+            out += c.text(COL, 29 + 27 * k, l, 17, ("serif", 400), MUTED[t])
+        if not last:
+            out += f'<line x1="0" y1="{h - .5}" x2="{W}" y2="{h - .5}" stroke="{RULE[t]}" stroke-dasharray="1 3"/>'
+        return out
+
+    svg(name, W, h, f"{f['name']}: {f['text']}", draw)
+    return pic(name, f"{f['name']}: {f['text']}", W, f["href"])
+
+
+def tally(merged, count):
+    """The running total, refreshed by the daily workflow."""
+    text = f"{rounded(merged)} pull requests merged into {count} projects. A few of them:"
+
+    def draw(c, t):
+        return c.text(0, 24, text, 18, ("italic", 400), INK[t])
+
+    svg("count", W, 36, text, draw)
+    return pic("count", text, W, SEARCH)
+
+
+def maintains(m):
+    lines = wrap(m["text"], ("serif", 400), 17, W)
+
+    def draw(c, t):
+        return "".join(c.text(0, 24 + 27 * k, l, 17, ("serif", 400), INK[t]) for k, l in enumerate(lines))
+
+    svg("maintain", W, 24 + 27 * (len(lines) - 1) + 12, m["text"], draw)
+    return pic("maintain", m["text"], W, m["href"])
+
+
+def para(*items, align=None, sep="\n  <br>\n  "):
+    a = f' align="{align}"' if align else ""
+    return f"<p{a}>\n  " + sep.join(items) + "\n</p>\n"
+
+
+def links(prefix, pairs):
+    return "&nbsp;&nbsp;&nbsp;&nbsp;".join(chip(f"{prefix}-{slug(t)}", t, h) for t, h in pairs)
 
 
 def build():
-    path = os.path.join(ROOT, "README.md")
-    with open(path, encoding="utf-8") as current:
-        text = current.read()
-    if "<!-- curated-profile -->" in text:
-        refresh_count(path, text)
-        return
-
-    intro()
     groups = projects()
     merged = sum(len(p) for _, p in groups)
-    orgs = len({r.split("/")[0] for r, _ in groups if org_id(r.split("/")[0])})
-    stats_alt = stats(merged, len(groups), orgs)
-    cards = [card(i, f) for i, f in enumerate(CONF["cards"], 1)]
-    roles = [role(i, r, groups) for i, r in enumerate(CONF.get("roles", []), 1)]
-    spot = spotlight()
-    readme = [HEADER, block(pic("intro", INTRO, W)),
-              block(*[pic("stats", stats_alt, W, SEARCH)] + ([spot] if spot else [])),
-              block(heading("heading-orgs", "Merged into"), "\n  <br>\n  ".join(tiles(groups)))]
-    if roles:
-        readme.append(block(heading("heading-roles", "Core Maintainer"), *roles))
-    readme.append(block(heading("heading-prs", "Selected pull requests"), *cards, more(merged)))
+    site, email = PROFILE["site"], PROFILE["email"]
+    out = [para(masthead(), align="center"),
+           para(chip("site", site[0], site[1], 16, MUTED) + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                + chip("email", email, "mailto:" + email, 16, MUTED), align="center"),
+           para(label("label-research", "Research"))]
+    for i, r in enumerate(PROFILE["research"], 1):
+        out.append(para(paper(i, r)))
+        out.append(para(links(f"research-{i}", r["links"])))
+    out.append(para(label("label-oss", "Open Source")))
+    out.append(para(tally(merged, len(groups))))
+    rows = PROFILE["contributions"]
+    out.append(para(*[contribution(i, f, i == len(rows)) for i, f in enumerate(rows, 1)]))
+    out.append(para(maintains(PROFILE["maintain"])))
+    out.append(para(links("maintain", PROFILE["maintain"]["links"])))
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as output:
-        output.write("\n".join(readme))
-    print(f"{merged} merged PRs across {len(groups)} projects ({orgs} organisations)")
+        output.write("\n".join(out))
+    print(f"{merged} merged PRs across {len(groups)} projects")
 
 
 def inspect(targets):
