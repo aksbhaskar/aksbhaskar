@@ -24,6 +24,8 @@ For trees with a fixed number of vertices and prescribed maximum degree, I prove
 
 ## Selected open source contributions
 
+[<!-- merged-count -->180+ pull requests merged into 61 projects<!-- /merged-count -->](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+-user%3Aaksbhaskar+sort%3Aupdated-desc).
+
 | Project | Change |
 | :--- | :--- |
 | <img src="https://avatars.githubusercontent.com/u/8596759?s=64" width="18" height="18" align="absmiddle" alt=""> &nbsp;[Google&nbsp;DeepMind](https://github.com/google-deepmind/formal-conjectures/pull/10913) | Preserved Unicode theorem names in Formal Conjectures and [flagged invalid UTF-8 in CI](https://github.com/google-deepmind/formal-conjectures/pull/10914). |
