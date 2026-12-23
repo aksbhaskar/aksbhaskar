@@ -282,26 +282,28 @@ def spotlight():
     items = CONF.get("spotlight", [])
     if not items:
         return None
-    gap, h, m = 16, 76, 36
-    pw = (W - gap * (len(items) - 1)) / len(items)
+    gap, h, m, per_row = 16, 76, 36, 2
+    pw = (W - gap * (per_row - 1)) / per_row
+    rows = (len(items) + per_row - 1) // per_row
+    total = rows * h + (rows - 1) * gap
     marks = [logo(f["repo"].split("/")[0], 96) for f in items]
 
     def draw(c, t):
         bg, edge, _ = CARD[t]
         out = ""
         for i, (f, mark) in enumerate(zip(items, marks)):
-            x0 = i * (pw + gap)
-            out += (f'<rect x="{x0 + .5:.1f}" y=".5" width="{pw - 1:.1f}" height="{h - 1}" rx="10" '
+            x0, y0 = (i % per_row) * (pw + gap), (i // per_row) * (h + gap)
+            out += (f'<rect x="{x0 + .5:.1f}" y="{y0 + .5}" width="{pw - 1:.1f}" height="{h - 1}" rx="10" '
                     f'fill="{bg}" stroke="{edge}"/>')
-            out += (f'<clipPath id="s{i}"><rect x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" rx="8"/>'
-                    f'</clipPath><image href="{mark}" x="{x0 + 18:.1f}" y="{(h - m) / 2}" width="{m}" height="{m}" '
+            out += (f'<clipPath id="s{i}"><rect x="{x0 + 18:.1f}" y="{y0 + (h - m) / 2}" width="{m}" height="{m}" rx="8"/>'
+                    f'</clipPath><image href="{mark}" x="{x0 + 18:.1f}" y="{y0 + (h - m) / 2}" width="{m}" height="{m}" '
                     f'clip-path="url(#s{i})"/>')
-            out += c.text(x0 + 68, 34, f"Merged into {f['name']}", 18, ("serif", 600), INK[t])
-            out += c.text(x0 + 68, 56, f"{f['repo']}  ·  #{f['number']}", 13, ("serif", 400), GREEN[t][1])
+            out += c.text(x0 + 68, y0 + 34, f"Merged into {f['name']}", 18, ("serif", 600), INK[t])
+            out += c.text(x0 + 68, y0 + 56, f"{f['repo']}  ·  #{f['number']}", 13, ("serif", 400), GREEN[t][1])
         return out
 
     alt = "; ".join(f"Merged into {f['name']}: {f['repo']} #{f['number']}, {f['title']}" for f in items) + "."
-    svg("spotlight", W, h, alt, draw)
+    svg("spotlight", W, total, alt, draw)
     return pic("spotlight", alt, W, SEARCH)
 
 
