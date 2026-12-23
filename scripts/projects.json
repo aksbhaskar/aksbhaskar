@@ -167,5 +167,128 @@
       "role": "Core Maintainer",
       "note": "A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server."
     }
-  ]
+  ],
+  "profile": {
+    "site": [
+      "akshatb.com",
+      "https://akshatb.com"
+    ],
+    "email": "bhaskarakshat22@gmail.com",
+    "intro": "I work on compilers, systems software and scientific computing. I also study problems in number theory and graph theory and formalize proofs in Lean 4.",
+    "research": [
+      {
+        "title": "Iannucci’s conjecture on the excess of weird numbers",
+        "href": "https://github.com/aksbhaskar/iannucci-weird-numbers",
+        "body": [
+          "A weird number’s proper divisors add up to more than the number itself, yet no subset adds up to it exactly. How large can that excess be?",
+          "For weird numbers of the form 2^{k}pq, where k is a positive integer and p < q are odd primes, I proved Iannucci’s 2015 conjecture. I also proved a sharper bound when the excess is at least q. Both bounds are verified in Lean 4."
+        ],
+        "links": [
+          [
+            "Preprint on Zenodo",
+            "https://doi.org/10.5281/zenodo.25501048"
+          ],
+          [
+            "Lean proof",
+            "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/lean/ReadBack.lean#L11"
+          ],
+          [
+            "118-digit example",
+            "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/checks/example.txt"
+          ]
+        ]
+      },
+      {
+        "title": "Sharp bounds for the degree–eccentricity index of trees",
+        "href": "https://github.com/aksbhaskar/tree-extrema",
+        "body": [
+          "For trees with a fixed number of vertices and prescribed maximum degree, I proved the sharp minimum and maximum asked for in Casselgren and Masre’s Problem 3.1. I verified both bounds and the constructions that attain them in Lean 4."
+        ],
+        "links": [
+          [
+            "Full paper",
+            "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"
+          ],
+          [
+            "Three-page proof",
+            "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/finite-bounds.pdf"
+          ],
+          [
+            "Lean proof",
+            "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"
+          ]
+        ]
+      }
+    ],
+    "contributions": [
+      {
+        "name": "Google DeepMind",
+        "logo": 8596759,
+        "href": "https://github.com/google-deepmind/formal-conjectures/pull/10913",
+        "text": "Preserved Unicode theorem names in Formal Conjectures and flagged invalid UTF-8 in CI."
+      },
+      {
+        "name": "JAX",
+        "logo": 58486408,
+        "href": "https://github.com/jax-ml/ml_dtypes/pull/469",
+        "text": "Extended ml_dtypes integer constructors to accept NumPy scalars and byte strings."
+      },
+      {
+        "name": "PyTorch",
+        "logo": 21003710,
+        "href": "https://github.com/pytorch/pytorch/commit/7403683a34db30c6f8770dbf75ea83cdec137b39",
+        "text": "Kept collect_env running when PowerShell can’t read the Windows version."
+      },
+      {
+        "name": "FoundationDB",
+        "logo": 2393912,
+        "href": "https://github.com/FoundationDB/fdb-kubernetes-operator/pull/2591",
+        "text": "Kept storage processes balanced across data halls when shrinking a cluster."
+      },
+      {
+        "name": "Google Highway",
+        "logo": 1342004,
+        "href": "https://github.com/google/highway/pull/3625",
+        "text": "Fixed CPU detection on Windows machines with multiple processor groups."
+      },
+      {
+        "name": "xDSL",
+        "logo": 87819669,
+        "href": "https://github.com/xdslproject/xdsl/pull/6943",
+        "text": "Fixed out-of-bounds memory views when lowering stencils with negative indices to MLIR."
+      },
+      {
+        "name": "libuv",
+        "logo": 4030929,
+        "href": "https://github.com/libuv/libuv/pull/5530",
+        "text": "Enabled polling of FreeBSD kqueue descriptors."
+      },
+      {
+        "name": "Svelte",
+        "logo": 23617963,
+        "href": "https://github.com/sveltejs/svelte/pull/19674",
+        "text": "Restored component context after await so getContext() works when execution resumes."
+      },
+      {
+        "name": ".NET MSBuild",
+        "logo": 9141961,
+        "href": "https://github.com/dotnet/msbuild/pull/15771",
+        "text": "Made command-line errors name the property missing a value."
+      }
+    ],
+    "maintain": {
+      "text": "I co-maintain ECX, a shared memory layer for coding tools.",
+      "href": "https://github.com/saksham10arora-dotcom/ecx",
+      "links": [
+        [
+          "Windows support",
+          "https://github.com/saksham10arora-dotcom/ecx/pull/182"
+        ],
+        [
+          "The 2.0 release",
+          "https://github.com/saksham10arora-dotcom/ecx/pull/166"
+        ]
+      ]
+    }
+  }
 }
