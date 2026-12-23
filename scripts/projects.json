@@ -70,6 +70,12 @@
       "repo": "jax-ml/ml_dtypes",
       "number": 469,
       "title": "Accept all numeric scalars and bytes in the intN constructors"
+    },
+    {
+      "name": "Go",
+      "repo": "golang/geo",
+      "number": 339,
+      "title": "Fix Rect.IntersectsCell for edges that run east to west"
     }
   ],
   "cards": [
