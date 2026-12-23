@@ -64,6 +64,12 @@
       "repo": "google-deepmind/formal-conjectures",
       "number": 10913,
       "title": "Preserve Unicode names when generating subsets"
+    },
+    {
+      "name": "JAX",
+      "repo": "jax-ml/ml_dtypes",
+      "number": 469,
+      "title": "Accept all numeric scalars and bytes in the intN constructors"
     }
   ],
   "cards": [
