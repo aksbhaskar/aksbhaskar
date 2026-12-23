@@ -58,6 +58,12 @@
       "repo": "google/highway",
       "number": 3625,
       "title": "Fix topology detection on Windows with multiple processor groups"
+    },
+    {
+      "name": "Google DeepMind",
+      "repo": "google-deepmind/formal-conjectures",
+      "number": 10913,
+      "title": "Preserve Unicode names when generating subsets"
     }
   ],
   "cards": [
