@@ -76,6 +76,12 @@
       "repo": "golang/geo",
       "number": 339,
       "title": "Fix Rect.IntersectsCell for edges that run east to west"
+    },
+    {
+      "name": "FoundationDB",
+      "repo": "FoundationDB/fdb-kubernetes-operator",
+      "number": 2591,
+      "title": "Keep processes balanced across data halls during shrink"
     }
   ],
   "cards": [
