@@ -93,6 +93,35 @@
           "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"
         ]
       ]
+    },
+    {
+      "area": "Discrete Geometry",
+      "status": "Working paper  ·  awaiting independent review",
+      "draft": true,
+      "title": "Distinct distances for 24 and 25 points in general position",
+      "href": "https://github.com/aksbhaskar/erdos-1082-distinct-distances",
+      "note": [
+        "A regular 24-gon has 276 pairs of vertices but only twelve distinct distances. Can you get down to eleven if no three points lie on a line?",
+        "I give a computer-assisted argument that twelve is the minimum for both 24 and 25 points. Mauricio Leyva has also reported this result."
+      ],
+      "links": [
+        [
+          "Overview",
+          "https://akshatb.com/distinct-distances"
+        ],
+        [
+          "Six-Page Paper",
+          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/TwentyFour.pdf"
+        ],
+        [
+          "Detailed Proof",
+          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/DetailedProof.pdf"
+        ],
+        [
+          "Verification",
+          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/checks/Verification.md"
+        ]
+      ]
     }
   ],
   "spotlight": [

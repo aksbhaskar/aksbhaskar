@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I work on compilers, systems software and scientific computing. I also study problems in number theory and graph theory and formalize proofs in Lean 4."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="760" alt="I work on compilers, systems software and scientific computing. I study number theory, graph theory and discrete geometry, and formalize proofs in Lean 4."></picture>
 </p>
 
 <p align="center">
@@ -18,6 +18,10 @@
   <a href="https://github.com/aksbhaskar/tree-extrema"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-2-dark.svg"><img src="assets/research-2-light.svg" width="760" alt="Graph Theory, Solved, verified in Lean 4: sharp bounds for the degree–eccentricity index of trees. For trees with a fixed number of vertices and prescribed maximum degree, I proved the sharp minimum and maximum asked for in Casselgren and Masre’s Problem 3.1, along with the constructions that attain them."></picture></a>
   <br><br>
   <a href="https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-2-link-1-dark.svg"><img src="assets/research-2-link-1-light.svg" alt="Full Paper"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/aksbhaskar/tree-extrema/blob/main/paper/finite-bounds.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-2-link-2-dark.svg"><img src="assets/research-2-link-2-light.svg" alt="Three-Page Proof"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-2-link-3-dark.svg"><img src="assets/research-2-link-3-light.svg" alt="Lean Proof"></picture></a>
+  <br><br>
+  <a href="https://github.com/aksbhaskar/erdos-1082-distinct-distances"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-3-dark.svg"><img src="assets/research-3-light.svg" width="760" alt="Discrete Geometry, Working paper, awaiting independent review: Distinct distances for 24 and 25 points in general position. A regular 24-gon has 276 pairs of vertices but only twelve distinct distances. Can you get down to eleven if no three points lie on a line? I give a computer-assisted argument that twelve is the minimum for both 24 and 25 points. Mauricio Leyva has also reported this result."></picture></a>
+  <br><br>
+  <a href="https://akshatb.com/distinct-distances"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-3-link-1-dark.svg"><img src="assets/research-3-link-1-light.svg" alt="Overview"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/TwentyFour.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-3-link-2-dark.svg"><img src="assets/research-3-link-2-light.svg" alt="Six-Page Paper"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/DetailedProof.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-3-link-3-dark.svg"><img src="assets/research-3-link-3-light.svg" alt="Detailed Proof"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/checks/Verification.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/research-3-link-4-dark.svg"><img src="assets/research-3-link-4-light.svg" alt="Verification"></picture></a>
 </p>
 
 <p align="center">

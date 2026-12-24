@@ -180,8 +180,8 @@ def pic(name, alt, width, href=None):
     return f'<a href="{esc(href)}">{p}</a>' if href else p
 
 
-INTRO = ("I work on compilers, systems software and scientific computing. I also study problems in "
-         "number theory and graph theory and formalize proofs in Lean 4.")
+INTRO = ("I work on compilers, systems software and scientific computing. I study number theory, "
+         "graph theory and discrete geometry, and formalize proofs in Lean 4.")
 CARD = {"light": ("#f6f8fa", "#d1d9e0", "#ffffff"), "dark": ("#151b23", "#3d444d", "#0d1117")}
 GREEN = {"light": ("#dafbe1", "#116329"), "dark": ("#12261e", "#3fb950")}
 ACCENT = {"light": "#0969da", "dark": "#4493f8"}
@@ -228,7 +228,7 @@ def rich(c, x, y, s, size, font, fill):
 
 
 def research(i, r):
-    """One result: the field, what was proved, and where it is checked."""
+    """One research project with its status and a short explanation."""
     name, pad = f"research-{i}", 24
     title_lines = wrap(r["title"], ("serif", 600), 23, W - 2 * pad)
     paras = [rich_wrap(p, ("serif", 400), 17, W - 2 * pad) for p in r["note"]]
@@ -246,7 +246,8 @@ def research(i, r):
         bg, edge, _ = CARD[t]
         out = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="10" fill="{bg}" stroke="{edge}"/>'
         out += c.text(pad, 39, r["area"], 15, ("serif", 400), MUTED[t])
-        out += c.text(W - pad, 39, r["status"], 15, ("serif", 400), GREEN[t][1], "end")
+        status_color = MUTED[t] if r.get("draft") else GREEN[t][1]
+        out += c.text(W - pad, 39, r["status"], 15, ("serif", 400), status_color, "end")
         out += "".join(c.text(pad, y_title + 30 * k, l, 23, ("serif", 600), INK[t]) for k, l in enumerate(title_lines))
         out += "".join(rich(c, pad, yy, l, 17, ("serif", 400), MUTED[t]) for yy, l in rows)
         return out
