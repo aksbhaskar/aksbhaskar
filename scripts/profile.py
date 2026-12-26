@@ -186,7 +186,7 @@ def text(name, s, size, weight=400, color=INK, href=None, maxw=math.inf, above=0
 
 INTRO = ("I work on compilers, systems software and scientific computing. I study number theory, "
          "graph theory and discrete geometry, and formalize proofs in Lean 4.")
-CELL_W, CELL_H, MARK, PER_ROW = 165, 92, 32, 4
+CELL_W, CELL_H, MARK, PER_ROW = 139, 92, 32, 4            # two cells fit side by side on a phone
 
 
 def pr_search(*scope):
@@ -201,10 +201,10 @@ def rounded(n):
 
 def research(i, r):
     """The title, with its status and the main links on the line below."""
-    status = [text(f"research-{i}-status-{k}", s, 16, color=MUTED) for k, s in enumerate(r["status"], 1)]
-    links = [text(f"research-{i}-link-{k}", s, 16, color=LINK, href=href) for k, (s, href) in enumerate(r["links"], 1)]
+    status = [text(f"research-{i}-status-{k}", s, 14, color=MUTED) for k, s in enumerate(r["status"], 1)]
+    links = [text(f"research-{i}-link-{k}", s, 14, color=LINK, href=href) for k, (s, href) in enumerate(r["links"], 1)]
     return (text(f"research-{i}", r["title"], 19, 600, href=r["href"], above=10) + "\n  <br>\n  "
-            + "&nbsp;&nbsp;&nbsp;".join(status + links))
+            + "&nbsp;&nbsp;".join(status + links))
 
 
 def organisation(o, groups):
@@ -215,8 +215,8 @@ def organisation(o, groups):
         return None
     names = [repo.split("/")[1] for repo in repos]
     for n in range(len(names), 0, -1):                      # as many as fit, then "+2"
-        sub = " · ".join(names[:n]) + (f" +{len(names) - n}" if n < len(names) else "")
-        if width(sub, 400, 13) <= CELL_W - 6:
+        sub = ", ".join(names[:n]) + (f" +{len(names) - n}" if n < len(names) else "")
+        if width(sub, 400, 12) <= CELL_W:
             break
     mark, slug = logo(o["owners"][0]), "org-" + o["owners"][0].lower()
 
@@ -226,7 +226,7 @@ def organisation(o, groups):
             f'<clipPath id="m"><rect x="{x}" y="10" width="{MARK}" height="{MARK}" rx="7"/></clipPath>',
             f'<image href="{mark}" x="{x}" y="10" width="{MARK}" height="{MARK}" clip-path="url(#m)"/>',
             c.text(CELL_W / 2, 62, o["name"], 16, 600, INK[t]),
-            c.text(CELL_W / 2, 80, sub, 13, 400, MUTED[t])])
+            c.text(CELL_W / 2, 80, sub, 12, 400, MUTED[t])])
 
     alt = f"{o['name']}: {', '.join(names)}"
     svg(slug, CELL_W, CELL_H, alt, draw)
@@ -259,9 +259,9 @@ def build():
               *[research(i, r) for i, r in enumerate(CONF["research"], 1)]),
         block(text("heading-oss", "Open Source", 26, 600, above=14),
               text("tally", tally, 17, color=MUTED, href=pr_search(f"-user:{ME}")),
-              *[" ".join(cells[k:k + PER_ROW]) for k in range(0, len(cells), PER_ROW)],
+              *["".join(cells[k:k + PER_ROW]) for k in range(0, len(cells), PER_ROW)],
               text("role", role["title"], 19, 600, href=role["href"], above=14),
-              text("role-note", role["note"], 16, color=MUTED))])
+              text("role-note", role["note"], 14, color=MUTED))])
     write(os.path.join(ROOT, "README.md"), readme)
     for f in os.listdir(ASSETS):                            # images the page no longer shows
         if f"assets/{f}" not in readme:

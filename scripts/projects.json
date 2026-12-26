@@ -86,9 +86,9 @@
   "organisations": [
     {"name": "PyTorch", "owners": ["pytorch"]},
     {"name": "Google", "owners": ["google", "googleapis", "google-research", "GoogleChrome", "GoogleChromeLabs"]},
+    {"name": "Microsoft", "owners": ["microsoft"]},
     {"name": "Google DeepMind", "owners": ["google-deepmind"]},
     {"name": "Meta", "owners": ["meta", "facebook", "facebookresearch"]},
-    {"name": "Microsoft", "owners": ["microsoft"]},
     {"name": "Angular", "owners": ["angular"]},
     {"name": "Go", "owners": ["golang"]},
     {"name": "Bazel", "owners": ["bazel-contrib", "bazelbuild"]},
