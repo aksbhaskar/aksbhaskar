@@ -6,8 +6,9 @@
 
 Set GITHUB_TOKEN for higher API limits. Settings live in scripts/projects.json.
 """
-import base64, io, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import base64, http.client, io, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from functools import lru_cache
+from itertools import islice
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -85,6 +86,43 @@ def org_id(owner):
     except urllib.error.HTTPError:
         items = get(f"/search/users?q={owner}+in:login+type:org")["items"]
         return next((i["id"] for i in items if i["login"].lower() == owner.lower()), None)
+
+
+def batch_stars(repos):
+    """Return only usable counts. Leave missing or renamed repositories to REST."""
+    aliases = {f"r{i}": repo for i, repo in enumerate(repos)}
+    fields = []
+    for alias, repo in aliases.items():
+        owner, name = map(json.dumps, repo.split("/", 1))
+        fields.append(f"{alias}:repository(owner:{owner},name:{name}){{nameWithOwner stargazerCount}}")
+    body = json.dumps({"query": "{ " + " ".join(fields) + " }"}).encode()
+    req = urllib.request.Request(API + "/graphql", body, {"Content-Type": "application/json"})
+    req.add_unredirected_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            result = json.load(response)
+    except (OSError, http.client.HTTPException, ValueError):
+        return {}
+
+    if not isinstance(result, dict) or not isinstance(result.get("data"), dict):
+        return {}
+    errors = result.get("errors", [])
+    if not isinstance(errors, list):
+        return {}
+    for error in errors:
+        path = error.get("path") if isinstance(error, dict) else None
+        if not isinstance(path, list) or not path or not isinstance(path[0], str) or path[0] not in aliases:
+            return {}
+        result["data"].pop(path[0], None)
+
+    stars = {}
+    for alias, repo in aliases.items():
+        item = result["data"].get(alias)
+        if isinstance(item, dict) and item.get("nameWithOwner") == repo:
+            count = item.get("stargazerCount")
+            if type(count) is int and count >= 0:
+                stars[repo] = count
+    return stars
 
 
 def logo(owner, size=48):
@@ -322,12 +360,18 @@ TILE_W, TILE_H, PER_ROW = 240, 76, 3
 
 def tiles(groups):
     """The organisations' repos I've had PRs merged into, most-starred first, as logo tiles."""
+    spot = {f["repo"] for f in CONF.get("spotlight", [])}
+    eligible = ((repo, len(prs)) for repo, prs in groups
+                if org_id(repo.split("/")[0]) and repo not in CONF.get("hide_tiles", []) and repo not in spot)
     ranked = []
-    for repo, prs in groups:
-        owner = repo.split("/")[0]
-        spot = {f["repo"] for f in CONF.get("spotlight", [])}
-        if org_id(owner) and repo not in CONF.get("hide_tiles", []) and repo not in spot:
-            ranked.append((get(f"/repos/{repo}")["stargazers_count"], repo, len(prs)))
+    batch_size = 25 if os.environ.get("GITHUB_TOKEN") else 1
+    while batch := list(islice(eligible, batch_size)):
+        counts = batch_stars(repo for repo, _ in batch) if len(batch) > 1 else {}
+        if not counts:
+            batch_size = 1  # Don't retry an unavailable endpoint for later batches.
+        for repo, n in batch:
+            stars = counts[repo] if repo in counts else get(f"/repos/{repo}")["stargazers_count"]
+            ranked.append((stars, repo, n))
     ranked.sort(reverse=True)
     out = []
     for i, (stars, repo, n) in enumerate(ranked[:CONF.get("tiles", 12)], 1):
