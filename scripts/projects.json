@@ -10,7 +10,9 @@
   ],
   "logos": {
     "Aaqibhafeezkhan": false,
+    "angular": 139426,
     "anthonyamaro15": false,
+    "bazel-contrib": 91752542,
     "brekkylab": 130592615,
     "ccfddl": 78136054,
     "CodeWithCJ": false,
@@ -22,17 +24,22 @@
     "erkamyaman": false,
     "EschatiaLabs": 343545633,
     "featrs": 318883575,
+    "FoundationDB": 2393912,
     "FoxxMD": false,
     "franciscoBSalgueiro": false,
     "Gathin23": false,
     "gdt050579": false,
+    "golang": 4314092,
     "google": 1342004,
+    "google-deepmind": 8596759,
     "iamahsanmehmood": false,
+    "jax-ml": 58486408,
     "jsnyder": false,
     "jupyterlab": 22800682,
     "jxxghp": false,
     "Kuberwastaken": false,
     "libuv": 4030929,
+    "microsoft": 6154722,
     "pytorch": 21003710,
     "Quinyte": 287434627,
     "REditorSupport": 31873058,
@@ -48,114 +55,53 @@
   },
   "research": [
     {
-      "area": "Number Theory",
-      "status": "Proved  ·  verified in Lean 4",
       "title": "Iannucci’s conjecture on the excess of weird numbers",
       "href": "https://github.com/aksbhaskar/iannucci-weird-numbers",
-      "note": [
-        "A weird number’s proper divisors add up to more than the number itself, yet no subset adds up to it exactly. How large can that excess be?",
-        "For weird numbers of the form 2^{k}pq, where k is a positive integer and p < q are odd primes, I proved Iannucci’s 2015 conjecture. I also proved a sharper bound when the excess is at least q."
-      ],
+      "status": ["Proved, verified in Lean 4"],
       "links": [
-        [
-          "Preprint on Zenodo",
-          "https://doi.org/10.5281/zenodo.25501048"
-        ],
-        [
-          "Lean Proof",
-          "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/lean/ReadBack.lean#L11"
-        ],
-        [
-          "118-Digit Example",
-          "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/checks/example.txt"
-        ]
+        ["Preprint", "https://doi.org/10.5281/zenodo.25501048"],
+        ["Lean Proof", "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/lean/ReadBack.lean#L11"]
       ]
     },
     {
-      "area": "Graph Theory",
-      "status": "Solved  ·  verified in Lean 4",
       "title": "sharp bounds for the degree–eccentricity index of trees",
       "href": "https://github.com/aksbhaskar/tree-extrema",
-      "note": [
-        "For trees with a fixed number of vertices and prescribed maximum degree, I proved the sharp minimum and maximum asked for in Casselgren and Masre’s Problem 3.1, along with the constructions that attain them."
-      ],
+      "status": ["Solved, verified in Lean 4"],
       "links": [
-        [
-          "Full Paper",
-          "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"
-        ],
-        [
-          "Three-Page Proof",
-          "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/finite-bounds.pdf"
-        ],
-        [
-          "Lean Proof",
-          "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"
-        ]
+        ["Paper", "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"],
+        ["Lean Proof", "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"]
       ]
     },
     {
-      "area": "Discrete Geometry",
-      "status": "Working paper  ·  awaiting independent review",
-      "draft": true,
       "title": "Distinct distances for 24 and 25 points in general position",
       "href": "https://github.com/aksbhaskar/erdos-1082-distinct-distances",
-      "note": [
-        "A regular 24-gon has 276 pairs of vertices but only twelve distinct distances. Can you get down to eleven if no three points lie on a line?",
-        "I give a computer-assisted argument that twelve is the minimum for both 24 and 25 points. Mauricio Leyva has also reported this result."
-      ],
+      "status": ["Working paper, awaiting independent review.", "Also reported by Mauricio Leyva."],
       "links": [
-        [
-          "Overview",
-          "https://akshatb.com/distinct-distances"
-        ],
-        [
-          "Six-Page Paper",
-          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/TwentyFour.pdf"
-        ],
-        [
-          "Detailed Proof",
-          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/DetailedProof.pdf"
-        ],
-        [
-          "Verification",
-          "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/checks/Verification.md"
-        ]
+        ["Overview", "https://akshatb.com/distinct-distances"],
+        ["Paper", "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/TwentyFour.pdf"]
       ]
     }
   ],
-  "spotlight": [
-    {
-      "name": "PyTorch",
-      "repo": "pytorch/pytorch"
-    },
-    {
-      "name": "Google",
-      "repo": "google/highway"
-    },
-    {
-      "name": "Google DeepMind",
-      "repo": "google-deepmind/formal-conjectures"
-    },
-    {
-      "name": "JAX",
-      "repo": "jax-ml/ml_dtypes"
-    },
-    {
-      "name": "Go",
-      "repo": "golang/geo"
-    },
-    {
-      "name": "FoundationDB",
-      "repo": "FoundationDB/fdb-kubernetes-operator"
-    }
+  "show": 12,
+  "organisations": [
+    {"name": "PyTorch", "owners": ["pytorch"]},
+    {"name": "Google", "owners": ["google", "googleapis", "google-research", "GoogleChrome", "GoogleChromeLabs"]},
+    {"name": "Google DeepMind", "owners": ["google-deepmind"]},
+    {"name": "Meta", "owners": ["meta", "facebook", "facebookresearch"]},
+    {"name": "Microsoft", "owners": ["microsoft"]},
+    {"name": "Angular", "owners": ["angular"]},
+    {"name": "Go", "owners": ["golang"]},
+    {"name": "Bazel", "owners": ["bazel-contrib", "bazelbuild"]},
+    {"name": "JAX", "owners": ["jax-ml"]},
+    {"name": ".NET", "owners": ["dotnet"]},
+    {"name": "Svelte", "owners": ["sveltejs"]},
+    {"name": "libuv", "owners": ["libuv"]},
+    {"name": "FoundationDB", "owners": ["FoundationDB"]},
+    {"name": "Tokio", "owners": ["tokio-rs"]}
   ],
-  "tiles": 12,
-  "roles": [
-    {
-      "repo": "saksham10arora-dotcom/ecx",
-      "role": "Core Maintainer",
-      "note": "A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server."
-    }
-  ]
+  "role": {
+    "title": "Core Maintainer of ECX",
+    "note": "A shared memory layer for coding agents",
+    "href": "https://github.com/saksham10arora-dotcom/ecx"
+  }
 }
