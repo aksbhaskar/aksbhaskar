@@ -7,6 +7,7 @@
 Set GITHUB_TOKEN for higher API limits. Settings live in scripts/projects.json.
 """
 import base64, io, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+from functools import lru_cache
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -107,6 +108,7 @@ def width(s, font, size):
     return sum(hmtx[cmap.get(ord(c), cmap[ord("?")])][0] for c in s) * size / upm
 
 
+@lru_cache(maxsize=128)
 def face(font, text):
     opts = subset.Options()
     opts.flavor = "woff2"
