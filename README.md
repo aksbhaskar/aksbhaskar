@@ -27,7 +27,7 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-oss-dark.svg"><img src="assets/heading-oss-light.svg" width="760" alt="Open Source"></picture>
   <br><br>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tally-dark.svg"><img src="assets/tally-light.svg" width="760" alt="190+ pull requests merged into 66 projects across 38 organisations"></picture></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tally-dark.svg"><img src="assets/tally-light.svg" width="760" alt="200+ pull requests merged into 67 projects across 39 organisations"></picture></a>
   <br><br>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+author%3Aaksbhaskar+-user%3Aaksbhaskar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spotlight-dark.svg"><img src="assets/spotlight-light.svg" width="760" alt="Merged into PyTorch (pytorch/pytorch); Merged into Google (google/highway); Merged into Google DeepMind (google-deepmind/formal-conjectures); Merged into JAX (jax-ml/ml_dtypes); Merged into Go (golang/geo); Merged into FoundationDB (FoundationDB/fdb-kubernetes-operator)."></picture></a>
 </p>
@@ -47,5 +47,5 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-roles-dark.svg"><img src="assets/heading-roles-light.svg" width="760" alt="Core Maintainer"></picture>
   <br><br>
-  <a href="https://github.com/saksham10arora-dotcom/ecx/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/ecx. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 59 pull requests merged."></picture></a>
+  <a href="https://github.com/saksham10arora-dotcom/ecx/pulls?q=is%3Apr%20author%3Aaksbhaskar%20is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/role-1-dark.svg"><img src="assets/role-1-light.svg" width="760" alt="Core Maintainer  ·  saksham10arora-dotcom/ecx. A shared memory layer for coding agents (Claude Code, Codex, Gemini and others). I fix its Windows, encoding and hook issues across installers, bridges and the memory server. 63 pull requests merged."></picture></a>
 </p>
