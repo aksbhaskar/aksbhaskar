@@ -1,107 +1,65 @@
 {
   "author": "aksbhaskar",
-  "exclude_owners": [
-    "aksbhaskar",
-    "Ishaan3H"
+  "exclude_owners": ["aksbhaskar", "Ishaan3H"],
+  "exclude_repos": ["nothariharan/sheldon", "nothariharan/forge"],
+  "maintained": "saksham10arora-dotcom/ecx",
+  "organisations": [
+    {"name": "PyTorch", "logo": "logo-pytorch.svg", "match": ["pytorch", "meta-pytorch"]},
+    {"name": "Google", "logo": "logo-google.png", "match": ["google", "googleapis", "google-research", "GoogleChrome", "GoogleChromeLabs", "abseil", "androidx", "firebase"]},
+    {"name": "Google DeepMind", "logo": "logo-google-deepmind.png", "match": ["google-deepmind"]},
+    {"name": "Microsoft", "logo": "logo-microsoft.png", "match": ["microsoft"]},
+    {"name": "Meta", "logo": "logo-meta.png", "match": ["meta", "facebook", "facebookresearch", "facebookincubator"]},
+    {"name": "JAX", "logo": "logo-jax.png", "match": ["jax-ml"]},
+    {"name": "Flax", "logo": "logo-flax.svg", "match": ["google/flax"]},
+    {"name": "Go", "logo": "logo-go.svg", "match": ["golang"]},
+    {"name": "Angular", "logo": "logo-angular.png", "match": ["angular"]},
+    {"name": "Svelte", "logo": "logo-svelte.png", "match": ["sveltejs"]},
+    {"name": ".NET", "logo": "logo-dotnet.png", "match": ["dotnet"]},
+    {"name": "libuv", "logo": "logo-libuv.png", "match": ["libuv"]}
   ],
-  "exclude_repos": [
-    "nothariharan/sheldon",
-    "nothariharan/forge"
-  ],
-  "logos": {
+  "accounts": {
     "Aaqibhafeezkhan": false,
-    "angular": 139426,
+    "angular": true,
     "anthonyamaro15": false,
-    "bazel-contrib": 91752542,
-    "brekkylab": 130592615,
-    "ccfddl": 78136054,
+    "bazel-contrib": true,
+    "brekkylab": true,
+    "ccfddl": true,
     "CodeWithCJ": false,
-    "copper-project": 175140605,
+    "copper-project": true,
     "crazywhalecc": false,
-    "custom-components": 40870121,
-    "dotnet": 9141961,
+    "custom-components": true,
+    "dotnet": true,
     "drallgood": false,
     "erkamyaman": false,
-    "EschatiaLabs": 343545633,
-    "featrs": 318883575,
-    "FoundationDB": 2393912,
+    "EschatiaLabs": true,
+    "featrs": true,
+    "FoundationDB": true,
     "FoxxMD": false,
     "franciscoBSalgueiro": false,
     "Gathin23": false,
     "gdt050579": false,
-    "golang": 4314092,
-    "google": 1342004,
-    "google-deepmind": 8596759,
+    "golang": true,
+    "google": true,
+    "google-deepmind": true,
     "iamahsanmehmood": false,
-    "jax-ml": 58486408,
+    "jax-ml": true,
     "jsnyder": false,
-    "jupyterlab": 22800682,
+    "jupyterlab": true,
     "jxxghp": false,
     "Kuberwastaken": false,
-    "libuv": 4030929,
-    "microsoft": 6154722,
-    "pytorch": 21003710,
-    "Quinyte": 287434627,
-    "REditorSupport": 31873058,
-    "repowise-dev": 271941743,
+    "libuv": true,
+    "microsoft": true,
+    "pytorch": true,
+    "Quinyte": true,
+    "REditorSupport": true,
+    "repowise-dev": true,
     "saksham10arora-dotcom": false,
     "shuxiachai": false,
-    "Sofie-Automation": 212365032,
-    "sveltejs": 23617963,
-    "ttbc-dev": 360892684,
+    "Sofie-Automation": true,
+    "sveltejs": true,
+    "ttbc-dev": true,
     "vshulcz": false,
     "vslinko": false,
-    "xdslproject": 87819669
-  },
-  "research": [
-    {
-      "title": "Iannucci’s conjecture on the excess of weird numbers",
-      "href": "https://github.com/aksbhaskar/iannucci-weird-numbers",
-      "status": ["Proved, verified in Lean 4"],
-      "links": [
-        ["Preprint", "https://doi.org/10.5281/zenodo.25501048"],
-        ["Lean Proof", "https://github.com/aksbhaskar/iannucci-weird-numbers/blob/main/lean/ReadBack.lean#L11"]
-      ]
-    },
-    {
-      "title": "sharp bounds for the degree–eccentricity index of trees",
-      "href": "https://github.com/aksbhaskar/tree-extrema",
-      "status": ["Solved, verified in Lean 4"],
-      "links": [
-        ["Paper", "https://github.com/aksbhaskar/tree-extrema/blob/main/paper/tree-extrema.pdf"],
-        ["Lean Proof", "https://github.com/aksbhaskar/tree-extrema/blob/main/FiniteBounds.lean#L3924"]
-      ]
-    },
-    {
-      "title": "Distinct distances for 24 and 25 points in general position",
-      "href": "https://github.com/aksbhaskar/erdos-1082-distinct-distances",
-      "status": ["Working paper, awaiting independent review.", "Also reported by Mauricio Leyva."],
-      "links": [
-        ["Overview", "https://akshatb.com/distinct-distances"],
-        ["Paper", "https://github.com/aksbhaskar/erdos-1082-distinct-distances/blob/main/papers/TwentyFour.pdf"]
-      ]
-    }
-  ],
-  "show": 12,
-  "organisations": [
-    {"name": "PyTorch", "owners": ["pytorch"]},
-    {"name": "Google", "owners": ["google", "googleapis", "google-research", "GoogleChrome", "GoogleChromeLabs"]},
-    {"name": "Microsoft", "owners": ["microsoft"]},
-    {"name": "Google DeepMind", "owners": ["google-deepmind"]},
-    {"name": "Meta", "owners": ["meta", "facebook", "facebookresearch"]},
-    {"name": "Angular", "owners": ["angular"]},
-    {"name": "Go", "owners": ["golang"]},
-    {"name": "Bazel", "owners": ["bazel-contrib", "bazelbuild"]},
-    {"name": "JAX", "owners": ["jax-ml"]},
-    {"name": ".NET", "owners": ["dotnet"]},
-    {"name": "Svelte", "owners": ["sveltejs"]},
-    {"name": "libuv", "owners": ["libuv"]},
-    {"name": "FoundationDB", "owners": ["FoundationDB"]},
-    {"name": "Tokio", "owners": ["tokio-rs"]}
-  ],
-  "role": {
-    "title": "Core Maintainer of ECX",
-    "note": "A shared memory layer for coding agents",
-    "href": "https://github.com/saksham10arora-dotcom/ecx"
+    "xdslproject": true
   }
 }

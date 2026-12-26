@@ -22,7 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install fonttools==4.69.1 brotli==1.2.1
       - run: python3 scripts/profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,7 +29,7 @@ jobs:
         run: |
           git config user.name "Akshat Bhaskar"
           git config user.email "153924313+aksbhaskar@users.noreply.github.com"
-          git add -A README.md assets
+          git add README.md
           if ! git diff --cached --quiet; then
             git commit -q -m "Refresh open-source numbers"
             git push
@@ -44,7 +43,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install fonttools==4.69.1 brotli==1.2.1
       - run: python3 scripts/profile.py --inspect $(echo "$INSPECT" | grep -o '[^ ]*#[0-9]*' || true)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
