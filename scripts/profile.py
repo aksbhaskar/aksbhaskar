@@ -7,6 +7,7 @@
 Set GITHUB_TOKEN for higher API limits. Settings live in scripts/projects.json.
 """
 import base64, io, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+from functools import lru_cache
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -72,6 +73,7 @@ def projects():
     return sorted(repos.items(), key=lambda kv: min(merged_at(p) for p in kv[1]))
 
 
+@lru_cache(maxsize=512)
 def org_id(owner):
     """The owner's account id if it is an organisation, else None. projects.json caches the answer
     ("logos": {owner: id or false}) so known owners need no API call."""
