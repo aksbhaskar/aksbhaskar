@@ -73,6 +73,7 @@ def projects():
     return sorted(repos.items(), key=lambda kv: min(merged_at(p) for p in kv[1]))
 
 
+@lru_cache(maxsize=512)
 def org_id(owner):
     """The owner's account id if it is an organisation, else None. projects.json caches the answer
     ("logos": {owner: id or false}) so known owners need no API call."""
