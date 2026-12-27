@@ -8,10 +8,9 @@ The words are in scripts/README.template.md, the settings in scripts/projects.js
 with show_open set is included while its first PR is open. Its status updates when the PR merges.
 Set GITHUB_TOKEN for higher API limits.
 """
-import base64, json, os, sys, urllib.error, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.parse, urllib.request
 from functools import lru_cache
 from html import escape
-from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = json.load(open(os.path.join(ROOT, "scripts", "projects.json"), encoding="utf-8"))
@@ -93,35 +92,6 @@ def by_organisation(repos):
     return found
 
 
-def project_label(org, count, state):
-    """Keep the logo, name and status together as the links wrap on narrow screens."""
-    logo = Path(ROOT, "assets", org["logo"])
-    mime = "svg+xml" if logo.suffix == ".svg" else "png"
-    data = base64.b64encode(logo.read_bytes()).decode()
-    name = escape(org["name"])
-    label = f'{count} {state} PR{"s" if count != 1 else ""}'
-    # The long name needs a slightly tighter fit than the other names.
-    fit = ' textLength="111" lengthAdjust="spacingAndGlyphs"' if len(name) > 13 else ""
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="152" height="54" viewBox="0 0 152 54">
-<style>
-text {{font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif}}
-.name {{font-size:16px; font-weight:600; fill:#192c30}}
-.merged {{fill:#526368}} .open {{fill:#a54e23}}
-@media (prefers-color-scheme:dark) {{
-  .name {{fill:#f3f6f4}} .merged {{fill:#acbec4}} .open {{fill:#ffab7e}}
-}}
-</style>
-<image x="0" y="13" width="26" height="26" href="data:image/{mime};base64,{data}"/>
-<text x="34" y="23" class="name"{fit}>{name}</text>
-<text x="34" y="42" class="{state}" font-size="14">{label}</text>
-</svg>
-'''
-    target = Path(ROOT, "assets", "contributions", logo.stem.removeprefix("logo-") + ".svg")
-    target.parent.mkdir(exist_ok=True)
-    target.write_text(svg, encoding="utf-8")
-    return f'<img src="{target.relative_to(ROOT).as_posix()}" alt="{name} ({label})">'
-
-
 def mention(o, repos, state):
     """Link each logo to the relevant pull request or filtered results."""
     prs = [pr for group in repos.values() for pr in group]
@@ -131,7 +101,12 @@ def mention(o, repos, state):
         by_bot = state == "merged" and any(not pr["pull_request"]["merged_at"] for pr in prs)
         scope = [f"repo:{r}" for r in repos] if len(repos) == 1 else sorted({f"org:{owner(r)}" for r in repos})
         link = search_link("label:Merged" if by_bot else f"is:{state}", *scope)
-    return f'<a href="{escape(link)}">{project_label(o, len(prs), state)}</a>'
+    name = escape(o["name"])
+    count = f'{len(prs)} {state} PR{"s" if len(prs) != 1 else ""}'
+    logo = (f'<a href="{escape(link)}" title="{name} ({count})">'
+            f'<img src="assets/{o["logo"]}" height="17" align="absmiddle" alt="{name} pull requests"></a>')
+    return (name.replace(" ", "&nbsp;") + "&nbsp;" + logo
+            + "&nbsp;(" + count.replace(" ", "&nbsp;") + ")")
 
 
 def featured_projects(merged):
@@ -144,12 +119,7 @@ def featured_projects(merged):
             projects.append(mention(org, done[name], "merged"))
         elif org.get("show_open") and name in waiting:
             projects.append(mention(org, waiting[name], "open"))
-    all_merges = search_link("is:merged", f"-user:{ME}")
-    projects.append(f'<a href="{escape(all_merges)}">'
-                    '<img src="assets/pulls.svg" alt="All merged pull requests"></a>')
-    # Limit rows to four links on desktop. They wrap to two on phones.
-    rows = ["\n".join(projects[i:i + 4]) for i in range(0, len(projects), 4)]
-    return "\n<br>\n".join(rows)
+    return ", ".join(projects[:-1]) + ", and " + projects[-1] if len(projects) > 2 else " and ".join(projects)
 
 
 def pages(path):
@@ -179,7 +149,7 @@ def clone_sentence(repo):
             return ""
         raise
     count = traffic["count"]
-    return f' GitHub recorded **{count:,} clone{"s" if count != 1 else ""}** in the past 14 days.'
+    return f' GitHub recorded {count:,} clone{"s" if count != 1 else ""} in the past 14 days.'
 
 
 def build():
@@ -188,6 +158,7 @@ def build():
     repo = CONF["maintained"]
     facts = {
         "merged": f"over {total // 10 * 10:,}" if total > 20 and total % 10 else f"{total:,}",
+        "merged_link": search_link("is:merged", f"-user:{ME}"),
         "repositories": len(merged),
         "organisations": len({owner(r) for r in merged if is_organisation(owner(r))}),
         "contributions": featured_projects(merged),
