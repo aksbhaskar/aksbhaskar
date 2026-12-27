@@ -3,11 +3,13 @@
   "exclude_owners": ["aksbhaskar", "Ishaan3H"],
   "exclude_repos": ["nothariharan/sheldon", "nothariharan/forge"],
   "maintained": "saksham10arora-dotcom/ecx",
+  "releases": "saksham10arora-dotcom/ecx-releases",
   "organisations": [
     {"name": "PyTorch", "logo": "logo-pytorch.svg", "match": ["pytorch", "meta-pytorch"]},
     {"name": "Google", "logo": "logo-google.png", "match": ["google", "googleapis", "google-research", "GoogleChrome", "GoogleChromeLabs", "abseil", "androidx", "firebase"]},
     {"name": "Google DeepMind", "logo": "logo-google-deepmind.png", "match": ["google-deepmind"]},
     {"name": "Microsoft", "logo": "logo-microsoft.png", "match": ["microsoft"]},
+    {"name": "NVIDIA", "logo": "logo-nvidia.svg", "match": ["NVIDIA"], "show_open": true},
     {"name": "Meta", "logo": "logo-meta.png", "match": ["meta", "facebook", "facebookresearch", "facebookincubator"]},
     {"name": "JAX", "logo": "logo-jax.png", "match": ["jax-ml"]},
     {"name": "Flax", "logo": "logo-flax.svg", "match": ["google/flax"]},
