@@ -4,6 +4,7 @@
     python3 scripts/profile.py --inspect  # print maintainers' comments on every merged PR
     python3 scripts/profile.py --inspect dotnet/msbuild#15771 ...   # also print those diffs
 
+Rendering the README requires fonttools (see .github/workflows/profile.yml).
 The words are in scripts/README.template.md, the settings in scripts/projects.json. An organisation
 with show_open set is included while its first PR is open. Its status updates when the PR merges.
 Set GITHUB_TOKEN for higher API limits.
@@ -174,6 +175,8 @@ def build():
         page = page.replace("{{" + name + "}}", str(value))
     if "{{" in page:
         sys.exit("unknown placeholder: " + page[page.index("{{"):].split("}}")[0] + "}}")
+    from typography import render
+    page = render(page, os.path.join(ROOT, "assets"))
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     print({k: v for k, v in facts.items() if len(str(v)) < 40})
