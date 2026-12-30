@@ -177,9 +177,9 @@ text { font: 18px SourceSerif, Georgia, serif; fill: #1f2328 }
 <view id="t161" viewBox="376 480 83 26"/><text x="376.5" y="499" class="regular" textLength="81.88" lengthAdjust="spacingAndGlyphs">with over</text>
 <view id="t162" viewBox="463 480 30 26"/><text x="463.5" y="499" class="regular" textLength="28.57" lengthAdjust="spacingAndGlyphs">220</text>
 <view id="t163" viewBox="497 480 183 26"/><text x="497.5" y="499" class="underlined" textLength="181.26" lengthAdjust="spacingAndGlyphs">merged pull requests</text>
-<view id="t164" viewBox="684 480 79 26"/><text x="684.5" y="499" class="regular" textLength="77.78" lengthAdjust="spacingAndGlyphs">across 74</text>
+<view id="t164" viewBox="684 480 79 26"/><text x="684.5" y="499" class="regular" textLength="77.78" lengthAdjust="spacingAndGlyphs">across 76</text>
 <view id="t165" viewBox="0 506 104 26"/><text x="0.5" y="525" class="regular" textLength="102.69" lengthAdjust="spacingAndGlyphs">repositories</text>
-<view id="t166" viewBox="108 506 57 26"/><text x="108.5" y="525" class="regular" textLength="55.67" lengthAdjust="spacingAndGlyphs">and 44</text>
+<view id="t166" viewBox="108 506 57 26"/><text x="108.5" y="525" class="regular" textLength="55.67" lengthAdjust="spacingAndGlyphs">and 46</text>
 <view id="t167" viewBox="169 506 124 26"/><text x="169.5" y="525" class="regular" textLength="122.18" lengthAdjust="spacingAndGlyphs">organisations.</text>
 <view id="t168" viewBox="297 506 29 26"/><text x="297.5" y="525" class="regular" textLength="27.38" lengthAdjust="spacingAndGlyphs">My</text>
 <view id="t169" viewBox="330 506 119 26"/><text x="330.5" y="525" class="regular" textLength="117.14" lengthAdjust="spacingAndGlyphs">contributions</text>
@@ -187,20 +187,20 @@ text { font: 18px SourceSerif, Georgia, serif; fill: #1f2328 }
 <view id="t171" viewBox="523 506 74 26"/><text x="523.5" y="525" class="regular" textLength="72.63" lengthAdjust="spacingAndGlyphs">PyTorch</text>
 <view id="t172" viewBox="601 506 127 26"/><text x="601.5" y="525" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
 <view id="t173" viewBox="732 506 61 26"/><text x="732.5" y="525" class="regular" textLength="59.40" lengthAdjust="spacingAndGlyphs">Google</text>
-<view id="t174" viewBox="0 532 145 26"/><text x="0.5" y="551" class="regular" textLength="143.68" lengthAdjust="spacingAndGlyphs">(12 merged PRs),</text>
+<view id="t174" viewBox="0 532 145 26"/><text x="0.5" y="551" class="regular" textLength="143.68" lengthAdjust="spacingAndGlyphs">(13 merged PRs),</text>
 <view id="t175" viewBox="149 532 154 26"/><text x="149.5" y="551" class="regular" textLength="152.73" lengthAdjust="spacingAndGlyphs">Google DeepMind</text>
 <view id="t176" viewBox="307 532 136 26"/><text x="307.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(4 merged PRs),</text>
 <view id="t177" viewBox="447 532 84 26"/><text x="447.5" y="551" class="regular" textLength="82.64" lengthAdjust="spacingAndGlyphs">Microsoft</text>
 <view id="t178" viewBox="535 532 136 26"/><text x="535.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
 <view id="t179" viewBox="675 532 68 26"/><text x="675.5" y="551" class="regular" textLength="66.24" lengthAdjust="spacingAndGlyphs">NVIDIA</text>
-<view id="t180" viewBox="0 558 113 26"/><text x="0.5" y="577" class="regular" textLength="111.28" lengthAdjust="spacingAndGlyphs">(2 open PRs),</text>
-<view id="t181" viewBox="117 558 33 26"/><text x="117.5" y="577" class="regular" textLength="31.77" lengthAdjust="spacingAndGlyphs">JAX</text>
-<view id="t182" viewBox="154 558 127 26"/><text x="154.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t183" viewBox="285 558 25 26"/><text x="285.5" y="577" class="regular" textLength="23.44" lengthAdjust="spacingAndGlyphs">Go</text>
-<view id="t184" viewBox="314 558 136 26"/><text x="314.5" y="577" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
-<view id="t185" viewBox="454 558 71 26"/><text x="454.5" y="577" class="regular" textLength="69.59" lengthAdjust="spacingAndGlyphs">Angular</text>
-<view id="t186" viewBox="529 558 127 26"/><text x="529.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t187" viewBox="660 558 53 26"/><text x="660.5" y="577" class="regular" textLength="51.79" lengthAdjust="spacingAndGlyphs">Svelte</text>
+<view id="t180" viewBox="0 558 127 26"/><text x="0.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t181" viewBox="131 558 33 26"/><text x="131.5" y="577" class="regular" textLength="31.77" lengthAdjust="spacingAndGlyphs">JAX</text>
+<view id="t182" viewBox="168 558 127 26"/><text x="168.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t183" viewBox="299 558 25 26"/><text x="299.5" y="577" class="regular" textLength="23.44" lengthAdjust="spacingAndGlyphs">Go</text>
+<view id="t184" viewBox="328 558 136 26"/><text x="328.5" y="577" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
+<view id="t185" viewBox="468 558 71 26"/><text x="468.5" y="577" class="regular" textLength="69.59" lengthAdjust="spacingAndGlyphs">Angular</text>
+<view id="t186" viewBox="543 558 127 26"/><text x="543.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t187" viewBox="674 558 53 26"/><text x="674.5" y="577" class="regular" textLength="51.79" lengthAdjust="spacingAndGlyphs">Svelte</text>
 <view id="t188" viewBox="0 584 127 26"/><text x="0.5" y="603" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
 <view id="t189" viewBox="131 584 44 26"/><text x="131.5" y="603" class="regular" textLength="42.12" lengthAdjust="spacingAndGlyphs">.NET</text>
 <view id="t190" viewBox="179 584 136 26"/><text x="179.5" y="603" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
@@ -248,7 +248,7 @@ text { font: 18px SourceSerif, Georgia, serif; fill: #1f2328 }
 <view id="t232" viewBox="704 678 52 26"/><text x="704.5" y="697" class="regular" textLength="50.17" lengthAdjust="spacingAndGlyphs">Linux</text>
 <view id="t233" viewBox="0 704 77 26"/><text x="0.5" y="723" class="regular" textLength="75.82" lengthAdjust="spacingAndGlyphs">has been</text>
 <view id="t234" viewBox="81 704 107 26"/><text x="81.5" y="723" class="regular" textLength="105.88" lengthAdjust="spacingAndGlyphs">downloaded</text>
-<view id="t235" viewBox="192 704 78 26"/><text x="192.5" y="723" class="regular" textLength="76.28" lengthAdjust="spacingAndGlyphs">36 times.</text>
+<view id="t235" viewBox="192 704 78 26"/><text x="192.5" y="723" class="regular" textLength="76.28" lengthAdjust="spacingAndGlyphs">37 times.</text>
 <view id="t236" viewBox="274 704 107 26"/><text x="274.5" y="723" class="link" textLength="105.62" lengthAdjust="spacingAndGlyphs">[Repository]</text>
 <view id="t237" viewBox="385 704 109 26"/><text x="385.5" y="723" class="link" textLength="107.91" lengthAdjust="spacingAndGlyphs">[Downloads]</text>
 <view id="t238" viewBox="0 746 68 26"/><text x="0.5" y="765" class="regular" textLength="66.73" lengthAdjust="spacingAndGlyphs">I’m also</text>
