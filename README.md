@@ -250,11 +250,11 @@
 <picture><img src="assets/body.svg#t215" width="46" height="26" align="absmiddle" alt="same"></picture>
 <picture><img src="assets/body.svg#t216" width="53" height="26" align="absmiddle" alt="notes."></picture>
 <picture><img src="assets/body.svg#t217" width="71" height="26" align="absmiddle" alt="ECX has"></picture>
-<picture><img src="assets/body.svg#t218" width="21" height="26" align="absmiddle" alt="44"></picture>
+<picture><img src="assets/body.svg#t218" width="21" height="26" align="absmiddle" alt="47"></picture>
 <picture><img src="assets/body.svg#t219" width="115" height="26" align="absmiddle" alt="contributors,"></picture>
 <picture><img src="assets/body.svg#t220" width="69" height="26" align="absmiddle" alt="and I’ve"></picture>
 <picture><img src="assets/body.svg#t221" width="103" height="26" align="absmiddle" alt="contributed"></picture>
-<picture><img src="assets/body.svg#t222" width="21" height="26" align="absmiddle" alt="72"></picture>
+<picture><img src="assets/body.svg#t222" width="21" height="26" align="absmiddle" alt="74"></picture>
 <picture><img src="assets/body.svg#t223" width="67" height="26" align="absmiddle" alt="merged"></picture>
 <picture><img src="assets/body.svg#t224" width="36" height="26" align="absmiddle" alt="pull"></picture>
 <picture><img src="assets/body.svg#t225" width="80" height="26" align="absmiddle" alt="requests."></picture>
@@ -267,7 +267,7 @@
 <picture><img src="assets/body.svg#t232" width="52" height="26" align="absmiddle" alt="Linux"></picture>
 <picture><img src="assets/body.svg#t233" width="77" height="26" align="absmiddle" alt="has been"></picture>
 <picture><img src="assets/body.svg#t234" width="107" height="26" align="absmiddle" alt="downloaded"></picture>
-<picture><img src="assets/body.svg#t235" width="78" height="26" align="absmiddle" alt="37 times."></picture>
+<picture><img src="assets/body.svg#t235" width="78" height="26" align="absmiddle" alt="38 times."></picture>
 <a href="https://github.com/saksham10arora-dotcom/ecx"><picture><img src="assets/body.svg#t236" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
 <a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases"><picture><img src="assets/body.svg#t237" width="109" height="26" align="absmiddle" alt="[Downloads]"></picture></a>
 </p>
