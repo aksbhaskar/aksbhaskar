@@ -267,7 +267,7 @@
 <picture><img src="assets/body.svg#t232" width="52" height="26" align="absmiddle" alt="Linux"></picture>
 <picture><img src="assets/body.svg#t233" width="77" height="26" align="absmiddle" alt="has been"></picture>
 <picture><img src="assets/body.svg#t234" width="107" height="26" align="absmiddle" alt="downloaded"></picture>
-<picture><img src="assets/body.svg#t235" width="78" height="26" align="absmiddle" alt="38 times."></picture>
+<picture><img src="assets/body.svg#t235" width="78" height="26" align="absmiddle" alt="40 times."></picture>
 <a href="https://github.com/saksham10arora-dotcom/ecx"><picture><img src="assets/body.svg#t236" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
 <a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases"><picture><img src="assets/body.svg#t237" width="109" height="26" align="absmiddle" alt="[Downloads]"></picture></a>
 </p>
