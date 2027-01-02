@@ -174,102 +174,101 @@ text { font: 18px SourceSerif, Georgia, serif; fill: #1f2328 }
 <view id="t158" viewBox="86 480 65 26"/><text x="86.5" y="499" class="regular" textLength="63.59" lengthAdjust="spacingAndGlyphs">prolific</text>
 <view id="t159" viewBox="155 480 107 26"/><text x="155.5" y="499" class="regular" textLength="105.80" lengthAdjust="spacingAndGlyphs">open-source</text>
 <view id="t160" viewBox="266 480 106 26"/><text x="266.5" y="499" class="regular" textLength="104.92" lengthAdjust="spacingAndGlyphs">contributor,</text>
-<view id="t161" viewBox="376 480 83 26"/><text x="376.5" y="499" class="regular" textLength="81.88" lengthAdjust="spacingAndGlyphs">with over</text>
-<view id="t162" viewBox="463 480 30 26"/><text x="463.5" y="499" class="regular" textLength="28.57" lengthAdjust="spacingAndGlyphs">220</text>
-<view id="t163" viewBox="497 480 183 26"/><text x="497.5" y="499" class="underlined" textLength="181.26" lengthAdjust="spacingAndGlyphs">merged pull requests</text>
-<view id="t164" viewBox="684 480 79 26"/><text x="684.5" y="499" class="regular" textLength="77.78" lengthAdjust="spacingAndGlyphs">across 76</text>
-<view id="t165" viewBox="0 506 104 26"/><text x="0.5" y="525" class="regular" textLength="102.69" lengthAdjust="spacingAndGlyphs">repositories</text>
-<view id="t166" viewBox="108 506 57 26"/><text x="108.5" y="525" class="regular" textLength="55.67" lengthAdjust="spacingAndGlyphs">and 46</text>
-<view id="t167" viewBox="169 506 124 26"/><text x="169.5" y="525" class="regular" textLength="122.18" lengthAdjust="spacingAndGlyphs">organisations.</text>
-<view id="t168" viewBox="297 506 29 26"/><text x="297.5" y="525" class="regular" textLength="27.38" lengthAdjust="spacingAndGlyphs">My</text>
-<view id="t169" viewBox="330 506 119 26"/><text x="330.5" y="525" class="regular" textLength="117.14" lengthAdjust="spacingAndGlyphs">contributions</text>
-<view id="t170" viewBox="453 506 66 26"/><text x="453.5" y="525" class="regular" textLength="64.73" lengthAdjust="spacingAndGlyphs">include</text>
-<view id="t171" viewBox="523 506 74 26"/><text x="523.5" y="525" class="regular" textLength="72.63" lengthAdjust="spacingAndGlyphs">PyTorch</text>
-<view id="t172" viewBox="601 506 127 26"/><text x="601.5" y="525" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t173" viewBox="732 506 61 26"/><text x="732.5" y="525" class="regular" textLength="59.40" lengthAdjust="spacingAndGlyphs">Google</text>
-<view id="t174" viewBox="0 532 145 26"/><text x="0.5" y="551" class="regular" textLength="143.68" lengthAdjust="spacingAndGlyphs">(13 merged PRs),</text>
-<view id="t175" viewBox="149 532 154 26"/><text x="149.5" y="551" class="regular" textLength="152.73" lengthAdjust="spacingAndGlyphs">Google DeepMind</text>
-<view id="t176" viewBox="307 532 136 26"/><text x="307.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(4 merged PRs),</text>
-<view id="t177" viewBox="447 532 84 26"/><text x="447.5" y="551" class="regular" textLength="82.64" lengthAdjust="spacingAndGlyphs">Microsoft</text>
-<view id="t178" viewBox="535 532 136 26"/><text x="535.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
-<view id="t179" viewBox="675 532 68 26"/><text x="675.5" y="551" class="regular" textLength="66.24" lengthAdjust="spacingAndGlyphs">NVIDIA</text>
-<view id="t180" viewBox="0 558 127 26"/><text x="0.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t181" viewBox="131 558 33 26"/><text x="131.5" y="577" class="regular" textLength="31.77" lengthAdjust="spacingAndGlyphs">JAX</text>
-<view id="t182" viewBox="168 558 127 26"/><text x="168.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t183" viewBox="299 558 25 26"/><text x="299.5" y="577" class="regular" textLength="23.44" lengthAdjust="spacingAndGlyphs">Go</text>
-<view id="t184" viewBox="328 558 136 26"/><text x="328.5" y="577" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
-<view id="t185" viewBox="468 558 71 26"/><text x="468.5" y="577" class="regular" textLength="69.59" lengthAdjust="spacingAndGlyphs">Angular</text>
-<view id="t186" viewBox="543 558 127 26"/><text x="543.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t187" viewBox="674 558 53 26"/><text x="674.5" y="577" class="regular" textLength="51.79" lengthAdjust="spacingAndGlyphs">Svelte</text>
-<view id="t188" viewBox="0 584 127 26"/><text x="0.5" y="603" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
-<view id="t189" viewBox="131 584 44 26"/><text x="131.5" y="603" class="regular" textLength="42.12" lengthAdjust="spacingAndGlyphs">.NET</text>
-<view id="t190" viewBox="179 584 136 26"/><text x="179.5" y="603" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
-<view id="t191" viewBox="319 584 83 26"/><text x="319.5" y="603" class="regular" textLength="81.34" lengthAdjust="spacingAndGlyphs">and libuv</text>
-<view id="t192" viewBox="406 584 136 26"/><text x="406.5" y="603" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
-<view id="t193" viewBox="546 584 60 26"/><text x="546.5" y="603" class="regular" textLength="58.95" lengthAdjust="spacingAndGlyphs">among</text>
-<view id="t194" viewBox="610 584 62 26"/><text x="610.5" y="603" class="regular" textLength="60.03" lengthAdjust="spacingAndGlyphs">others.</text>
-<view id="t195" viewBox="0 626 44 26"/><text x="0.5" y="645" class="regular" textLength="42.01" lengthAdjust="spacingAndGlyphs">I’m a</text>
-<view id="t196" viewBox="48 626 39 26"/><text x="48.5" y="645" class="regular" textLength="37.58" lengthAdjust="spacingAndGlyphs">core</text>
-<view id="t197" viewBox="91 626 97 26"/><text x="91.5" y="645" class="regular" textLength="95.92" lengthAdjust="spacingAndGlyphs">maintainer</text>
-<view id="t198" viewBox="192 626 19 26"/><text x="192.5" y="645" class="regular" textLength="17.06" lengthAdjust="spacingAndGlyphs">of</text>
-<view id="t199" viewBox="215 626 37 26"/><text x="215.5" y="645" class="bold" textLength="35.55" lengthAdjust="spacingAndGlyphs">ECX</text>
-<view id="t200" viewBox="256 626 21 26"/><text x="256.5" y="645" class="regular" textLength="19.44" lengthAdjust="spacingAndGlyphs">, a</text>
-<view id="t201" viewBox="281 626 60 26"/><text x="281.5" y="645" class="regular" textLength="58.50" lengthAdjust="spacingAndGlyphs">shared</text>
-<view id="t202" viewBox="345 626 75 26"/><text x="345.5" y="645" class="regular" textLength="73.15" lengthAdjust="spacingAndGlyphs">memory</text>
-<view id="t203" viewBox="424 626 46 26"/><text x="424.5" y="645" class="regular" textLength="44.01" lengthAdjust="spacingAndGlyphs">layer</text>
-<view id="t204" viewBox="474 626 70 26"/><text x="474.5" y="645" class="regular" textLength="68.81" lengthAdjust="spacingAndGlyphs">that lets</text>
-<view id="t205" viewBox="548 626 61 26"/><text x="548.5" y="645" class="regular" textLength="59.53" lengthAdjust="spacingAndGlyphs">Claude</text>
-<view id="t206" viewBox="613 626 50 26"/><text x="613.5" y="645" class="regular" textLength="48.42" lengthAdjust="spacingAndGlyphs">Code,</text>
-<view id="t207" viewBox="667 626 60 26"/><text x="667.5" y="645" class="regular" textLength="58.66" lengthAdjust="spacingAndGlyphs">Codex,</text>
-<view id="t208" viewBox="731 626 65 26"/><text x="731.5" y="645" class="regular" textLength="63.86" lengthAdjust="spacingAndGlyphs">Cursor,</text>
-<view id="t209" viewBox="0 652 34 26"/><text x="0.5" y="671" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
-<view id="t210" viewBox="38 652 48 26"/><text x="38.5" y="671" class="regular" textLength="46.22" lengthAdjust="spacingAndGlyphs">other</text>
-<view id="t211" viewBox="90 652 60 26"/><text x="90.5" y="671" class="regular" textLength="58.36" lengthAdjust="spacingAndGlyphs">coding</text>
-<view id="t212" viewBox="154 652 57 26"/><text x="154.5" y="671" class="regular" textLength="55.76" lengthAdjust="spacingAndGlyphs">agents</text>
-<view id="t213" viewBox="215 652 46 26"/><text x="215.5" y="671" class="regular" textLength="44.37" lengthAdjust="spacingAndGlyphs">work</text>
-<view id="t214" viewBox="265 652 76 26"/><text x="265.5" y="671" class="regular" textLength="74.32" lengthAdjust="spacingAndGlyphs">from the</text>
-<view id="t215" viewBox="345 652 46 26"/><text x="345.5" y="671" class="regular" textLength="44.89" lengthAdjust="spacingAndGlyphs">same</text>
-<view id="t216" viewBox="395 652 53 26"/><text x="395.5" y="671" class="regular" textLength="51.86" lengthAdjust="spacingAndGlyphs">notes.</text>
-<view id="t217" viewBox="452 652 71 26"/><text x="452.5" y="671" class="regular" textLength="69.41" lengthAdjust="spacingAndGlyphs">ECX has</text>
-<view id="t218" viewBox="527 652 21 26"/><text x="527.5" y="671" class="regular" textLength="19.04" lengthAdjust="spacingAndGlyphs">47</text>
-<view id="t219" viewBox="552 652 115 26"/><text x="552.5" y="671" class="regular" textLength="113.29" lengthAdjust="spacingAndGlyphs">contributors,</text>
-<view id="t220" viewBox="671 652 69 26"/><text x="671.5" y="671" class="regular" textLength="67.46" lengthAdjust="spacingAndGlyphs">and I’ve</text>
-<view id="t221" viewBox="0 678 103 26"/><text x="0.5" y="697" class="regular" textLength="101.50" lengthAdjust="spacingAndGlyphs">contributed</text>
-<view id="t222" viewBox="107 678 21 26"/><text x="107.5" y="697" class="regular" textLength="19.04" lengthAdjust="spacingAndGlyphs">74</text>
-<view id="t223" viewBox="132 678 67 26"/><text x="132.5" y="697" class="regular" textLength="65.66" lengthAdjust="spacingAndGlyphs">merged</text>
-<view id="t224" viewBox="203 678 36 26"/><text x="203.5" y="697" class="regular" textLength="34.34" lengthAdjust="spacingAndGlyphs">pull</text>
-<view id="t225" viewBox="243 678 80 26"/><text x="243.5" y="697" class="regular" textLength="78.16" lengthAdjust="spacingAndGlyphs">requests.</text>
-<view id="t226" viewBox="327 678 34 26"/><text x="327.5" y="697" class="regular" textLength="32.51" lengthAdjust="spacingAndGlyphs">The</text>
-<view id="t227" viewBox="365 678 69 26"/><text x="365.5" y="697" class="regular" textLength="67.79" lengthAdjust="spacingAndGlyphs">desktop</text>
-<view id="t228" viewBox="438 678 63 26"/><text x="438.5" y="697" class="regular" textLength="61.67" lengthAdjust="spacingAndGlyphs">app for</text>
-<view id="t229" viewBox="505 678 66 26"/><text x="505.5" y="697" class="regular" textLength="64.80" lengthAdjust="spacingAndGlyphs">macOS,</text>
-<view id="t230" viewBox="575 678 87 26"/><text x="575.5" y="697" class="regular" textLength="85.91" lengthAdjust="spacingAndGlyphs">Windows,</text>
-<view id="t231" viewBox="666 678 34 26"/><text x="666.5" y="697" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
-<view id="t232" viewBox="704 678 52 26"/><text x="704.5" y="697" class="regular" textLength="50.17" lengthAdjust="spacingAndGlyphs">Linux</text>
-<view id="t233" viewBox="0 704 77 26"/><text x="0.5" y="723" class="regular" textLength="75.82" lengthAdjust="spacingAndGlyphs">has been</text>
-<view id="t234" viewBox="81 704 107 26"/><text x="81.5" y="723" class="regular" textLength="105.88" lengthAdjust="spacingAndGlyphs">downloaded</text>
-<view id="t235" viewBox="192 704 78 26"/><text x="192.5" y="723" class="regular" textLength="76.28" lengthAdjust="spacingAndGlyphs">40 times.</text>
-<view id="t236" viewBox="274 704 107 26"/><text x="274.5" y="723" class="link" textLength="105.62" lengthAdjust="spacingAndGlyphs">[Repository]</text>
-<view id="t237" viewBox="385 704 109 26"/><text x="385.5" y="723" class="link" textLength="107.91" lengthAdjust="spacingAndGlyphs">[Downloads]</text>
-<view id="t238" viewBox="0 746 68 26"/><text x="0.5" y="765" class="regular" textLength="66.73" lengthAdjust="spacingAndGlyphs">I’m also</text>
-<view id="t239" viewBox="72 746 29 26"/><text x="72.5" y="765" class="regular" textLength="27.59" lengthAdjust="spacingAndGlyphs">the</text>
-<view id="t240" viewBox="105 746 63 26"/><text x="105.5" y="765" class="regular" textLength="61.99" lengthAdjust="spacingAndGlyphs">creator</text>
-<view id="t241" viewBox="172 746 34 26"/><text x="172.5" y="765" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
-<view id="t242" viewBox="210 746 97 26"/><text x="210.5" y="765" class="regular" textLength="95.92" lengthAdjust="spacingAndGlyphs">maintainer</text>
-<view id="t243" viewBox="311 746 19 26"/><text x="311.5" y="765" class="regular" textLength="17.06" lengthAdjust="spacingAndGlyphs">of</text>
-<view id="t244" viewBox="334 746 164 26"/><text x="334.5" y="765" class="bold" textLength="162.74" lengthAdjust="spacingAndGlyphs">whatjusthappened</text>
-<view id="t245" viewBox="502 746 21 26"/><text x="502.5" y="765" class="regular" textLength="19.44" lengthAdjust="spacingAndGlyphs">, a</text>
-<view id="t246" viewBox="527 746 61 26"/><text x="527.5" y="765" class="regular" textLength="59.53" lengthAdjust="spacingAndGlyphs">Claude</text>
-<view id="t247" viewBox="592 746 44 26"/><text x="592.5" y="765" class="regular" textLength="42.98" lengthAdjust="spacingAndGlyphs">Code</text>
-<view id="t248" viewBox="640 746 57 26"/><text x="640.5" y="765" class="regular" textLength="55.94" lengthAdjust="spacingAndGlyphs">plugin</text>
-<view id="t249" viewBox="701 746 36 26"/><text x="701.5" y="765" class="regular" textLength="34.20" lengthAdjust="spacingAndGlyphs">that</text>
-<view id="t250" viewBox="0 772 74 26"/><text x="0.5" y="791" class="regular" textLength="72.56" lengthAdjust="spacingAndGlyphs">explains</text>
-<view id="t251" viewBox="78 772 68 26"/><text x="78.5" y="791" class="regular" textLength="66.11" lengthAdjust="spacingAndGlyphs">in plain</text>
-<view id="t252" viewBox="150 772 66 26"/><text x="150.5" y="791" class="regular" textLength="64.84" lengthAdjust="spacingAndGlyphs">English</text>
-<view id="t253" viewBox="220 772 58 26"/><text x="220.5" y="791" class="regular" textLength="56.79" lengthAdjust="spacingAndGlyphs">what a</text>
-<view id="t254" viewBox="282 772 72 26"/><text x="282.5" y="791" class="regular" textLength="70.61" lengthAdjust="spacingAndGlyphs">finished</text>
-<view id="t255" viewBox="358 772 37 26"/><text x="358.5" y="791" class="regular" textLength="35.26" lengthAdjust="spacingAndGlyphs">task</text>
-<view id="t256" viewBox="399 772 58 26"/><text x="399.5" y="791" class="regular" textLength="56.47" lengthAdjust="spacingAndGlyphs">means</text>
-<view id="t257" viewBox="461 772 69 26"/><text x="461.5" y="791" class="regular" textLength="67.25" lengthAdjust="spacingAndGlyphs">for you.</text>
-<view id="t258" viewBox="534 772 107 26"/><text x="534.5" y="791" class="link" textLength="105.62" lengthAdjust="spacingAndGlyphs">[Repository]</text>
+<view id="t161" viewBox="376 480 73 26"/><text x="376.5" y="499" class="regular" textLength="71.80" lengthAdjust="spacingAndGlyphs">with 230</text>
+<view id="t162" viewBox="453 480 183 26"/><text x="453.5" y="499" class="underlined" textLength="181.26" lengthAdjust="spacingAndGlyphs">merged pull requests</text>
+<view id="t163" viewBox="640 480 79 26"/><text x="640.5" y="499" class="regular" textLength="77.78" lengthAdjust="spacingAndGlyphs">across 77</text>
+<view id="t164" viewBox="0 506 104 26"/><text x="0.5" y="525" class="regular" textLength="102.69" lengthAdjust="spacingAndGlyphs">repositories</text>
+<view id="t165" viewBox="108 506 57 26"/><text x="108.5" y="525" class="regular" textLength="55.67" lengthAdjust="spacingAndGlyphs">and 46</text>
+<view id="t166" viewBox="169 506 124 26"/><text x="169.5" y="525" class="regular" textLength="122.18" lengthAdjust="spacingAndGlyphs">organisations.</text>
+<view id="t167" viewBox="297 506 29 26"/><text x="297.5" y="525" class="regular" textLength="27.38" lengthAdjust="spacingAndGlyphs">My</text>
+<view id="t168" viewBox="330 506 119 26"/><text x="330.5" y="525" class="regular" textLength="117.14" lengthAdjust="spacingAndGlyphs">contributions</text>
+<view id="t169" viewBox="453 506 66 26"/><text x="453.5" y="525" class="regular" textLength="64.73" lengthAdjust="spacingAndGlyphs">include</text>
+<view id="t170" viewBox="523 506 74 26"/><text x="523.5" y="525" class="regular" textLength="72.63" lengthAdjust="spacingAndGlyphs">PyTorch</text>
+<view id="t171" viewBox="601 506 127 26"/><text x="601.5" y="525" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t172" viewBox="732 506 61 26"/><text x="732.5" y="525" class="regular" textLength="59.40" lengthAdjust="spacingAndGlyphs">Google</text>
+<view id="t173" viewBox="0 532 145 26"/><text x="0.5" y="551" class="regular" textLength="143.68" lengthAdjust="spacingAndGlyphs">(13 merged PRs),</text>
+<view id="t174" viewBox="149 532 154 26"/><text x="149.5" y="551" class="regular" textLength="152.73" lengthAdjust="spacingAndGlyphs">Google DeepMind</text>
+<view id="t175" viewBox="307 532 136 26"/><text x="307.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(4 merged PRs),</text>
+<view id="t176" viewBox="447 532 84 26"/><text x="447.5" y="551" class="regular" textLength="82.64" lengthAdjust="spacingAndGlyphs">Microsoft</text>
+<view id="t177" viewBox="535 532 136 26"/><text x="535.5" y="551" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
+<view id="t178" viewBox="675 532 68 26"/><text x="675.5" y="551" class="regular" textLength="66.24" lengthAdjust="spacingAndGlyphs">NVIDIA</text>
+<view id="t179" viewBox="0 558 127 26"/><text x="0.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t180" viewBox="131 558 33 26"/><text x="131.5" y="577" class="regular" textLength="31.77" lengthAdjust="spacingAndGlyphs">JAX</text>
+<view id="t181" viewBox="168 558 127 26"/><text x="168.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t182" viewBox="299 558 25 26"/><text x="299.5" y="577" class="regular" textLength="23.44" lengthAdjust="spacingAndGlyphs">Go</text>
+<view id="t183" viewBox="328 558 136 26"/><text x="328.5" y="577" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(3 merged PRs),</text>
+<view id="t184" viewBox="468 558 71 26"/><text x="468.5" y="577" class="regular" textLength="69.59" lengthAdjust="spacingAndGlyphs">Angular</text>
+<view id="t185" viewBox="543 558 127 26"/><text x="543.5" y="577" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t186" viewBox="674 558 53 26"/><text x="674.5" y="577" class="regular" textLength="51.79" lengthAdjust="spacingAndGlyphs">Svelte</text>
+<view id="t187" viewBox="0 584 127 26"/><text x="0.5" y="603" class="regular" textLength="125.78" lengthAdjust="spacingAndGlyphs">(1 merged PR),</text>
+<view id="t188" viewBox="131 584 44 26"/><text x="131.5" y="603" class="regular" textLength="42.12" lengthAdjust="spacingAndGlyphs">.NET</text>
+<view id="t189" viewBox="179 584 136 26"/><text x="179.5" y="603" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
+<view id="t190" viewBox="319 584 83 26"/><text x="319.5" y="603" class="regular" textLength="81.34" lengthAdjust="spacingAndGlyphs">and libuv</text>
+<view id="t191" viewBox="406 584 136 26"/><text x="406.5" y="603" class="regular" textLength="134.15" lengthAdjust="spacingAndGlyphs">(2 merged PRs),</text>
+<view id="t192" viewBox="546 584 60 26"/><text x="546.5" y="603" class="regular" textLength="58.95" lengthAdjust="spacingAndGlyphs">among</text>
+<view id="t193" viewBox="610 584 62 26"/><text x="610.5" y="603" class="regular" textLength="60.03" lengthAdjust="spacingAndGlyphs">others.</text>
+<view id="t194" viewBox="0 626 44 26"/><text x="0.5" y="645" class="regular" textLength="42.01" lengthAdjust="spacingAndGlyphs">I’m a</text>
+<view id="t195" viewBox="48 626 39 26"/><text x="48.5" y="645" class="regular" textLength="37.58" lengthAdjust="spacingAndGlyphs">core</text>
+<view id="t196" viewBox="91 626 97 26"/><text x="91.5" y="645" class="regular" textLength="95.92" lengthAdjust="spacingAndGlyphs">maintainer</text>
+<view id="t197" viewBox="192 626 19 26"/><text x="192.5" y="645" class="regular" textLength="17.06" lengthAdjust="spacingAndGlyphs">of</text>
+<view id="t198" viewBox="215 626 37 26"/><text x="215.5" y="645" class="bold" textLength="35.55" lengthAdjust="spacingAndGlyphs">ECX</text>
+<view id="t199" viewBox="256 626 21 26"/><text x="256.5" y="645" class="regular" textLength="19.44" lengthAdjust="spacingAndGlyphs">, a</text>
+<view id="t200" viewBox="281 626 60 26"/><text x="281.5" y="645" class="regular" textLength="58.50" lengthAdjust="spacingAndGlyphs">shared</text>
+<view id="t201" viewBox="345 626 75 26"/><text x="345.5" y="645" class="regular" textLength="73.15" lengthAdjust="spacingAndGlyphs">memory</text>
+<view id="t202" viewBox="424 626 46 26"/><text x="424.5" y="645" class="regular" textLength="44.01" lengthAdjust="spacingAndGlyphs">layer</text>
+<view id="t203" viewBox="474 626 70 26"/><text x="474.5" y="645" class="regular" textLength="68.81" lengthAdjust="spacingAndGlyphs">that lets</text>
+<view id="t204" viewBox="548 626 61 26"/><text x="548.5" y="645" class="regular" textLength="59.53" lengthAdjust="spacingAndGlyphs">Claude</text>
+<view id="t205" viewBox="613 626 50 26"/><text x="613.5" y="645" class="regular" textLength="48.42" lengthAdjust="spacingAndGlyphs">Code,</text>
+<view id="t206" viewBox="667 626 60 26"/><text x="667.5" y="645" class="regular" textLength="58.66" lengthAdjust="spacingAndGlyphs">Codex,</text>
+<view id="t207" viewBox="731 626 65 26"/><text x="731.5" y="645" class="regular" textLength="63.86" lengthAdjust="spacingAndGlyphs">Cursor,</text>
+<view id="t208" viewBox="0 652 34 26"/><text x="0.5" y="671" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
+<view id="t209" viewBox="38 652 48 26"/><text x="38.5" y="671" class="regular" textLength="46.22" lengthAdjust="spacingAndGlyphs">other</text>
+<view id="t210" viewBox="90 652 60 26"/><text x="90.5" y="671" class="regular" textLength="58.36" lengthAdjust="spacingAndGlyphs">coding</text>
+<view id="t211" viewBox="154 652 57 26"/><text x="154.5" y="671" class="regular" textLength="55.76" lengthAdjust="spacingAndGlyphs">agents</text>
+<view id="t212" viewBox="215 652 46 26"/><text x="215.5" y="671" class="regular" textLength="44.37" lengthAdjust="spacingAndGlyphs">work</text>
+<view id="t213" viewBox="265 652 76 26"/><text x="265.5" y="671" class="regular" textLength="74.32" lengthAdjust="spacingAndGlyphs">from the</text>
+<view id="t214" viewBox="345 652 46 26"/><text x="345.5" y="671" class="regular" textLength="44.89" lengthAdjust="spacingAndGlyphs">same</text>
+<view id="t215" viewBox="395 652 53 26"/><text x="395.5" y="671" class="regular" textLength="51.86" lengthAdjust="spacingAndGlyphs">notes.</text>
+<view id="t216" viewBox="452 652 71 26"/><text x="452.5" y="671" class="regular" textLength="69.41" lengthAdjust="spacingAndGlyphs">ECX has</text>
+<view id="t217" viewBox="527 652 21 26"/><text x="527.5" y="671" class="regular" textLength="19.04" lengthAdjust="spacingAndGlyphs">47</text>
+<view id="t218" viewBox="552 652 115 26"/><text x="552.5" y="671" class="regular" textLength="113.29" lengthAdjust="spacingAndGlyphs">contributors,</text>
+<view id="t219" viewBox="671 652 69 26"/><text x="671.5" y="671" class="regular" textLength="67.46" lengthAdjust="spacingAndGlyphs">and I’ve</text>
+<view id="t220" viewBox="0 678 103 26"/><text x="0.5" y="697" class="regular" textLength="101.50" lengthAdjust="spacingAndGlyphs">contributed</text>
+<view id="t221" viewBox="107 678 21 26"/><text x="107.5" y="697" class="regular" textLength="19.04" lengthAdjust="spacingAndGlyphs">75</text>
+<view id="t222" viewBox="132 678 67 26"/><text x="132.5" y="697" class="regular" textLength="65.66" lengthAdjust="spacingAndGlyphs">merged</text>
+<view id="t223" viewBox="203 678 36 26"/><text x="203.5" y="697" class="regular" textLength="34.34" lengthAdjust="spacingAndGlyphs">pull</text>
+<view id="t224" viewBox="243 678 80 26"/><text x="243.5" y="697" class="regular" textLength="78.16" lengthAdjust="spacingAndGlyphs">requests.</text>
+<view id="t225" viewBox="327 678 34 26"/><text x="327.5" y="697" class="regular" textLength="32.51" lengthAdjust="spacingAndGlyphs">The</text>
+<view id="t226" viewBox="365 678 69 26"/><text x="365.5" y="697" class="regular" textLength="67.79" lengthAdjust="spacingAndGlyphs">desktop</text>
+<view id="t227" viewBox="438 678 63 26"/><text x="438.5" y="697" class="regular" textLength="61.67" lengthAdjust="spacingAndGlyphs">app for</text>
+<view id="t228" viewBox="505 678 66 26"/><text x="505.5" y="697" class="regular" textLength="64.80" lengthAdjust="spacingAndGlyphs">macOS,</text>
+<view id="t229" viewBox="575 678 87 26"/><text x="575.5" y="697" class="regular" textLength="85.91" lengthAdjust="spacingAndGlyphs">Windows,</text>
+<view id="t230" viewBox="666 678 34 26"/><text x="666.5" y="697" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
+<view id="t231" viewBox="704 678 52 26"/><text x="704.5" y="697" class="regular" textLength="50.17" lengthAdjust="spacingAndGlyphs">Linux</text>
+<view id="t232" viewBox="0 704 77 26"/><text x="0.5" y="723" class="regular" textLength="75.82" lengthAdjust="spacingAndGlyphs">has been</text>
+<view id="t233" viewBox="81 704 107 26"/><text x="81.5" y="723" class="regular" textLength="105.88" lengthAdjust="spacingAndGlyphs">downloaded</text>
+<view id="t234" viewBox="192 704 78 26"/><text x="192.5" y="723" class="regular" textLength="76.28" lengthAdjust="spacingAndGlyphs">40 times.</text>
+<view id="t235" viewBox="274 704 107 26"/><text x="274.5" y="723" class="link" textLength="105.62" lengthAdjust="spacingAndGlyphs">[Repository]</text>
+<view id="t236" viewBox="385 704 109 26"/><text x="385.5" y="723" class="link" textLength="107.91" lengthAdjust="spacingAndGlyphs">[Downloads]</text>
+<view id="t237" viewBox="0 746 68 26"/><text x="0.5" y="765" class="regular" textLength="66.73" lengthAdjust="spacingAndGlyphs">I’m also</text>
+<view id="t238" viewBox="72 746 29 26"/><text x="72.5" y="765" class="regular" textLength="27.59" lengthAdjust="spacingAndGlyphs">the</text>
+<view id="t239" viewBox="105 746 63 26"/><text x="105.5" y="765" class="regular" textLength="61.99" lengthAdjust="spacingAndGlyphs">creator</text>
+<view id="t240" viewBox="172 746 34 26"/><text x="172.5" y="765" class="regular" textLength="32.36" lengthAdjust="spacingAndGlyphs">and</text>
+<view id="t241" viewBox="210 746 97 26"/><text x="210.5" y="765" class="regular" textLength="95.92" lengthAdjust="spacingAndGlyphs">maintainer</text>
+<view id="t242" viewBox="311 746 19 26"/><text x="311.5" y="765" class="regular" textLength="17.06" lengthAdjust="spacingAndGlyphs">of</text>
+<view id="t243" viewBox="334 746 164 26"/><text x="334.5" y="765" class="bold" textLength="162.74" lengthAdjust="spacingAndGlyphs">whatjusthappened</text>
+<view id="t244" viewBox="502 746 21 26"/><text x="502.5" y="765" class="regular" textLength="19.44" lengthAdjust="spacingAndGlyphs">, a</text>
+<view id="t245" viewBox="527 746 61 26"/><text x="527.5" y="765" class="regular" textLength="59.53" lengthAdjust="spacingAndGlyphs">Claude</text>
+<view id="t246" viewBox="592 746 44 26"/><text x="592.5" y="765" class="regular" textLength="42.98" lengthAdjust="spacingAndGlyphs">Code</text>
+<view id="t247" viewBox="640 746 57 26"/><text x="640.5" y="765" class="regular" textLength="55.94" lengthAdjust="spacingAndGlyphs">plugin</text>
+<view id="t248" viewBox="701 746 36 26"/><text x="701.5" y="765" class="regular" textLength="34.20" lengthAdjust="spacingAndGlyphs">that</text>
+<view id="t249" viewBox="0 772 74 26"/><text x="0.5" y="791" class="regular" textLength="72.56" lengthAdjust="spacingAndGlyphs">explains</text>
+<view id="t250" viewBox="78 772 68 26"/><text x="78.5" y="791" class="regular" textLength="66.11" lengthAdjust="spacingAndGlyphs">in plain</text>
+<view id="t251" viewBox="150 772 66 26"/><text x="150.5" y="791" class="regular" textLength="64.84" lengthAdjust="spacingAndGlyphs">English</text>
+<view id="t252" viewBox="220 772 58 26"/><text x="220.5" y="791" class="regular" textLength="56.79" lengthAdjust="spacingAndGlyphs">what a</text>
+<view id="t253" viewBox="282 772 72 26"/><text x="282.5" y="791" class="regular" textLength="70.61" lengthAdjust="spacingAndGlyphs">finished</text>
+<view id="t254" viewBox="358 772 37 26"/><text x="358.5" y="791" class="regular" textLength="35.26" lengthAdjust="spacingAndGlyphs">task</text>
+<view id="t255" viewBox="399 772 58 26"/><text x="399.5" y="791" class="regular" textLength="56.47" lengthAdjust="spacingAndGlyphs">means</text>
+<view id="t256" viewBox="461 772 69 26"/><text x="461.5" y="791" class="regular" textLength="67.25" lengthAdjust="spacingAndGlyphs">for you.</text>
+<view id="t257" viewBox="534 772 107 26"/><text x="534.5" y="791" class="link" textLength="105.62" lengthAdjust="spacingAndGlyphs">[Repository]</text>
 </svg>

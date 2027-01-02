@@ -179,119 +179,118 @@
 <picture><img src="assets/body.svg#t158" width="65" height="26" align="absmiddle" alt="prolific"></picture>
 <picture><img src="assets/body.svg#t159" width="107" height="26" align="absmiddle" alt="open-source"></picture>
 <picture><img src="assets/body.svg#t160" width="106" height="26" align="absmiddle" alt="contributor,"></picture>
-<picture><img src="assets/body.svg#t161" width="83" height="26" align="absmiddle" alt="with over"></picture>
-<picture><img src="assets/body.svg#t162" width="30" height="26" align="absmiddle" alt="220"></picture>
-<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+-user%3Aaksbhaskar"><picture><img src="assets/body.svg#t163" width="183" height="26" align="absmiddle" alt="merged pull requests"></picture></a>
-<picture><img src="assets/body.svg#t164" width="79" height="26" align="absmiddle" alt="across 76"></picture>
-<picture><img src="assets/body.svg#t165" width="104" height="26" align="absmiddle" alt="repositories"></picture>
-<picture><img src="assets/body.svg#t166" width="57" height="26" align="absmiddle" alt="and 46"></picture>
-<picture><img src="assets/body.svg#t167" width="124" height="26" align="absmiddle" alt="organisations."></picture>
-<picture><img src="assets/body.svg#t168" width="29" height="26" align="absmiddle" alt="My"></picture>
-<picture><img src="assets/body.svg#t169" width="119" height="26" align="absmiddle" alt="contributions"></picture>
-<picture><img src="assets/body.svg#t170" width="66" height="26" align="absmiddle" alt="include"></picture>
-<picture><img src="assets/body.svg#t171" width="74" height="26" align="absmiddle" alt="PyTorch"></picture>
+<picture><img src="assets/body.svg#t161" width="73" height="26" align="absmiddle" alt="with 230"></picture>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+-user%3Aaksbhaskar"><picture><img src="assets/body.svg#t162" width="183" height="26" align="absmiddle" alt="merged pull requests"></picture></a>
+<picture><img src="assets/body.svg#t163" width="79" height="26" align="absmiddle" alt="across 77"></picture>
+<picture><img src="assets/body.svg#t164" width="104" height="26" align="absmiddle" alt="repositories"></picture>
+<picture><img src="assets/body.svg#t165" width="57" height="26" align="absmiddle" alt="and 46"></picture>
+<picture><img src="assets/body.svg#t166" width="124" height="26" align="absmiddle" alt="organisations."></picture>
+<picture><img src="assets/body.svg#t167" width="29" height="26" align="absmiddle" alt="My"></picture>
+<picture><img src="assets/body.svg#t168" width="119" height="26" align="absmiddle" alt="contributions"></picture>
+<picture><img src="assets/body.svg#t169" width="66" height="26" align="absmiddle" alt="include"></picture>
+<picture><img src="assets/body.svg#t170" width="74" height="26" align="absmiddle" alt="PyTorch"></picture>
 <a href="https://github.com/pytorch/pytorch/pull/209695" title="PyTorch (1 merged PR)"><img src="assets/logo-pytorch.svg" height="17" align="absmiddle" alt="PyTorch pull requests"></a>
-<picture><img src="assets/body.svg#t172" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
-<picture><img src="assets/body.svg#t173" width="61" height="26" align="absmiddle" alt="Google"></picture>
+<picture><img src="assets/body.svg#t171" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
+<picture><img src="assets/body.svg#t172" width="61" height="26" align="absmiddle" alt="Google"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+org%3AGoogleChrome+org%3AGoogleChromeLabs+org%3Aandroidx+org%3Agoogle" title="Google (13 merged PRs)"><img src="assets/logo-google.png" height="17" align="absmiddle" alt="Google pull requests"></a>
-<picture><img src="assets/body.svg#t174" width="145" height="26" align="absmiddle" alt="(13 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t175" width="154" height="26" align="absmiddle" alt="Google DeepMind"></picture>
+<picture><img src="assets/body.svg#t173" width="145" height="26" align="absmiddle" alt="(13 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t174" width="154" height="26" align="absmiddle" alt="Google DeepMind"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+org%3Agoogle-deepmind" title="Google DeepMind (4 merged PRs)"><img src="assets/logo-google-deepmind.png" height="17" align="absmiddle" alt="Google DeepMind pull requests"></a>
-<picture><img src="assets/body.svg#t176" width="136" height="26" align="absmiddle" alt="(4 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t177" width="84" height="26" align="absmiddle" alt="Microsoft"></picture>
+<picture><img src="assets/body.svg#t175" width="136" height="26" align="absmiddle" alt="(4 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t176" width="84" height="26" align="absmiddle" alt="Microsoft"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+org%3Amicrosoft" title="Microsoft (3 merged PRs)"><img src="assets/logo-microsoft.png" height="17" align="absmiddle" alt="Microsoft pull requests"></a>
-<picture><img src="assets/body.svg#t178" width="136" height="26" align="absmiddle" alt="(3 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t179" width="68" height="26" align="absmiddle" alt="NVIDIA"></picture>
+<picture><img src="assets/body.svg#t177" width="136" height="26" align="absmiddle" alt="(3 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t178" width="68" height="26" align="absmiddle" alt="NVIDIA"></picture>
 <a href="https://github.com/NVIDIA/stdexec/pull/2677" title="NVIDIA (1 merged PR)"><img src="assets/logo-nvidia.svg" height="17" align="absmiddle" alt="NVIDIA pull requests"></a>
-<picture><img src="assets/body.svg#t180" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
-<picture><img src="assets/body.svg#t181" width="33" height="26" align="absmiddle" alt="JAX"></picture>
+<picture><img src="assets/body.svg#t179" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
+<picture><img src="assets/body.svg#t180" width="33" height="26" align="absmiddle" alt="JAX"></picture>
 <a href="https://github.com/jax-ml/ml_dtypes/pull/469" title="JAX (1 merged PR)"><img src="assets/logo-jax.png" height="17" align="absmiddle" alt="JAX pull requests"></a>
-<picture><img src="assets/body.svg#t182" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
-<picture><img src="assets/body.svg#t183" width="25" height="26" align="absmiddle" alt="Go"></picture>
+<picture><img src="assets/body.svg#t181" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
+<picture><img src="assets/body.svg#t182" width="25" height="26" align="absmiddle" alt="Go"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+repo%3Agolang%2Fgeo" title="Go (3 merged PRs)"><img src="assets/logo-go.svg" height="17" align="absmiddle" alt="Go pull requests"></a>
-<picture><img src="assets/body.svg#t184" width="136" height="26" align="absmiddle" alt="(3 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t185" width="71" height="26" align="absmiddle" alt="Angular"></picture>
+<picture><img src="assets/body.svg#t183" width="136" height="26" align="absmiddle" alt="(3 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t184" width="71" height="26" align="absmiddle" alt="Angular"></picture>
 <a href="https://github.com/angular/components/pull/34324" title="Angular (1 merged PR)"><img src="assets/logo-angular.png" height="17" align="absmiddle" alt="Angular pull requests"></a>
-<picture><img src="assets/body.svg#t186" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
-<picture><img src="assets/body.svg#t187" width="53" height="26" align="absmiddle" alt="Svelte"></picture>
+<picture><img src="assets/body.svg#t185" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
+<picture><img src="assets/body.svg#t186" width="53" height="26" align="absmiddle" alt="Svelte"></picture>
 <a href="https://github.com/sveltejs/svelte/pull/19674" title="Svelte (1 merged PR)"><img src="assets/logo-svelte.png" height="17" align="absmiddle" alt="Svelte pull requests"></a>
-<picture><img src="assets/body.svg#t188" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
-<picture><img src="assets/body.svg#t189" width="44" height="26" align="absmiddle" alt=".NET"></picture>
+<picture><img src="assets/body.svg#t187" width="127" height="26" align="absmiddle" alt="(1 merged PR),"></picture>
+<picture><img src="assets/body.svg#t188" width="44" height="26" align="absmiddle" alt=".NET"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+repo%3Adotnet%2Fmsbuild" title=".NET (2 merged PRs)"><img src="assets/logo-dotnet.png" height="17" align="absmiddle" alt=".NET pull requests"></a>
-<picture><img src="assets/body.svg#t190" width="136" height="26" align="absmiddle" alt="(2 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t191" width="83" height="26" align="absmiddle" alt="and libuv"></picture>
+<picture><img src="assets/body.svg#t189" width="136" height="26" align="absmiddle" alt="(2 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t190" width="83" height="26" align="absmiddle" alt="and libuv"></picture>
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3Aaksbhaskar+is%3Amerged+repo%3Alibuv%2Flibuv" title="libuv (2 merged PRs)"><img src="assets/logo-libuv.png" height="17" align="absmiddle" alt="libuv pull requests"></a>
-<picture><img src="assets/body.svg#t192" width="136" height="26" align="absmiddle" alt="(2 merged PRs),"></picture>
-<picture><img src="assets/body.svg#t193" width="60" height="26" align="absmiddle" alt="among"></picture>
-<picture><img src="assets/body.svg#t194" width="62" height="26" align="absmiddle" alt="others."></picture>
+<picture><img src="assets/body.svg#t191" width="136" height="26" align="absmiddle" alt="(2 merged PRs),"></picture>
+<picture><img src="assets/body.svg#t192" width="60" height="26" align="absmiddle" alt="among"></picture>
+<picture><img src="assets/body.svg#t193" width="62" height="26" align="absmiddle" alt="others."></picture>
 </p>
 
 <p>
-<picture><img src="assets/body.svg#t195" width="44" height="26" align="absmiddle" alt="I’m a"></picture>
-<picture><img src="assets/body.svg#t196" width="39" height="26" align="absmiddle" alt="core"></picture>
-<picture><img src="assets/body.svg#t197" width="97" height="26" align="absmiddle" alt="maintainer"></picture>
-<picture><img src="assets/body.svg#t198" width="19" height="26" align="absmiddle" alt="of"></picture>
-<picture><img src="assets/body.svg#t199" width="37" height="26" align="absmiddle" alt="ECX"></picture>
-<a href="https://github.com/saksham10arora-dotcom/ecx"><img src="assets/logo-ecx.png" height="18" align="absmiddle" alt="ECX repository"></a><picture><img src="assets/body.svg#t200" width="21" height="26" align="absmiddle" alt=", a"></picture>
-<picture><img src="assets/body.svg#t201" width="60" height="26" align="absmiddle" alt="shared"></picture>
-<picture><img src="assets/body.svg#t202" width="75" height="26" align="absmiddle" alt="memory"></picture>
-<picture><img src="assets/body.svg#t203" width="46" height="26" align="absmiddle" alt="layer"></picture>
-<picture><img src="assets/body.svg#t204" width="70" height="26" align="absmiddle" alt="that lets"></picture>
-<picture><img src="assets/body.svg#t205" width="61" height="26" align="absmiddle" alt="Claude"></picture>
-<picture><img src="assets/body.svg#t206" width="50" height="26" align="absmiddle" alt="Code,"></picture>
-<picture><img src="assets/body.svg#t207" width="60" height="26" align="absmiddle" alt="Codex,"></picture>
-<picture><img src="assets/body.svg#t208" width="65" height="26" align="absmiddle" alt="Cursor,"></picture>
-<picture><img src="assets/body.svg#t209" width="34" height="26" align="absmiddle" alt="and"></picture>
-<picture><img src="assets/body.svg#t210" width="48" height="26" align="absmiddle" alt="other"></picture>
-<picture><img src="assets/body.svg#t211" width="60" height="26" align="absmiddle" alt="coding"></picture>
-<picture><img src="assets/body.svg#t212" width="57" height="26" align="absmiddle" alt="agents"></picture>
-<picture><img src="assets/body.svg#t213" width="46" height="26" align="absmiddle" alt="work"></picture>
-<picture><img src="assets/body.svg#t214" width="76" height="26" align="absmiddle" alt="from the"></picture>
-<picture><img src="assets/body.svg#t215" width="46" height="26" align="absmiddle" alt="same"></picture>
-<picture><img src="assets/body.svg#t216" width="53" height="26" align="absmiddle" alt="notes."></picture>
-<picture><img src="assets/body.svg#t217" width="71" height="26" align="absmiddle" alt="ECX has"></picture>
-<picture><img src="assets/body.svg#t218" width="21" height="26" align="absmiddle" alt="47"></picture>
-<picture><img src="assets/body.svg#t219" width="115" height="26" align="absmiddle" alt="contributors,"></picture>
-<picture><img src="assets/body.svg#t220" width="69" height="26" align="absmiddle" alt="and I’ve"></picture>
-<picture><img src="assets/body.svg#t221" width="103" height="26" align="absmiddle" alt="contributed"></picture>
-<picture><img src="assets/body.svg#t222" width="21" height="26" align="absmiddle" alt="74"></picture>
-<picture><img src="assets/body.svg#t223" width="67" height="26" align="absmiddle" alt="merged"></picture>
-<picture><img src="assets/body.svg#t224" width="36" height="26" align="absmiddle" alt="pull"></picture>
-<picture><img src="assets/body.svg#t225" width="80" height="26" align="absmiddle" alt="requests."></picture>
-<picture><img src="assets/body.svg#t226" width="34" height="26" align="absmiddle" alt="The"></picture>
-<picture><img src="assets/body.svg#t227" width="69" height="26" align="absmiddle" alt="desktop"></picture>
-<picture><img src="assets/body.svg#t228" width="63" height="26" align="absmiddle" alt="app for"></picture>
-<picture><img src="assets/body.svg#t229" width="66" height="26" align="absmiddle" alt="macOS,"></picture>
-<picture><img src="assets/body.svg#t230" width="87" height="26" align="absmiddle" alt="Windows,"></picture>
-<picture><img src="assets/body.svg#t231" width="34" height="26" align="absmiddle" alt="and"></picture>
-<picture><img src="assets/body.svg#t232" width="52" height="26" align="absmiddle" alt="Linux"></picture>
-<picture><img src="assets/body.svg#t233" width="77" height="26" align="absmiddle" alt="has been"></picture>
-<picture><img src="assets/body.svg#t234" width="107" height="26" align="absmiddle" alt="downloaded"></picture>
-<picture><img src="assets/body.svg#t235" width="78" height="26" align="absmiddle" alt="40 times."></picture>
-<a href="https://github.com/saksham10arora-dotcom/ecx"><picture><img src="assets/body.svg#t236" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
-<a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases"><picture><img src="assets/body.svg#t237" width="109" height="26" align="absmiddle" alt="[Downloads]"></picture></a>
+<picture><img src="assets/body.svg#t194" width="44" height="26" align="absmiddle" alt="I’m a"></picture>
+<picture><img src="assets/body.svg#t195" width="39" height="26" align="absmiddle" alt="core"></picture>
+<picture><img src="assets/body.svg#t196" width="97" height="26" align="absmiddle" alt="maintainer"></picture>
+<picture><img src="assets/body.svg#t197" width="19" height="26" align="absmiddle" alt="of"></picture>
+<picture><img src="assets/body.svg#t198" width="37" height="26" align="absmiddle" alt="ECX"></picture>
+<a href="https://github.com/saksham10arora-dotcom/ecx"><img src="assets/logo-ecx.png" height="18" align="absmiddle" alt="ECX repository"></a><picture><img src="assets/body.svg#t199" width="21" height="26" align="absmiddle" alt=", a"></picture>
+<picture><img src="assets/body.svg#t200" width="60" height="26" align="absmiddle" alt="shared"></picture>
+<picture><img src="assets/body.svg#t201" width="75" height="26" align="absmiddle" alt="memory"></picture>
+<picture><img src="assets/body.svg#t202" width="46" height="26" align="absmiddle" alt="layer"></picture>
+<picture><img src="assets/body.svg#t203" width="70" height="26" align="absmiddle" alt="that lets"></picture>
+<picture><img src="assets/body.svg#t204" width="61" height="26" align="absmiddle" alt="Claude"></picture>
+<picture><img src="assets/body.svg#t205" width="50" height="26" align="absmiddle" alt="Code,"></picture>
+<picture><img src="assets/body.svg#t206" width="60" height="26" align="absmiddle" alt="Codex,"></picture>
+<picture><img src="assets/body.svg#t207" width="65" height="26" align="absmiddle" alt="Cursor,"></picture>
+<picture><img src="assets/body.svg#t208" width="34" height="26" align="absmiddle" alt="and"></picture>
+<picture><img src="assets/body.svg#t209" width="48" height="26" align="absmiddle" alt="other"></picture>
+<picture><img src="assets/body.svg#t210" width="60" height="26" align="absmiddle" alt="coding"></picture>
+<picture><img src="assets/body.svg#t211" width="57" height="26" align="absmiddle" alt="agents"></picture>
+<picture><img src="assets/body.svg#t212" width="46" height="26" align="absmiddle" alt="work"></picture>
+<picture><img src="assets/body.svg#t213" width="76" height="26" align="absmiddle" alt="from the"></picture>
+<picture><img src="assets/body.svg#t214" width="46" height="26" align="absmiddle" alt="same"></picture>
+<picture><img src="assets/body.svg#t215" width="53" height="26" align="absmiddle" alt="notes."></picture>
+<picture><img src="assets/body.svg#t216" width="71" height="26" align="absmiddle" alt="ECX has"></picture>
+<picture><img src="assets/body.svg#t217" width="21" height="26" align="absmiddle" alt="47"></picture>
+<picture><img src="assets/body.svg#t218" width="115" height="26" align="absmiddle" alt="contributors,"></picture>
+<picture><img src="assets/body.svg#t219" width="69" height="26" align="absmiddle" alt="and I’ve"></picture>
+<picture><img src="assets/body.svg#t220" width="103" height="26" align="absmiddle" alt="contributed"></picture>
+<picture><img src="assets/body.svg#t221" width="21" height="26" align="absmiddle" alt="75"></picture>
+<picture><img src="assets/body.svg#t222" width="67" height="26" align="absmiddle" alt="merged"></picture>
+<picture><img src="assets/body.svg#t223" width="36" height="26" align="absmiddle" alt="pull"></picture>
+<picture><img src="assets/body.svg#t224" width="80" height="26" align="absmiddle" alt="requests."></picture>
+<picture><img src="assets/body.svg#t225" width="34" height="26" align="absmiddle" alt="The"></picture>
+<picture><img src="assets/body.svg#t226" width="69" height="26" align="absmiddle" alt="desktop"></picture>
+<picture><img src="assets/body.svg#t227" width="63" height="26" align="absmiddle" alt="app for"></picture>
+<picture><img src="assets/body.svg#t228" width="66" height="26" align="absmiddle" alt="macOS,"></picture>
+<picture><img src="assets/body.svg#t229" width="87" height="26" align="absmiddle" alt="Windows,"></picture>
+<picture><img src="assets/body.svg#t230" width="34" height="26" align="absmiddle" alt="and"></picture>
+<picture><img src="assets/body.svg#t231" width="52" height="26" align="absmiddle" alt="Linux"></picture>
+<picture><img src="assets/body.svg#t232" width="77" height="26" align="absmiddle" alt="has been"></picture>
+<picture><img src="assets/body.svg#t233" width="107" height="26" align="absmiddle" alt="downloaded"></picture>
+<picture><img src="assets/body.svg#t234" width="78" height="26" align="absmiddle" alt="40 times."></picture>
+<a href="https://github.com/saksham10arora-dotcom/ecx"><picture><img src="assets/body.svg#t235" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
+<a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases"><picture><img src="assets/body.svg#t236" width="109" height="26" align="absmiddle" alt="[Downloads]"></picture></a>
 </p>
 
 <p>
-<picture><img src="assets/body.svg#t238" width="68" height="26" align="absmiddle" alt="I’m also"></picture>
-<picture><img src="assets/body.svg#t239" width="29" height="26" align="absmiddle" alt="the"></picture>
-<picture><img src="assets/body.svg#t240" width="63" height="26" align="absmiddle" alt="creator"></picture>
-<picture><img src="assets/body.svg#t241" width="34" height="26" align="absmiddle" alt="and"></picture>
-<picture><img src="assets/body.svg#t242" width="97" height="26" align="absmiddle" alt="maintainer"></picture>
-<picture><img src="assets/body.svg#t243" width="19" height="26" align="absmiddle" alt="of"></picture>
-<picture><img src="assets/body.svg#t244" width="164" height="26" align="absmiddle" alt="whatjusthappened"></picture>
-<a href="https://github.com/aksbhaskar/whatjusthappened"><img src="assets/logo-whatjusthappened.png" height="18" align="absmiddle" alt="whatjusthappened repository"></a><picture><img src="assets/body.svg#t245" width="21" height="26" align="absmiddle" alt=", a"></picture>
-<picture><img src="assets/body.svg#t246" width="61" height="26" align="absmiddle" alt="Claude"></picture>
-<picture><img src="assets/body.svg#t247" width="44" height="26" align="absmiddle" alt="Code"></picture>
-<picture><img src="assets/body.svg#t248" width="57" height="26" align="absmiddle" alt="plugin"></picture>
-<picture><img src="assets/body.svg#t249" width="36" height="26" align="absmiddle" alt="that"></picture>
-<picture><img src="assets/body.svg#t250" width="74" height="26" align="absmiddle" alt="explains"></picture>
-<picture><img src="assets/body.svg#t251" width="68" height="26" align="absmiddle" alt="in plain"></picture>
-<picture><img src="assets/body.svg#t252" width="66" height="26" align="absmiddle" alt="English"></picture>
-<picture><img src="assets/body.svg#t253" width="58" height="26" align="absmiddle" alt="what a"></picture>
-<picture><img src="assets/body.svg#t254" width="72" height="26" align="absmiddle" alt="finished"></picture>
-<picture><img src="assets/body.svg#t255" width="37" height="26" align="absmiddle" alt="task"></picture>
-<picture><img src="assets/body.svg#t256" width="58" height="26" align="absmiddle" alt="means"></picture>
-<picture><img src="assets/body.svg#t257" width="69" height="26" align="absmiddle" alt="for you."></picture>
-<a href="https://github.com/aksbhaskar/whatjusthappened"><picture><img src="assets/body.svg#t258" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
+<picture><img src="assets/body.svg#t237" width="68" height="26" align="absmiddle" alt="I’m also"></picture>
+<picture><img src="assets/body.svg#t238" width="29" height="26" align="absmiddle" alt="the"></picture>
+<picture><img src="assets/body.svg#t239" width="63" height="26" align="absmiddle" alt="creator"></picture>
+<picture><img src="assets/body.svg#t240" width="34" height="26" align="absmiddle" alt="and"></picture>
+<picture><img src="assets/body.svg#t241" width="97" height="26" align="absmiddle" alt="maintainer"></picture>
+<picture><img src="assets/body.svg#t242" width="19" height="26" align="absmiddle" alt="of"></picture>
+<picture><img src="assets/body.svg#t243" width="164" height="26" align="absmiddle" alt="whatjusthappened"></picture>
+<a href="https://github.com/aksbhaskar/whatjusthappened"><img src="assets/logo-whatjusthappened.png" height="18" align="absmiddle" alt="whatjusthappened repository"></a><picture><img src="assets/body.svg#t244" width="21" height="26" align="absmiddle" alt=", a"></picture>
+<picture><img src="assets/body.svg#t245" width="61" height="26" align="absmiddle" alt="Claude"></picture>
+<picture><img src="assets/body.svg#t246" width="44" height="26" align="absmiddle" alt="Code"></picture>
+<picture><img src="assets/body.svg#t247" width="57" height="26" align="absmiddle" alt="plugin"></picture>
+<picture><img src="assets/body.svg#t248" width="36" height="26" align="absmiddle" alt="that"></picture>
+<picture><img src="assets/body.svg#t249" width="74" height="26" align="absmiddle" alt="explains"></picture>
+<picture><img src="assets/body.svg#t250" width="68" height="26" align="absmiddle" alt="in plain"></picture>
+<picture><img src="assets/body.svg#t251" width="66" height="26" align="absmiddle" alt="English"></picture>
+<picture><img src="assets/body.svg#t252" width="58" height="26" align="absmiddle" alt="what a"></picture>
+<picture><img src="assets/body.svg#t253" width="72" height="26" align="absmiddle" alt="finished"></picture>
+<picture><img src="assets/body.svg#t254" width="37" height="26" align="absmiddle" alt="task"></picture>
+<picture><img src="assets/body.svg#t255" width="58" height="26" align="absmiddle" alt="means"></picture>
+<picture><img src="assets/body.svg#t256" width="69" height="26" align="absmiddle" alt="for you."></picture>
+<a href="https://github.com/aksbhaskar/whatjusthappened"><picture><img src="assets/body.svg#t257" width="107" height="26" align="absmiddle" alt="[Repository]"></picture></a>
 </p>
